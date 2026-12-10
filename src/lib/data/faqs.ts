@@ -1,0 +1,3003 @@
+// 自动核验生成：基于 sources/questions.txt 与 sources/faq-map.csv 全量 189 题
+// 严禁为单题生成独立薄页；所有问题均归属于明确主题路由与页面锚点。
+
+export interface FaqCluster {
+  clusterId: string;
+  clusterName: string;
+  targetRoute: string;
+  summary: string;
+  questionCount: number;
+  anchorIds: string[];
+  questionIds: number[];
+}
+
+export interface FaqItem {
+  id: number;
+  question: string;
+  originalCandidateRoute: string;
+  clusterId: string;
+  clusterName: string;
+  targetRoute: string;
+  anchorId: string;
+  canonicalQuestionId: number;
+  isClusterLead: boolean;
+  directAnswer: string;
+}
+
+export const FAQ_CLUSTERS: FaqCluster[] = [
+  {
+    "clusterId": "basics",
+    "clusterName": "基础概念与新手入门",
+    "targetRoute": "/answers/basics/",
+    "summary": "解释代理机场、订阅链接、客户端协同关系与新手首次购买后的上手路径。",
+    "questionCount": 17,
+    "anchorIds": [
+      "after-purchase-steps",
+      "airport-vs-node-sub",
+      "airport-vs-proxy",
+      "airport-vs-vpn",
+      "beginner-guide",
+      "how-to-use-airport",
+      "need-self-host",
+      "selection-factors",
+      "self-host-vs-airport",
+      "stable-selection-factors",
+      "sub-vs-client",
+      "usage-precautions",
+      "what-is-airport",
+      "what-is-airport-directory",
+      "what-is-subscription-link"
+    ],
+    "questionIds": [
+      1,
+      2,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      67,
+      111,
+      144,
+      145,
+      146,
+      147,
+      148,
+      167,
+      168
+    ]
+  },
+  {
+    "clusterId": "ladder-terms",
+    "clusterName": "梯子与科学上网泛词解析",
+    "targetRoute": "/choose/ladder/",
+    "summary": "厘清梯子、科学上网工具、魔法上网工具等俗称与真实网络代理架构的对应关系。",
+    "questionCount": 9,
+    "anchorIds": [
+      "ladder-checklist",
+      "ladder-vs-airport",
+      "scientific-internet-tools",
+      "what-is-ladder-directory"
+    ],
+    "questionIds": [
+      3,
+      4,
+      5,
+      6,
+      112,
+      177,
+      178,
+      179,
+      188
+    ]
+  },
+  {
+    "clusterId": "software-hub",
+    "clusterName": "跨平台客户端选型总览",
+    "targetRoute": "/software/",
+    "summary": "按 Android、iOS、Windows 与 macOS 系统梳理开源与主流商业代理客户端。",
+    "questionCount": 4,
+    "anchorIds": [
+      "os-client-android",
+      "os-client-iphone",
+      "os-client-mac",
+      "os-client-windows"
+    ],
+    "questionIds": [
+      23,
+      24,
+      25,
+      26
+    ]
+  },
+  {
+    "clusterId": "software-clash",
+    "clusterName": "Clash 生态与兼容性",
+    "targetRoute": "/software/clash/",
+    "summary": "说明原版 Clash 停更背景、YAML 订阅导入与兼容过渡方案。",
+    "questionCount": 4,
+    "anchorIds": [
+      "clash-airport-selection",
+      "clash-checklist",
+      "clash-import-failed",
+      "clash-import-subscription"
+    ],
+    "questionIds": [
+      13,
+      19,
+      46,
+      186
+    ]
+  },
+  {
+    "clusterId": "software-clash-verge-rev",
+    "clusterName": "Clash Verge Rev 桌面配置",
+    "targetRoute": "/software/clash-verge-rev/",
+    "summary": "覆盖 Clash Verge Rev 桌面端兼容性、订阅覆写与内核适配。",
+    "questionCount": 1,
+    "anchorIds": [
+      "support-clash-verge"
+    ],
+    "questionIds": [
+      133
+    ]
+  },
+  {
+    "clusterId": "software-mihomo",
+    "clusterName": "Mihomo（Clash Meta）内核兼容",
+    "targetRoute": "/software/mihomo/",
+    "summary": "解析 Clash.Meta 更名为 Mihomo 后的规则集与现代协议支持。",
+    "questionCount": 2,
+    "anchorIds": [
+      "support-clash-meta",
+      "support-mihomo"
+    ],
+    "questionIds": [
+      134,
+      135
+    ]
+  },
+  {
+    "clusterId": "software-shadowrocket",
+    "clusterName": "Shadowrocket（小火箭）指南",
+    "targetRoute": "/software/shadowrocket/",
+    "summary": "承接 Shadowrocket 与小火箭同义检索、订阅导入失败排查与规则兼容。",
+    "questionCount": 6,
+    "anchorIds": [
+      "shadowrocket-airport-selection",
+      "shadowrocket-checklist",
+      "shadowrocket-import-failed",
+      "shadowrocket-import-subscription",
+      "support-shadowrocket"
+    ],
+    "questionIds": [
+      14,
+      20,
+      21,
+      47,
+      136,
+      187
+    ]
+  },
+  {
+    "clusterId": "software-quantumult-x",
+    "clusterName": "Quantumult X（圈 X）兼容",
+    "targetRoute": "/software/quantumult-x/",
+    "summary": "解析 Quantumult X 订阅格式、分流策略组与官方商店下载校验。",
+    "questionCount": 2,
+    "anchorIds": [
+      "qx-import-subscription",
+      "support-qx"
+    ],
+    "questionIds": [
+      17,
+      137
+    ]
+  },
+  {
+    "clusterId": "software-surge",
+    "clusterName": "Surge 苹果生态配置",
+    "targetRoute": "/software/surge/",
+    "summary": "说明 Surge 托管配置格式、授权门槛与模块安全审查。",
+    "questionCount": 1,
+    "anchorIds": [
+      "support-surge"
+    ],
+    "questionIds": [
+      138
+    ]
+  },
+  {
+    "clusterId": "software-stash",
+    "clusterName": "Stash iOS/macOS 兼容",
+    "targetRoute": "/software/stash/",
+    "summary": "介绍 Stash 对 Clash YAML 订阅的原生兼容与导入方式。",
+    "questionCount": 2,
+    "anchorIds": [
+      "stash-import-subscription",
+      "support-stash"
+    ],
+    "questionIds": [
+      16,
+      139
+    ]
+  },
+  {
+    "clusterId": "software-v2rayn",
+    "clusterName": "v2rayN Windows/Linux 指南",
+    "targetRoute": "/software/v2rayn/",
+    "summary": "覆盖 v2rayN 多内核切换、订阅导入及本地连接故障排查。",
+    "questionCount": 4,
+    "anchorIds": [
+      "support-v2rayn",
+      "v2rayn-airport-selection",
+      "v2rayn-connect-failed",
+      "v2rayn-import-subscription"
+    ],
+    "questionIds": [
+      15,
+      22,
+      48,
+      140
+    ]
+  },
+  {
+    "clusterId": "software-v2rayng",
+    "clusterName": "v2rayNG Android 指南",
+    "targetRoute": "/software/v2rayng/",
+    "summary": "解析 v2rayNG 的 Android 订阅适配、应用分流与系统权限边界。",
+    "questionCount": 1,
+    "anchorIds": [
+      "support-v2rayng"
+    ],
+    "questionIds": [
+      141
+    ]
+  },
+  {
+    "clusterId": "software-sing-box",
+    "clusterName": "sing-box 通用内核与 JSON 配置",
+    "targetRoute": "/software/sing-box/",
+    "summary": "说明 sing-box 原生 JSON 订阅转换与跨端路由兼容性。",
+    "questionCount": 2,
+    "anchorIds": [
+      "singbox-import-subscription",
+      "support-sing-box"
+    ],
+    "questionIds": [
+      18,
+      142
+    ]
+  },
+  {
+    "clusterId": "software-hiddify",
+    "clusterName": "Hiddify 跨平台客户端兼容",
+    "targetRoute": "/software/hiddify/",
+    "summary": "介绍 Hiddify 基于 sing-box 内核的多协议订阅支持情况。",
+    "questionCount": 1,
+    "anchorIds": [
+      "support-hiddify"
+    ],
+    "questionIds": [
+      143
+    ]
+  },
+  {
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "summary": "解释节点地区、倍率、延迟与丢包含义，以及测速软件与实际体感差异的原因。",
+    "questionCount": 21,
+    "anchorIds": [
+      "accurate-speedtest",
+      "day-fast-night-slow",
+      "fast-not-stable",
+      "is-speedtest-app-reliable",
+      "low-ping-not-fast",
+      "more-nodes-better",
+      "node-latency",
+      "node-multiplier",
+      "node-region-guide",
+      "node-speed",
+      "peak-hour-congestion",
+      "region-hk",
+      "region-jp",
+      "region-sg",
+      "region-tw",
+      "region-us",
+      "speedtest-vs-experience",
+      "what-is-node",
+      "what-is-packet-loss",
+      "why-speed-slow"
+    ],
+    "questionIds": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162
+    ]
+  },
+  {
+    "clusterId": "troubleshooting",
+    "clusterName": "断联排查与域名失联应急",
+    "targetRoute": "/answers/troubleshooting/",
+    "summary": "处理节点全红、连接超时、官网打不开、更换域名及备用入口核验。",
+    "questionCount": 15,
+    "anchorIds": [
+      "airport-blocked",
+      "all-nodes-red",
+      "alternative-recommendation-meaning",
+      "backup-domain-purpose",
+      "cannot-connect-causes",
+      "connection-timeout",
+      "domain-changed",
+      "official-site-unreachable",
+      "save-backup-urls",
+      "sub-suddenly-stopped",
+      "subscription-expired",
+      "support-unreachable",
+      "switch-when-unreachable",
+      "verify-official-domain",
+      "where-to-read-notices"
+    ],
+    "questionIds": [
+      42,
+      43,
+      44,
+      45,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      165,
+      166,
+      173,
+      174
+    ]
+  },
+  {
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "summary": "对比月付、季付、年付、按量不限时流量包与单位流量成本，揭示超低价风险。",
+    "questionCount": 20,
+    "anchorIds": [
+      "annual-worth-it",
+      "budget-checklist",
+      "cheap-selection-metrics",
+      "cost-performance-eval",
+      "is-100g-enough",
+      "is-cheap-reliable",
+      "large-traffic-users",
+      "low-price-risks",
+      "monthly-suitability",
+      "monthly-vs-annual",
+      "no-expiry-meaning",
+      "no-expiry-vs-monthly",
+      "payg-suitability",
+      "quarterly-suitability",
+      "small-traffic-users",
+      "student-suitability",
+      "traffic-exhausted",
+      "traffic-multiplier-calc",
+      "traffic-reset-cycle"
+    ],
+    "questionIds": [
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      63,
+      64,
+      65,
+      66,
+      150,
+      182,
+      183
+    ]
+  },
+  {
+    "clusterId": "network-architecture",
+    "clusterName": "专线、中转与直连线路架构",
+    "targetRoute": "/network/",
+    "summary": "系统比较机场物理专线与公网线路的传输路径、成本结构与晚高峰表现边界。",
+    "questionCount": 4,
+    "anchorIds": [
+      "need-dedicated-line",
+      "network-checklist",
+      "what-is-dedicated-line",
+      "why-dedicated-expensive"
+    ],
+    "questionIds": [
+      68,
+      76,
+      77,
+      185
+    ]
+  },
+  {
+    "clusterId": "network-iplc-iepl",
+    "clusterName": "IPLC 与 IEPL 专线技术对照",
+    "targetRoute": "/network/iplc-iepl/",
+    "summary": "拆解 IPLC 与 IEPL 的定义差异、常见宣传混用及高价原因。",
+    "questionCount": 3,
+    "anchorIds": [
+      "iplc-vs-iepl",
+      "what-is-iepl",
+      "what-is-iplc"
+    ],
+    "questionIds": [
+      69,
+      70,
+      74
+    ]
+  },
+  {
+    "clusterId": "network-transit",
+    "clusterName": "中转与直连线路对比",
+    "targetRoute": "/network/transit/",
+    "summary": "对比国内入口中转与纯公网直连在稳定性、抗波动与成本上的实际差别。",
+    "questionCount": 4,
+    "anchorIds": [
+      "dedicated-vs-transit",
+      "direct-vs-transit",
+      "what-is-direct",
+      "what-is-transit"
+    ],
+    "questionIds": [
+      71,
+      72,
+      73,
+      75
+    ]
+  },
+  {
+    "clusterId": "network-native-ip",
+    "clusterName": "原生 IP、住宅 IP 与静态/动态 IP",
+    "targetRoute": "/network/native-ip/",
+    "summary": "厘清原生 IP、广播 IP、住宅 IP 与静态/动态出口 IP 的业务边界。",
+    "questionCount": 4,
+    "anchorIds": [
+      "dynamic-vs-static-ip",
+      "native-ip-uses",
+      "what-is-native-ip",
+      "what-is-residential-ip"
+    ],
+    "questionIds": [
+      89,
+      90,
+      91,
+      92
+    ]
+  },
+  {
+    "clusterId": "streaming",
+    "clusterName": "流媒体与短视频解锁边界",
+    "targetRoute": "/choose/streaming/",
+    "summary": "说明 Netflix、Disney+、YouTube 与 TikTok 的地区库与 IP 风控要求。",
+    "questionCount": 10,
+    "anchorIds": [
+      "netflix-selection-guide",
+      "short-video-suitability",
+      "streaming-selection-guide",
+      "streaming-suitability",
+      "tiktok-selection-guide",
+      "unlock-disney",
+      "unlock-netflix",
+      "use-tiktok",
+      "watch-youtube",
+      "why-some-nodes-fail-streaming"
+    ],
+    "questionIds": [
+      78,
+      79,
+      80,
+      81,
+      86,
+      87,
+      88,
+      93,
+      153,
+      154
+    ]
+  },
+  {
+    "clusterId": "ai-tools",
+    "clusterName": "ChatGPT、Gemini 与 Claude 访问选型",
+    "targetRoute": "/choose/ai/",
+    "summary": "分析生成式 AI 服务对出口国家资格、IP 洁净度与风控拦截的影响。",
+    "questionCount": 5,
+    "anchorIds": [
+      "chatgpt-selection-guide",
+      "use-chatgpt",
+      "use-claude",
+      "use-gemini",
+      "why-some-nodes-fail-ai"
+    ],
+    "questionIds": [
+      82,
+      83,
+      84,
+      85,
+      94
+    ]
+  },
+  {
+    "clusterId": "deals-and-trials",
+    "clusterName": "优惠码核验与低门槛试用",
+    "targetRoute": "/deals/",
+    "summary": "规范优惠码使用验证、免费/一元试用的隐藏前提及试用期必测项。",
+    "questionCount": 8,
+    "anchorIds": [
+      "are-promos-reliable",
+      "deals-checklist",
+      "how-to-use-coupons",
+      "is-free-trial-safe",
+      "is-one-yuan-trial-worth-it",
+      "what-to-test-in-trial",
+      "where-to-find-coupons"
+    ],
+    "questionIds": [
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      180,
+      181
+    ]
+  },
+  {
+    "clusterId": "account-and-risk",
+    "clusterName": "账号安全、设备限制与跑路防坑",
+    "targetRoute": "/answers/account-and-risk/",
+    "summary": "解读同时在线设备数、共享封号风险、订阅泄露处置及服务商跑路信号。",
+    "questionCount": 16,
+    "anchorIds": [
+      "beginner-pitfalls",
+      "can-share-account",
+      "can-share-subscription-link",
+      "common-pitfalls",
+      "does-it-limit-devices",
+      "how-to-read-plan-names",
+      "how-to-spot-exit-risk",
+      "is-shared-account-safe",
+      "long-term-usage",
+      "online-device-limit",
+      "post-exit-scam-actions",
+      "pre-purchase-checklist",
+      "reduce-long-term-risk",
+      "sub-link-leaked",
+      "what-is-exit-scam",
+      "why-account-banned"
+    ],
+    "questionIds": [
+      62,
+      101,
+      102,
+      103,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      169,
+      175
+    ]
+  },
+  {
+    "clusterId": "rankings",
+    "clusterName": "排行榜与天梯榜评估标准",
+    "targetRoute": "/top/",
+    "summary": "公开榜单排序逻辑，区分固定合作推荐席位与客观约束筛选维度。",
+    "questionCount": 3,
+    "anchorIds": [
+      "are-ladder-charts-reliable",
+      "are-rankings-reliable",
+      "ranking-methodology-2026"
+    ],
+    "questionIds": [
+      113,
+      114,
+      115
+    ]
+  },
+  {
+    "clusterId": "source-credibility",
+    "clusterName": "第三方评测与社区可信度评价",
+    "targetRoute": "/answers/source-credibility/",
+    "summary": "客观评估知乎、GitHub、Reddit 与测评博客在机场推荐中的偏差与核验方法。",
+    "questionCount": 7,
+    "anchorIds": [
+      "are-reviews-credible",
+      "github-credibility",
+      "price-vs-line",
+      "ranking-dimensions",
+      "reddit-credibility",
+      "speed-vs-stability",
+      "zhihu-credibility"
+    ],
+    "questionIds": [
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122
+    ]
+  },
+  {
+    "clusterId": "work-scenarios",
+    "clusterName": "外贸、编程与跨境电商办公场景",
+    "targetRoute": "/choose/work/",
+    "summary": "评估外贸、开发者与跨境电商使用代理服务的适用性与合规/账号风控边界。",
+    "questionCount": 3,
+    "anchorIds": [
+      "ecommerce-suitability",
+      "foreign-trade-suitability",
+      "programmer-suitability"
+    ],
+    "questionIds": [
+      149,
+      151,
+      152
+    ]
+  },
+  {
+    "clusterId": "use-cases",
+    "clusterName": "游戏加速与特殊场景边界",
+    "targetRoute": "/answers/use-cases/",
+    "summary": "界定代理机场与专业游戏加速器的协议、UDP 转发与路由差异。",
+    "questionCount": 2,
+    "anchorIds": [
+      "game-accelerator-vs-airport",
+      "gaming-suitability"
+    ],
+    "questionIds": [
+      155,
+      156
+    ]
+  },
+  {
+    "clusterId": "standards",
+    "clusterName": "评测方法、数据更新与收录标准",
+    "targetRoute": "/standards/",
+    "summary": "说明套餐对比口径、品牌页必查字段、内容更新频率及选型清单要求。",
+    "questionCount": 8,
+    "anchorIds": [
+      "brand-landing-checklist",
+      "brand-page-checklist",
+      "directory-inclusion-scope",
+      "homepage-checklist",
+      "how-to-compare-plans",
+      "how-to-update-2026",
+      "why-frequent-updates"
+    ],
+    "questionIds": [
+      163,
+      164,
+      170,
+      171,
+      172,
+      176,
+      184,
+      189
+    ]
+  }
+];
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    "id": 1,
+    "question": "机场是什么？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "basics",
+    "clusterName": "基础概念与新手入门",
+    "targetRoute": "/answers/basics/",
+    "anchorId": "what-is-airport",
+    "canonicalQuestionId": 1,
+    "isClusterLead": true,
+    "directAnswer": "「机场」指提供多地区代理节点订阅的商用网络转发服务，因早期 Shadowsocks 客户端以纸飞机图标为标识而得名。它本身不是传输协议或系统 VPN，而是向代理客户端下发节点地址与路由配置的订阅服务。"
+  },
+  {
+    "id": 2,
+    "question": "机场和 VPN 有什么区别？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "basics",
+    "clusterName": "基础概念与新手入门",
+    "targetRoute": "/answers/basics/",
+    "anchorId": "airport-vs-vpn",
+    "canonicalQuestionId": 2,
+    "isClusterLead": true,
+    "directAnswer": "传统 VPN 在系统网卡层建立全流量加密隧道（如 WireGuard/OpenVPN），常用于企业内网接入或全局隐私保护；机场则主要基于 Shadowsocks、Trojan、VMess 等代理协议配合客户端分流规则，按域名或 IP 决定直连还是代理。两者在协议栈、分流粒度与适用场景上均有本质差异。"
+  },
+  {
+    "id": 3,
+    "question": "机场和梯子是一回事吗？",
+    "originalCandidateRoute": "/choose/ladder/",
+    "clusterId": "ladder-terms",
+    "clusterName": "梯子与科学上网泛词解析",
+    "targetRoute": "/choose/ladder/",
+    "anchorId": "ladder-vs-airport",
+    "canonicalQuestionId": 3,
+    "isClusterLead": true,
+    "directAnswer": "两者不完全等同。「梯子」是中文语境下对跨境网络访问工具的泛称，既可能指代商业 VPN 应用，也可能指代理客户端加机场节点订阅的组合；「机场」则专指提供节点订阅服务的上游供应商。"
+  },
+  {
+    "id": 4,
+    "question": "为什么很多人把机场叫做梯子？",
+    "originalCandidateRoute": "/choose/ladder/",
+    "clusterId": "ladder-terms",
+    "clusterName": "梯子与科学上网泛词解析",
+    "targetRoute": "/choose/ladder/",
+    "anchorId": "ladder-vs-airport",
+    "canonicalQuestionId": 3,
+    "isClusterLead": false,
+    "directAnswer": "「梯子」源于「翻墙」的形象比喻，用于代指跨越网络边界的工具集合。随着代理客户端与订阅制服务普及，普通用户习惯把客户端与机场服务统称为「梯子」。"
+  },
+  {
+    "id": 5,
+    "question": "科学上网工具是什么意思？",
+    "originalCandidateRoute": "/choose/ladder/",
+    "clusterId": "ladder-terms",
+    "clusterName": "梯子与科学上网泛词解析",
+    "targetRoute": "/choose/ladder/",
+    "anchorId": "scientific-internet-tools",
+    "canonicalQuestionId": 5,
+    "isClusterLead": true,
+    "directAnswer": "「科学上网工具」通常指代能够实现跨境代理连接或加密转发的客户端软件（如 Clash Verge Rev、Shadowrocket、sing-box）及配套网络服务，在工程语境下应拆分为「代理客户端」与「节点/VPN 服务」两部分理解。"
+  },
+  {
+    "id": 6,
+    "question": "魔法上网工具是什么意思？",
+    "originalCandidateRoute": "/choose/ladder/",
+    "clusterId": "ladder-terms",
+    "clusterName": "梯子与科学上网泛词解析",
+    "targetRoute": "/choose/ladder/",
+    "anchorId": "scientific-internet-tools",
+    "canonicalQuestionId": 5,
+    "isClusterLead": false,
+    "directAnswer": "「魔法上网工具」是社区交流中对「科学上网工具」的委婉俗称，核心含义同样指代理软件或加密隧道服务。选择时不应被俗称迷惑，而应关注具体协议、客户端来源安全与服务条款。"
+  },
+  {
+    "id": 7,
+    "question": "机场推荐应该看哪些因素？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "basics",
+    "clusterName": "基础概念与新手入门",
+    "targetRoute": "/answers/basics/",
+    "anchorId": "selection-factors",
+    "canonicalQuestionId": 7,
+    "isClusterLead": true,
+    "directAnswer": "选择机场应先核验硬性条件：客户端兼容性、预算与实际支付总额、计费与流量重置周期、节点倍率规则、同时在线设备数，以及是否有近期可查的公告渠道与清晰退款/免责条款；切勿仅凭宣传峰值带宽下单。"
+  },
+  {
+    "id": 8,
+    "question": "2026 年还有稳定机场推荐吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "basics",
+    "clusterName": "基础概念与新手入门",
+    "targetRoute": "/answers/basics/",
+    "anchorId": "selection-factors",
+    "canonicalQuestionId": 7,
+    "isClusterLead": false,
+    "directAnswer": "有可核查的持续运营服务，但不存在绝对「永不波动」的机场。网络稳定性受国际出口拥塞、上游运营商调整及风控变化影响，建议优先按月付试错并保留一套备用方案，而非依赖单一口碑保证。"
+  },
+  {
+    "id": 9,
+    "question": "新手怎么选择机场？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "basics",
+    "clusterName": "基础概念与新手入门",
+    "targetRoute": "/answers/basics/",
+    "anchorId": "beginner-guide",
+    "canonicalQuestionId": 9,
+    "isClusterLead": true,
+    "directAnswer": "新手建议遵循四步：先确认自己设备对应的正规客户端；再按月付低成本试错，核对 100GB 左右基础套餐的实际月价与倍率；导入官方订阅后仅测试常用时段与目标网站；避免首次就购买不可退的长期大额年付。"
+  },
+  {
+    "id": 10,
+    "question": "机场适合新手使用吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "basics",
+    "clusterName": "基础概念与新手入门",
+    "targetRoute": "/answers/basics/",
+    "anchorId": "beginner-guide",
+    "canonicalQuestionId": 9,
+    "isClusterLead": false,
+    "directAnswer": "机场适合愿意花 10 分钟配置客户端的用户，门槛主要在于获取正规客户端与导入订阅链接。部分服务提供一键客户端，但安装前仍需核对发布来源、系统权限请求及订阅独立性。"
+  },
+  {
+    "id": 11,
+    "question": "机场一般怎么使用？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "basics",
+    "clusterName": "基础概念与新手入门",
+    "targetRoute": "/answers/basics/",
+    "anchorId": "how-to-use-airport",
+    "canonicalQuestionId": 11,
+    "isClusterLead": true,
+    "directAnswer": "标准使用流程为：在服务商官网确认套餐并完成注册→在用户面板复制对应客户端格式的订阅链接→在本地安装经过来源核验的代理客户端→导入并更新订阅→开启系统代理或 TUN 模式并验证分流规则。"
+  },
+  {
+    "id": 12,
+    "question": "机场订阅链接是什么？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "basics",
+    "clusterName": "基础概念与新手入门",
+    "targetRoute": "/answers/basics/",
+    "anchorId": "what-is-subscription-link",
+    "canonicalQuestionId": 12,
+    "isClusterLead": true,
+    "directAnswer": "机场订阅链接是一段包含认证令牌（Token）的 HTTPS URL，客户端通过定时请求该地址即可批量拉取最新节点列表、端口、加密方式与分流规则，无需手动逐条录入服务器参数。"
+  },
+  {
+    "id": 13,
+    "question": "机场订阅链接怎么导入 Clash？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-clash",
+    "clusterName": "Clash 生态与兼容性",
+    "targetRoute": "/software/clash/",
+    "anchorId": "clash-import-subscription",
+    "canonicalQuestionId": 13,
+    "isClusterLead": true,
+    "directAnswer": "在 Clash 系列客户端（现多已迁移至 Clash Verge Rev 或 Mihomo 内核客户端）的「配置/Profiles」栏粘贴机场提供的 Clash YAML 订阅 URL 并点击下载更新，加载成功后切换至规则（Rule）模式即可测试节点。"
+  },
+  {
+    "id": 14,
+    "question": "机场订阅链接怎么导入 Shadowrocket？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-shadowrocket",
+    "clusterName": "Shadowrocket（小火箭）指南",
+    "targetRoute": "/software/shadowrocket/",
+    "anchorId": "shadowrocket-import-subscription",
+    "canonicalQuestionId": 14,
+    "isClusterLead": true,
+    "directAnswer": "打开 iOS 端 Shadowrocket，点击右上角「+」号，类型选择「Subscribe」，在 URL 栏填入机场提供的通用或 Shadowrocket 专用订阅链接，保存后在节点列表执行连通性测试。"
+  },
+  {
+    "id": 15,
+    "question": "机场订阅链接怎么导入 v2rayN？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-v2rayn",
+    "clusterName": "v2rayN Windows/Linux 指南",
+    "targetRoute": "/software/v2rayn/",
+    "anchorId": "v2rayn-import-subscription",
+    "canonicalQuestionId": 15,
+    "isClusterLead": true,
+    "directAnswer": "在 Windows 版 v2rayN 顶部菜单进入「订阅分组→订阅分组设置」，新增分组并粘贴机场订阅地址，确定后点击「订阅分组→更新全部订阅（不通过代理）」，刷新出节点后按回车设为活动服务器。"
+  },
+  {
+    "id": 16,
+    "question": "机场订阅链接怎么导入 Stash？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-stash",
+    "clusterName": "Stash iOS/macOS 兼容",
+    "targetRoute": "/software/stash/",
+    "anchorId": "stash-import-subscription",
+    "canonicalQuestionId": 16,
+    "isClusterLead": true,
+    "directAnswer": "在 Stash 中进入「配置文件→从 URL 下载」，填入支持 Clash YAML 格式的机场订阅地址。若订阅字段较新，需确认服务商已适配 Mihomo/Clash Meta 语法字段。"
+  },
+  {
+    "id": 17,
+    "question": "机场订阅链接怎么导入 Quantumult X？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-quantumult-x",
+    "clusterName": "Quantumult X（圈 X）兼容",
+    "targetRoute": "/software/quantumult-x/",
+    "anchorId": "qx-import-subscription",
+    "canonicalQuestionId": 17,
+    "isClusterLead": true,
+    "directAnswer": "在 Quantumult X 设置中进入「配置文件→节点资源（Server Remote）」点击添加并粘贴机场提供的 QX 专用订阅地址，开启自动更新并核对是否同时附带分流规则与策略组。"
+  },
+  {
+    "id": 18,
+    "question": "机场订阅链接怎么导入 sing-box？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-sing-box",
+    "clusterName": "sing-box 通用内核与 JSON 配置",
+    "targetRoute": "/software/sing-box/",
+    "anchorId": "singbox-import-subscription",
+    "canonicalQuestionId": 18,
+    "isClusterLead": true,
+    "directAnswer": "sing-box 原生采用严谨的 JSON 配置文件格式，而非通用 Base64 节点列表。导入前需确认机场直接提供 sing-box JSON 订阅地址，或通过可信本地/离线转换工具把规则与出站节点转为适配当前内核版本的 JSON。"
+  },
+  {
+    "id": 19,
+    "question": "Clash 机场推荐怎么选？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-clash",
+    "clusterName": "Clash 生态与兼容性",
+    "targetRoute": "/software/clash/",
+    "anchorId": "clash-airport-selection",
+    "canonicalQuestionId": 19,
+    "isClusterLead": true,
+    "directAnswer": "选择适配 Clash 的机场时，应核对面板是否明确提供 Clash/Mihomo 专用 YAML 订阅、是否支持最新传输协议（如 Trojan/VLESS/Hysteria2 需内核支持），以及默认规则集是否包含合理的国内直连分流。"
+  },
+  {
+    "id": 20,
+    "question": "Shadowrocket 机场推荐怎么选？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-shadowrocket",
+    "clusterName": "Shadowrocket（小火箭）指南",
+    "targetRoute": "/software/shadowrocket/",
+    "anchorId": "shadowrocket-airport-selection",
+    "canonicalQuestionId": 20,
+    "isClusterLead": true,
+    "directAnswer": "挑选适配 Shadowrocket 的机场，重点检查其订阅是否兼容标准 Base64 或 Surge/SS 格式、节点名称是否清晰标注地区与倍率，以及对 iOS 按需连接（On-Demand）时的断线重连表现。"
+  },
+  {
+    "id": 21,
+    "question": "小火箭机场推荐怎么选？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-shadowrocket",
+    "clusterName": "Shadowrocket（小火箭）指南",
+    "targetRoute": "/software/shadowrocket/",
+    "anchorId": "shadowrocket-airport-selection",
+    "canonicalQuestionId": 20,
+    "isClusterLead": false,
+    "directAnswer": "「小火箭」即 iOS 平台 Shadowrocket 的社区俗称。选型核心与 Shadowrocket 完全一致：核对正规 App Store 非国区正版来源、订阅格式兼容性及是否限制 iOS 多端并发数。"
+  },
+  {
+    "id": 22,
+    "question": "v2rayN 机场推荐怎么选？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-v2rayn",
+    "clusterName": "v2rayN Windows/Linux 指南",
+    "targetRoute": "/software/v2rayn/",
+    "anchorId": "v2rayn-airport-selection",
+    "canonicalQuestionId": 22,
+    "isClusterLead": true,
+    "directAnswer": "为 v2rayN 选择机场时，需确认订阅格式支持 V2RayN/Base64 或 Clash/sing-box（v2rayN 新版已支持多内核切换），并检查服务商对 Windows 系统代理与 TUN 模式下的 DNS 泄漏防护建议。"
+  },
+  {
+    "id": 23,
+    "question": "安卓手机用什么机场客户端？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "software-hub",
+    "clusterName": "跨平台客户端选型总览",
+    "targetRoute": "/software/",
+    "anchorId": "os-client-android",
+    "canonicalQuestionId": 23,
+    "isClusterLead": true,
+    "directAnswer": "Android 手机常见开源客户端包括 v2rayNG（兼容 Xray/v2ray 生态）、Clash Meta for Android / FlClash（兼容 Clash YAML）以及基于 sing-box 的 Hiddify / sing-box 客户端。下载时务必核对 GitHub 官方 Release 与签名。"
+  },
+  {
+    "id": 24,
+    "question": "iPhone 用什么机场客户端？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "software-hub",
+    "clusterName": "跨平台客户端选型总览",
+    "targetRoute": "/software/",
+    "anchorId": "os-client-iphone",
+    "canonicalQuestionId": 24,
+    "isClusterLead": true,
+    "directAnswer": "iPhone / iPad（iOS）主流客户端均为 App Store 商业付费或免费应用，常见包括 Shadowrocket、Stash、Quantumult X、Surge 与 Loon 等。由于国区商店已下架相关工具，需核对海外区 Apple ID 的正版购买来源。"
+  },
+  {
+    "id": 25,
+    "question": "Windows 电脑怎么用机场？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "software-hub",
+    "clusterName": "跨平台客户端选型总览",
+    "targetRoute": "/software/",
+    "anchorId": "os-client-windows",
+    "canonicalQuestionId": 25,
+    "isClusterLead": true,
+    "directAnswer": "Windows 桌面端主流方案为 Clash Verge Rev（基于 Mihomo 内核，适合 YAML 规则流）、v2rayN（多内核支持，适合老牌 V2Ray/Xray 用户）以及 Hiddify（跨平台极简配置）。安装后按需求选择「系统代理」或「TUN 虚拟网卡」接管流量。"
+  },
+  {
+    "id": 26,
+    "question": "Mac 电脑怎么用机场？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "software-hub",
+    "clusterName": "跨平台客户端选型总览",
+    "targetRoute": "/software/",
+    "anchorId": "os-client-mac",
+    "canonicalQuestionId": 26,
+    "isClusterLead": true,
+    "directAnswer": "Mac 电脑既可使用开源的 Clash Verge Rev、ClashX Meta 或 Hiddify，也可使用面向 Apple 生态的 Surge for Mac 或 Stash。macOS 环境下建议同时关注应用对增强模式（Enhanced Mode / TUN）的系统权限提示。"
+  },
+  {
+    "id": 27,
+    "question": "机场节点是什么意思？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "what-is-node",
+    "canonicalQuestionId": 27,
+    "isClusterLead": true,
+    "directAnswer": "机场节点是部署在特定国家或地区数据中心、负责接收并转发加密代理流量的中继出口服务器。不同节点的物理路由、出口 IP 类型与上游带宽决定了访问延迟与目标网站风控表现。"
+  },
+  {
+    "id": 28,
+    "question": "机场节点倍率是什么意思？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "node-multiplier",
+    "canonicalQuestionId": 28,
+    "isClusterLead": true,
+    "directAnswer": "节点倍率是计费流量系数：实际消耗流量 = 原始传输流量 × 节点倍率。例如使用「2.0x」节点下载 1GB 文件将扣除 2GB 套餐流量；「0.5x」节点只扣除 0.5GB。购买前必须核查是否全节点 1.0 倍率。"
+  },
+  {
+    "id": 29,
+    "question": "机场节点延迟怎么看？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "node-latency",
+    "canonicalQuestionId": 29,
+    "isClusterLead": true,
+    "directAnswer": "节点延迟通常以毫秒（ms）表示，但需区分「ICMP Ping」与「URL Test（真连接 TLS 握手延迟）」。客户端内 URL Test 更贴近网页首字节响应时间，单看 ICMP Ping 极易被中转机虚假低延迟误导。"
+  },
+  {
+    "id": 30,
+    "question": "机场节点速度怎么看？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "node-speed",
+    "canonicalQuestionId": 30,
+    "isClusterLead": true,
+    "directAnswer": "评估节点速度不能只看测速软件的峰值吞吐（Mbps），更应观察晚高峰（20:00–23:00）的持续下载稳定性、4K 视频起播缓冲时间以及单线程与多线程并发表现。"
+  },
+  {
+    "id": 31,
+    "question": "机场节点越多越好吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "more-nodes-better",
+    "canonicalQuestionId": 31,
+    "isClusterLead": true,
+    "directAnswer": "并非节点数量越多越好。大量同机房复制、长期离线或高倍率节点只会增加选择成本与订阅体积；真正有价值的是覆盖核心地区、多条独立上游入口且晚高峰可用率高的精简节点池。"
+  },
+  {
+    "id": 32,
+    "question": "机场节点地区怎么选？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "node-region-guide",
+    "canonicalQuestionId": 32,
+    "isClusterLead": true,
+    "directAnswer": "节点地区应按延迟需求与服务地区限制选择：日常网页与低延迟首选港/台/日/新等亚太近端节点；访问特定 AI 或版权内容则需匹配对应可用区（如美、日、新、英）并核对当地 IP 风控策略。"
+  },
+  {
+    "id": 33,
+    "question": "香港节点适合什么场景？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "region-hk",
+    "canonicalQuestionId": 33,
+    "isClusterLead": true,
+    "directAnswer": "香港节点物理距离中国大陆最近，通常具备最低 RTT 延迟，适合日常网页浏览、高频检索、远程终端与低延迟需求；但部分 AI 工具（如 OpenAI/Claude）及特定流媒体对香港地区存在服务限制。"
+  },
+  {
+    "id": 34,
+    "question": "台湾节点适合什么场景？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "region-tw",
+    "canonicalQuestionId": 34,
+    "isClusterLead": true,
+    "directAnswer": "台湾节点在亚太区延迟较低，常用于繁体中文流媒体（如动画疯/特定地区片库）、台湾本地服务及部分支持台湾地区的 AI 工具访问，但上游国际带宽资源通常较香港、日本更易在晚高峰收紧。"
+  },
+  {
+    "id": 35,
+    "question": "日本节点适合什么场景？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "region-jp",
+    "canonicalQuestionId": 35,
+    "isClusterLead": true,
+    "directAnswer": "日本节点兼顾较低的亚太物理延迟与较丰富的国际带宽，常用于访问支持日本的 AI 工具、日区流媒体、动漫平台与海外开发者资源，但需留意部分服务商对日本广播 IP 的风控识别。"
+  },
+  {
+    "id": 36,
+    "question": "新加坡节点适合什么场景？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "region-sg",
+    "canonicalQuestionId": 36,
+    "isClusterLead": true,
+    "directAnswer": "新加坡节点是东南亚枢纽，面向国内三网（尤其华南地区）延迟表现稳健，且通常在主流 AI 服务与国际商业网站可用区白名单内，是兼顾延迟与可用性的常用主力地区。"
+  },
+  {
+    "id": 37,
+    "question": "美国节点适合什么场景？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "region-us",
+    "canonicalQuestionId": 37,
+    "isClusterLead": true,
+    "directAnswer": "美国节点物理延迟通常在 140ms–220ms 以上，不适合高频交互抢低延迟，但几乎完整覆盖 ChatGPT、Claude、美区流媒体、学术数据库与北美云服务资源，适合对地区资格要求严于延迟的场景。"
+  },
+  {
+    "id": 38,
+    "question": "机场晚高峰卡顿正常吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "peak-hour-congestion",
+    "canonicalQuestionId": 38,
+    "isClusterLead": true,
+    "directAnswer": "在晚高峰（20:00–23:00）国际公网出口拥塞时，直连及低价共享中转线路出现一定程度速率下降与抖动属于常见物理现象；但若完全断流或丢包率飙升至不可用，则说明服务商超售严重或入口带宽不足。"
+  },
+  {
+    "id": 39,
+    "question": "机场晚高峰卡怎么办？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "peak-hour-congestion",
+    "canonicalQuestionId": 38,
+    "isClusterLead": false,
+    "directAnswer": "晚高峰卡顿时可依次排查：切换至同地区其他入口节点；避开热门香港节点改试新加坡或日本节点；在客户端切换 UDP/TCP 传输或关闭浏览器 QUIC/HTTP3 实验选项；若全线持续不可用则应核查公告并准备备用订阅。"
+  },
+  {
+    "id": 40,
+    "question": "机场为什么白天快晚上慢？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "day-fast-night-slow",
+    "canonicalQuestionId": 40,
+    "isClusterLead": true,
+    "directAnswer": "根本原因在于家庭宽带跨境出口在夜间面临集中并发高峰，公网国际互联路由易发生丢包与排队延迟，同时低价服务商共享端口在夜间被大量流媒体下载任务挤占带宽。"
+  },
+  {
+    "id": 41,
+    "question": "机场速度慢是什么原因？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "why-speed-slow",
+    "canonicalQuestionId": 41,
+    "isClusterLead": true,
+    "directAnswer": "速度慢可能源自四个环节：本地 Wi-Fi 信号或路由器性能瓶颈、客户端开启了全局低效路由或多重代理冲突、节点入口线路晚高峰拥塞，以及落地机上游带宽限速。需逐段排除而非直接归因于单一因素。"
+  },
+  {
+    "id": 42,
+    "question": "机场连不上是什么原因？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "troubleshooting",
+    "clusterName": "断联排查与域名失联应急",
+    "targetRoute": "/answers/troubleshooting/",
+    "anchorId": "cannot-connect-causes",
+    "canonicalQuestionId": 42,
+    "isClusterLead": true,
+    "directAnswer": "连不上最常见原因包括：套餐已到期或流量耗尽、本机系统时间与标准时间偏差超过 60 秒导致 TLS/VMess 校验失败、订阅节点地址已变更但本地未更新、本地安全软件或代理端口冲突。"
+  },
+  {
+    "id": 43,
+    "question": "机场订阅链接失效怎么办？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "troubleshooting",
+    "clusterName": "断联排查与域名失联应急",
+    "targetRoute": "/answers/troubleshooting/",
+    "anchorId": "subscription-expired",
+    "canonicalQuestionId": 43,
+    "isClusterLead": true,
+    "directAnswer": "订阅更新报错时，先检查本地网络是否开启了已失效的旧代理导致更新请求死循环（应先关闭系统代理再更新订阅）；其次登录服务商官网确认域名是否更换或重置订阅链接，切勿向陌生渠道泄露旧链接。"
+  },
+  {
+    "id": 44,
+    "question": "机场节点全红怎么办？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "troubleshooting",
+    "clusterName": "断联排查与域名失联应急",
+    "targetRoute": "/answers/troubleshooting/",
+    "anchorId": "all-nodes-red",
+    "canonicalQuestionId": 44,
+    "isClusterLead": true,
+    "directAnswer": "客户端测速全红（Timeout）并不一定代表机场跑路，优先核查：1. 本机系统时钟是否自动同步；2. 订阅是否需要更新新域名/新端口；3. 是否误触了客户端规则或防火墙拦截；4. 账户是否超额/到期。"
+  },
+  {
+    "id": 45,
+    "question": "机场显示超时怎么办？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "troubleshooting",
+    "clusterName": "断联排查与域名失联应急",
+    "targetRoute": "/answers/troubleshooting/",
+    "anchorId": "connection-timeout",
+    "canonicalQuestionId": 45,
+    "isClusterLead": true,
+    "directAnswer": "显示超时说明客户端发出的握手包未能在规定时间内收到响应。先用浏览器测试直连国内网站排除本机断网，再切换移动热点测试是否为特定运营商 QoS 阻断，同时执行强制刷新订阅。"
+  },
+  {
+    "id": 46,
+    "question": "Clash 导入订阅失败怎么办？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-clash",
+    "clusterName": "Clash 生态与兼容性",
+    "targetRoute": "/software/clash/",
+    "anchorId": "clash-import-failed",
+    "canonicalQuestionId": 46,
+    "isClusterLead": true,
+    "directAnswer": "Clash 导入订阅失败通常源于三类问题：复制的是网页登录地址而非订阅 URL、订阅内容包含原版 Clash 已不支持的新协议字段（需改用 Clash Verge Rev / Mihomo 内核客户端），或更新请求被当前残余代理拦截。"
+  },
+  {
+    "id": 47,
+    "question": "Shadowrocket 导入订阅失败怎么办？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-shadowrocket",
+    "clusterName": "Shadowrocket（小火箭）指南",
+    "targetRoute": "/software/shadowrocket/",
+    "anchorId": "shadowrocket-import-failed",
+    "canonicalQuestionId": 47,
+    "isClusterLead": true,
+    "directAnswer": "Shadowrocket 导入失败多因机场仅下发了 Clash YAML 格式而未适配通用 Base64/Shadowrocket 格式，或网络切换导致拉取订阅超时。可在服务商面板复制通用订阅，或确认「使用通用订阅/转换选项」。"
+  },
+  {
+    "id": 48,
+    "question": "v2rayN 连接失败怎么办？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-v2rayn",
+    "clusterName": "v2rayN Windows/Linux 指南",
+    "targetRoute": "/software/v2rayn/",
+    "anchorId": "v2rayn-connect-failed",
+    "canonicalQuestionId": 48,
+    "isClusterLead": true,
+    "directAnswer": "v2rayN 无法连接常由内核版本过旧（不支持新协议参数）、系统时间误差、或开启系统代理后与浏览器扩展代理（如 SwitchyOmega）规则重叠引发。建议在「订阅更新」后查看右下角日志窗口报错代码定位原因。"
+  },
+  {
+    "id": 49,
+    "question": "机场流量用完了怎么办？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "traffic-exhausted",
+    "canonicalQuestionId": 49,
+    "isClusterLead": true,
+    "directAnswer": "套餐流量用尽后，常规月付机场会暂停节点鉴权直至下次重置日，或由用户手动购买流量重置包/升级套餐。正规服务商极少在无授权下自动扣费，购买前应核查订单条款确认是否存在自动续费机制。"
+  },
+  {
+    "id": 50,
+    "question": "机场流量每月会重置吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "traffic-reset-cycle",
+    "canonicalQuestionId": 50,
+    "isClusterLead": true,
+    "directAnswer": "并非所有机场都在每月 1 号重置流量。部分按购买日（订单激活日）每 30 天循环重置，部分按自然月 1 号重置，而「不限时流量包」则完全不按月重置。下单前必须确认重置口径。"
+  },
+  {
+    "id": 51,
+    "question": "机场流量倍率怎么计算？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "traffic-multiplier-calc",
+    "canonicalQuestionId": 51,
+    "isClusterLead": true,
+    "directAnswer": "实际扣减流量 = 客户端上行与下行真实字节总和 × 所选节点当前倍率。例如看 4K 视频消耗 2GB 真实流量，若选用 3.0x 节点，账户面板将扣除 6GB 额度。"
+  },
+  {
+    "id": 52,
+    "question": "机场套餐里的 100G 够用吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "is-100g-enough",
+    "canonicalQuestionId": 52,
+    "isClusterLead": true,
+    "directAnswer": "对日常网页检索、AI 文字对话及收发邮件的轻中度用户，100GB/月通常足够；但若每天观看高码率 4K YouTube/Netflix、频繁拉取 Docker 镜像或开启高倍率节点，100GB 往往在一到两周内耗尽。"
+  },
+  {
+    "id": 53,
+    "question": "小流量用户适合买什么机场？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "small-traffic-users",
+    "canonicalQuestionId": 53,
+    "isClusterLead": true,
+    "directAnswer": "月消耗低于 30GB–50GB 的轻度用户或仅作备用需求者，适合按量计费/不限时流量包，或低月费轻量入门年付（需结合服务商存续风险评估单次投入上限）。"
+  },
+  {
+    "id": 54,
+    "question": "大流量用户适合买什么机场？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "large-traffic-users",
+    "canonicalQuestionId": 54,
+    "isClusterLead": true,
+    "directAnswer": "月消耗在 300GB–1TB 以上的影音、大文件同步或团队研发用户，应重点核算「单位流量成本（元/GB）」及全节点是否保持 1.0 倍率，并核查条款中是否存在大流量限速或公平使用原则（FUP）。"
+  },
+  {
+    "id": 55,
+    "question": "按量计费机场适合哪些人？",
+    "originalCandidateRoute": "/choose/budget/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "payg-suitability",
+    "canonicalQuestionId": 55,
+    "isClusterLead": true,
+    "directAnswer": "按量计费机场适合使用频率极不规律、平时主要直连仅偶尔查资料或出差备用的用户，核心价值在于避免月付到期未用完造成的流量浪费。"
+  },
+  {
+    "id": 56,
+    "question": "不限时机场是什么意思？",
+    "originalCandidateRoute": "/choose/budget/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "no-expiry-meaning",
+    "canonicalQuestionId": 56,
+    "isClusterLead": true,
+    "directAnswer": "「不限时机场」通常指一次性购买固定总量（如 200GB/600GB），在流量耗尽前不设月度清零期限。但需警惕「永久有效」宣传中的隐藏前提——如连续 N 个月未登录回收账号，或服务商自身停止运营风险。"
+  },
+  {
+    "id": 57,
+    "question": "不限时机场和月付机场哪个好？",
+    "originalCandidateRoute": "/choose/budget/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "no-expiry-vs-monthly",
+    "canonicalQuestionId": 57,
+    "isClusterLead": true,
+    "directAnswer": "高频主力用户选月付更划算（单位 GB 成本通常远低于不限时流量包）；低频备用用户选不限时包更省心。此外，购买大额不限时套餐前务必控制单笔沉淀资金，避免服务商中途变更规则。"
+  },
+  {
+    "id": 58,
+    "question": "月付机场适合哪些用户？",
+    "originalCandidateRoute": "/choose/budget/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "monthly-suitability",
+    "canonicalQuestionId": 58,
+    "isClusterLead": true,
+    "directAnswer": "月付几乎适合所有首次尝试新机场的用户，以及重视资金安全、习惯根据网络环境随时切换主力与备用的长期用户。月付的最大优势是把潜在沉没成本锁定在一个账单周期内。"
+  },
+  {
+    "id": 59,
+    "question": "季付机场划算吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "quarterly-suitability",
+    "canonicalQuestionId": 59,
+    "isClusterLead": true,
+    "directAnswer": "季付通常比月付有小幅折扣且试错风险低于年付，适合已通过 1 个月实测验证稳定、但仍希望观察跨季节与重大活动期间可用率的进阶用户。"
+  },
+  {
+    "id": 60,
+    "question": "年付机场值得买吗？",
+    "originalCandidateRoute": "/choose/budget/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "annual-worth-it",
+    "canonicalQuestionId": 60,
+    "isClusterLead": true,
+    "directAnswer": "年付仅建议在已完成至少 1–2 个月真实环境验证、且即便发生极端中断也可承受单笔金额损失的情况下考虑。部分「轻量年付」虽折合月价极低，但往往伴随较低月流量上限或严格限速条款。"
+  },
+  {
+    "id": 61,
+    "question": "机场买月付还是年付？",
+    "originalCandidateRoute": "/choose/budget/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "monthly-vs-annual",
+    "canonicalQuestionId": 61,
+    "isClusterLead": true,
+    "directAnswer": "首次接触新品牌一律优先月付；确认主力稳定、且对优惠后实际支付总额有明确预算上限时，再酌情考虑季付或轻量年付。对比时必须同时列出「折算月价」与「一次支付总额」。"
+  },
+  {
+    "id": 62,
+    "question": "机场可以长期使用吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "account-and-risk",
+    "clusterName": "账号安全、设备限制与跑路防坑",
+    "targetRoute": "/answers/account-and-risk/",
+    "anchorId": "long-term-usage",
+    "canonicalQuestionId": 62,
+    "isClusterLead": true,
+    "directAnswer": "机场服务理论上可长期使用，但单家服务商受域名封锁、上游线路成本波动与运营变动影响，难以承诺绝对永久可用。稳健策略是「主力月/季付 + 低成本不限时备用」，避免单点依赖。"
+  },
+  {
+    "id": 63,
+    "question": "便宜机场靠谱吗？",
+    "originalCandidateRoute": "/choose/budget/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "is-cheap-reliable",
+    "canonicalQuestionId": 63,
+    "isClusterLead": true,
+    "directAnswer": "便宜机场未必不可靠，但低价通常意味着使用了成本更低的公网直连或高密度共享带宽。在非晚高峰时段表现往往够用，但在晚高峰高并发下更容易出现波动与维护延迟。"
+  },
+  {
+    "id": 64,
+    "question": "低价机场有什么风险？",
+    "originalCandidateRoute": "/choose/budget/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "low-price-risks",
+    "canonicalQuestionId": 64,
+    "isClusterLead": true,
+    "directAnswer": "超低价机场常见三大风险：1. 严重超售导致晚高峰大面积丢包；2. 缺乏有效工单客服或长期失联；3. 低价收割大额年付后跑路（Exit Scam），且部分低价节点 IP 复用率高导致 AI 与流媒体风控频发。"
+  },
+  {
+    "id": 65,
+    "question": "便宜机场推荐看哪些指标？",
+    "originalCandidateRoute": "/choose/budget/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "cheap-selection-metrics",
+    "canonicalQuestionId": 65,
+    "isClusterLead": true,
+    "directAnswer": "评估便宜机场不能只看标价，需同时核查：基础套餐包含流量与倍率（避免 10 元仅 30G 或高倍率）、实际支付周期与隐藏手续费、在线设备数限制以及是否支持按月试错。"
+  },
+  {
+    "id": 66,
+    "question": "高性价比机场怎么判断？",
+    "originalCandidateRoute": "/choose/budget/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "cost-performance-eval",
+    "canonicalQuestionId": 66,
+    "isClusterLead": true,
+    "directAnswer": "高性价比不等于绝对最低价，而是「单位流量成本（实际支付额 ÷ 可用有效流量）× 晚高峰可用率」的综合最优。若 15 元/月可稳定满足刚需，通常优于 5 元/月却频繁断线的方案。"
+  },
+  {
+    "id": 67,
+    "question": "稳定机场推荐看什么？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "basics",
+    "clusterName": "基础概念与新手入门",
+    "targetRoute": "/answers/basics/",
+    "anchorId": "stable-selection-factors",
+    "canonicalQuestionId": 67,
+    "isClusterLead": true,
+    "directAnswer": "判断稳定性不能仅听宣传「99.9% SLA」，而应观察三个信号：入口与中转架构是否具备多线冗余、服务商公告与维护记录是否透明及时、以及不同运营商（电信/联通/移动）在晚高峰的连续波动幅度。"
+  },
+  {
+    "id": 68,
+    "question": "专线机场是什么意思？",
+    "originalCandidateRoute": "/network/",
+    "clusterId": "network-architecture",
+    "clusterName": "专线、中转与直连线路架构",
+    "targetRoute": "/network/",
+    "anchorId": "what-is-dedicated-line",
+    "canonicalQuestionId": 68,
+    "isClusterLead": true,
+    "directAnswer": "「专线机场」在行业中通常指采用 IPLC（国际私有租用线路）或 IEPL（国际以太网专线）等跨境物理专网作为传输通道，避免流量经过普通国际公网出口拥堵节点，从而降低丢包与跨境阻断风险。"
+  },
+  {
+    "id": 69,
+    "question": "IPLC 机场是什么意思？",
+    "originalCandidateRoute": "/network/",
+    "clusterId": "network-iplc-iepl",
+    "clusterName": "IPLC 与 IEPL 专线技术对照",
+    "targetRoute": "/network/iplc-iepl/",
+    "anchorId": "what-is-iplc",
+    "canonicalQuestionId": 69,
+    "isClusterLead": true,
+    "directAnswer": "IPLC（International Private Leased Circuit）指端到端国际私有租用专线，数据包在运营商专有通道内点对点传输，不经过常规公网边界路由节点。在机场语境中常与企业级高价稳定链路绑定宣传。"
+  },
+  {
+    "id": 70,
+    "question": "IEPL 机场是什么意思？",
+    "originalCandidateRoute": "/network/",
+    "clusterId": "network-iplc-iepl",
+    "clusterName": "IPLC 与 IEPL 专线技术对照",
+    "targetRoute": "/network/iplc-iepl/",
+    "anchorId": "what-is-iepl",
+    "canonicalQuestionId": 70,
+    "isClusterLead": true,
+    "directAnswer": "IEPL（International Ethernet Private Line）基于以太网接口与 MPLS/SDH 承载技术，提供更灵活的带宽颗粒度与动态调度能力。相比传统 SDH/TDM 架构的 IPLC，IEPL 部署与扩容效率通常更高。"
+  },
+  {
+    "id": 71,
+    "question": "中转机场是什么意思？",
+    "originalCandidateRoute": "/network/",
+    "clusterId": "network-transit",
+    "clusterName": "中转与直连线路对比",
+    "targetRoute": "/network/transit/",
+    "anchorId": "what-is-transit",
+    "canonicalQuestionId": 71,
+    "isClusterLead": true,
+    "directAnswer": "「中转机场」指用户流量先连接至中国大陆境内 BGP 或单线云服务器入口，再由该入口服务器通过高质量路由或专线转发至海外落地节点。相比纯公网直连，中转可显著改善部分运营商的跨境丢包。"
+  },
+  {
+    "id": 72,
+    "question": "直连机场是什么意思？",
+    "originalCandidateRoute": "/network/",
+    "clusterId": "network-transit",
+    "clusterName": "中转与直连线路对比",
+    "targetRoute": "/network/transit/",
+    "anchorId": "what-is-direct",
+    "canonicalQuestionId": 72,
+    "isClusterLead": true,
+    "directAnswer": "「直连机场」指用户本地设备直接向海外目标 VPS 节点发起代理连接，中间不设国内入口中转机。直连成本最低、链路跳数简单，但在晚高峰极易受到本地宽带国际出口拥塞或端口阻断影响。"
+  },
+  {
+    "id": 73,
+    "question": "专线机场和中转机场哪个好？",
+    "originalCandidateRoute": "/network/",
+    "clusterId": "network-transit",
+    "clusterName": "中转与直连线路对比",
+    "targetRoute": "/network/transit/",
+    "anchorId": "dedicated-vs-transit",
+    "canonicalQuestionId": 73,
+    "isClusterLead": true,
+    "directAnswer": "在真正合规落地的架构下，专线（IPLC/IEPL）在晚高峰丢包率与稳定性上限优于普通公网中转，但成本高出数倍；而优质多线 BGP 中转则以更均衡的价格满足绝大多数日常场景。此外需警惕部分商家把普通公网中转包装为「专线」。"
+  },
+  {
+    "id": 74,
+    "question": "IPLC 和 IEPL 有什么区别？",
+    "originalCandidateRoute": "/network/",
+    "clusterId": "network-iplc-iepl",
+    "clusterName": "IPLC 与 IEPL 专线技术对照",
+    "targetRoute": "/network/iplc-iepl/",
+    "anchorId": "iplc-vs-iepl",
+    "canonicalQuestionId": 74,
+    "isClusterLead": true,
+    "directAnswer": "工程上 IPLC 偏重传统物理/TDM 独占透传回路，IEPL 偏重二层以太网帧级弹性专线。在商用机场宣传中两者常被混用，对终端用户而言，真实体验更多取决于入口 BGP 质量、物理端到端带宽冗余及是否超售。"
+  },
+  {
+    "id": 75,
+    "question": "直连机场和中转机场有什么区别？",
+    "originalCandidateRoute": "/network/",
+    "clusterId": "network-transit",
+    "clusterName": "中转与直连线路对比",
+    "targetRoute": "/network/transit/",
+    "anchorId": "direct-vs-transit",
+    "canonicalQuestionId": 75,
+    "isClusterLead": true,
+    "directAnswer": "直连的优点是无境内入口服务器经手、价格低廉，但对用户自身运营商（如移动直连或电信普通 163 线路）极为挑剔；中转通过国内优质入口统一调度跨境段，能显著降低跨网丢包并提升晚高峰可用性。"
+  },
+  {
+    "id": 76,
+    "question": "专线机场为什么更贵？",
+    "originalCandidateRoute": "/network/",
+    "clusterId": "network-architecture",
+    "clusterName": "专线、中转与直连线路架构",
+    "targetRoute": "/network/",
+    "anchorId": "why-dedicated-expensive",
+    "canonicalQuestionId": 76,
+    "isClusterLead": true,
+    "directAnswer": "正规跨境专线按 Mbps 计费的机房租用成本远高于普通公网 VPS 带宽，且需同时承担国内多线 BGP 入口、跨境专线传输段与海外落地机三重资源开销，因此单 GB 售价天然偏高。"
+  },
+  {
+    "id": 77,
+    "question": "普通用户有必要买专线机场吗？",
+    "originalCandidateRoute": "/network/",
+    "clusterId": "network-architecture",
+    "clusterName": "专线、中转与直连线路架构",
+    "targetRoute": "/network/",
+    "anchorId": "need-dedicated-line",
+    "canonicalQuestionId": 77,
+    "isClusterLead": true,
+    "directAnswer": "若仅用于常规资料查询、代码拉取或偶发视频浏览，且对偶发波动容忍度较高，优质中转通常已足够；仅当面对高频实时视频会议、对晚高峰零容忍或特定商业工作流时，才有必要预算专线方案。"
+  },
+  {
+    "id": 78,
+    "question": "机场能解锁 Netflix 吗？",
+    "originalCandidateRoute": "/choose/streaming/",
+    "clusterId": "streaming",
+    "clusterName": "流媒体与短视频解锁边界",
+    "targetRoute": "/choose/streaming/",
+    "anchorId": "unlock-netflix",
+    "canonicalQuestionId": 78,
+    "isClusterLead": true,
+    "directAnswer": "机场能否看 Netflix（尤其非自制版权剧集）取决于落地节点的出口 IP 是否被 Netflix 识别为合规商业或原生住宅段，而非单纯看网速。即便标注支持，也可能因上游 IP 轮换出现暂时仅看自制剧的情况。"
+  },
+  {
+    "id": 79,
+    "question": "机场能解锁 Disney+ 吗？",
+    "originalCandidateRoute": "/choose/streaming/",
+    "clusterId": "streaming",
+    "clusterName": "流媒体与短视频解锁边界",
+    "targetRoute": "/choose/streaming/",
+    "anchorId": "unlock-disney",
+    "canonicalQuestionId": 79,
+    "isClusterLead": true,
+    "directAnswer": "Disney+ 对代理 IP 段与 DNS 分流检测较为严格，通常需要服务商专门配置流媒体解锁路由或干净地区 IP。购买前应确认目标地区（如港/台/新/美）节点是否有近期可用记录。"
+  },
+  {
+    "id": 80,
+    "question": "机场能看 YouTube 吗？",
+    "originalCandidateRoute": "/choose/streaming/",
+    "clusterId": "streaming",
+    "clusterName": "流媒体与短视频解锁边界",
+    "targetRoute": "/choose/streaming/",
+    "anchorId": "watch-youtube",
+    "canonicalQuestionId": 80,
+    "isClusterLead": true,
+    "directAnswer": "几乎所有正常连通的机场节点均可访问 YouTube，区别主要在于晚高峰能否持续跑满 1080p/4K 码率、是否存在区域性广告策略差异，以及账号登录地区是否会因频繁切换节点触发异常提醒。"
+  },
+  {
+    "id": 81,
+    "question": "机场能用 TikTok 吗？",
+    "originalCandidateRoute": "/choose/streaming/",
+    "clusterId": "streaming",
+    "clusterName": "流媒体与短视频解锁边界",
+    "targetRoute": "/choose/streaming/",
+    "anchorId": "use-tiktok",
+    "canonicalQuestionId": 81,
+    "isClusterLead": true,
+    "directAnswer": "TikTok 不仅检测代理出口 IP 纯净度，还会校验手机 SIM 卡归属地、系统时区、语言及本地 DNS 泄漏情况。单纯换机场节点往往仍无法正常刷流或发视频，需配合正确的设备环境隔离。"
+  },
+  {
+    "id": 82,
+    "question": "机场能用 ChatGPT 吗？",
+    "originalCandidateRoute": "/choose/ai/",
+    "clusterId": "ai-tools",
+    "clusterName": "ChatGPT、Gemini 与 Claude 访问选型",
+    "targetRoute": "/choose/ai/",
+    "anchorId": "use-chatgpt",
+    "canonicalQuestionId": 82,
+    "isClusterLead": true,
+    "directAnswer": "能否稳定使用 ChatGPT 取决于两项硬条件：节点地区在 OpenAI 支持列表内（注意香港节点通常不可用），以及出口 IP 未因大量多人共享滥用而被 Cloudflare 或风控系统拦截。"
+  },
+  {
+    "id": 83,
+    "question": "机场能用 Gemini 吗？",
+    "originalCandidateRoute": "/choose/ai/",
+    "clusterId": "ai-tools",
+    "clusterName": "ChatGPT、Gemini 与 Claude 访问选型",
+    "targetRoute": "/choose/ai/",
+    "anchorId": "use-gemini",
+    "canonicalQuestionId": 83,
+    "isClusterLead": true,
+    "directAnswer": "Google Gemini 对出口地区（如美国、日本、新加坡、英国等支持区）及 IP 归属校验敏感，香港地区节点同样受限。建议使用独立分流规则将 Google AI 相关域名定向至已确认支持区的低风控节点。"
+  },
+  {
+    "id": 84,
+    "question": "机场能用 Claude 吗？",
+    "originalCandidateRoute": "/choose/ai/",
+    "clusterId": "ai-tools",
+    "clusterName": "ChatGPT、Gemini 与 Claude 访问选型",
+    "targetRoute": "/choose/ai/",
+    "anchorId": "use-claude",
+    "canonicalQuestionId": 84,
+    "isClusterLead": true,
+    "directAnswer": "Anthropic Claude 对风控 IP 与高并发共享出口极度敏感，除地区必须在支持列表内（美/英/日/新等），频繁切换多国 IP 还可能触发账号封禁验证。建议使用固定单区干净出口节点访问 Claude。"
+  },
+  {
+    "id": 85,
+    "question": "ChatGPT 机场推荐怎么选？",
+    "originalCandidateRoute": "/choose/ai/",
+    "clusterId": "ai-tools",
+    "clusterName": "ChatGPT、Gemini 与 Claude 访问选型",
+    "targetRoute": "/choose/ai/",
+    "anchorId": "chatgpt-selection-guide",
+    "canonicalQuestionId": 85,
+    "isClusterLead": true,
+    "directAnswer": "挑选 ChatGPT 适用机场应核查：是否提供独立标记的 AI 专属/低风控落地节点、支持美/日/新等合规地区、单节点并发污染控制情况，以及是否承诺不与其他重度爬虫流量混用同一出口。"
+  },
+  {
+    "id": 86,
+    "question": "流媒体解锁机场怎么选？",
+    "originalCandidateRoute": "/choose/streaming/",
+    "clusterId": "streaming",
+    "clusterName": "流媒体与短视频解锁边界",
+    "targetRoute": "/choose/streaming/",
+    "anchorId": "streaming-selection-guide",
+    "canonicalQuestionId": 86,
+    "isClusterLead": true,
+    "directAnswer": "流媒体选型应重点看：落地地区库是否匹配想看的片源（如日区动漫/美区剧集）、是否采用流媒体解锁分流落地（而非直出机房 IP）以及客户端是否已预置流媒体分流规则组。"
+  },
+  {
+    "id": 87,
+    "question": "Netflix 机场推荐看什么？",
+    "originalCandidateRoute": "/choose/streaming/",
+    "clusterId": "streaming",
+    "clusterName": "流媒体与短视频解锁边界",
+    "targetRoute": "/choose/streaming/",
+    "anchorId": "netflix-selection-guide",
+    "canonicalQuestionId": 87,
+    "isClusterLead": true,
+    "directAnswer": "针对 Netflix 的选型重点是「非自制剧解锁稳定率」与「跨区延迟」：优先选择提供原生 IP 或 DNS 解锁方案的港/台/新/日/美节点，同时核查 4K 流媒体消耗是否会因高倍率节点导致流量快速见底。"
+  },
+  {
+    "id": 88,
+    "question": "TikTok 机场推荐看什么？",
+    "originalCandidateRoute": "/choose/streaming/",
+    "clusterId": "streaming",
+    "clusterName": "流媒体与短视频解锁边界",
+    "targetRoute": "/choose/streaming/",
+    "anchorId": "tiktok-selection-guide",
+    "canonicalQuestionId": 88,
+    "isClusterLead": true,
+    "directAnswer": "运营或高频使用 TikTok 需关注目标国家原生/住宅特征 IP、静态出口稳定性及 UDP 协议兼容；若是跨境电商或矩阵账号运营，更应评估独享静态 IP 方案而非普通多人共享机场。"
+  },
+  {
+    "id": 89,
+    "question": "机场原生 IP 是什么意思？",
+    "originalCandidateRoute": "/network/",
+    "clusterId": "network-native-ip",
+    "clusterName": "原生 IP、住宅 IP 与静态/动态 IP",
+    "targetRoute": "/network/native-ip/",
+    "anchorId": "what-is-native-ip",
+    "canonicalQuestionId": 89,
+    "isClusterLead": true,
+    "directAnswer": "「原生 IP」指 IP 地址的 WHOIS 注册归属地与当前部署服务器所在的实际物理机房国家/地区完全一致（非跨国广播 IP）。原生 IP 在流媒体版权判定和平台地区识别中通常更具优势。"
+  },
+  {
+    "id": 90,
+    "question": "原生 IP 机场有什么用？",
+    "originalCandidateRoute": "/network/",
+    "clusterId": "network-native-ip",
+    "clusterName": "原生 IP、住宅 IP 与静态/动态 IP",
+    "targetRoute": "/network/native-ip/",
+    "anchorId": "native-ip-uses",
+    "canonicalQuestionId": 90,
+    "isClusterLead": true,
+    "directAnswer": "原生 IP 主要用于解决流媒体非自制版权剧解锁（Netflix/Disney+/BBC iPlayer）、海外本地化应用地区校验，以及部分对数据中心广播 IP 较为严格的 AI 或电商登录风控场景。"
+  },
+  {
+    "id": 91,
+    "question": "机场住宅 IP 是什么意思？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "network-native-ip",
+    "clusterName": "原生 IP、住宅 IP 与静态/动态 IP",
+    "targetRoute": "/network/native-ip/",
+    "anchorId": "what-is-residential-ip",
+    "canonicalQuestionId": 91,
+    "isClusterLead": true,
+    "directAnswer": "「住宅 IP」指归属于当地宽带 ISP（面向家庭宽带用户分配，ASN 类型为 ISP）而非云主机/IDC 数据中心的 IP 段。由于风控权重接近真实家庭网络，住宅 IP 常用于高风控账号保护，但成本与带宽上限与普通机场差异极大。"
+  },
+  {
+    "id": 92,
+    "question": "机场动态 IP 和静态 IP 有什么区别？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "network-native-ip",
+    "clusterName": "原生 IP、住宅 IP 与静态/动态 IP",
+    "targetRoute": "/network/native-ip/",
+    "anchorId": "dynamic-vs-static-ip",
+    "canonicalQuestionId": 92,
+    "isClusterLead": true,
+    "directAnswer": "动态 IP 在重连或周期轮换时会改变出口地址，有助于一定程度规避单 IP 封禁，但易触发金融/AI 平台异地登录风控；静态 IP 出口地址长期固定，适合绑定白名单、远程办公及长期维护固定身份的账号。"
+  },
+  {
+    "id": 93,
+    "question": "机场为什么有些节点不能看流媒体？",
+    "originalCandidateRoute": "/choose/streaming/",
+    "clusterId": "streaming",
+    "clusterName": "流媒体与短视频解锁边界",
+    "targetRoute": "/choose/streaming/",
+    "anchorId": "why-some-nodes-fail-streaming",
+    "canonicalQuestionId": 93,
+    "isClusterLead": true,
+    "directAnswer": "常见原因有二：一是该节点所在云机房 IP 段已被流媒体平台拉黑，仅能看自制剧或直接报错；二是客户端分流规则错误，将流媒体域名误路由到了不支持解锁的地区节点或国内直连通道。"
+  },
+  {
+    "id": 94,
+    "question": "机场为什么有些节点不能用 AI 工具？",
+    "originalCandidateRoute": "/choose/ai/",
+    "clusterId": "ai-tools",
+    "clusterName": "ChatGPT、Gemini 与 Claude 访问选型",
+    "targetRoute": "/choose/ai/",
+    "anchorId": "why-some-nodes-fail-ai",
+    "canonicalQuestionId": 94,
+    "isClusterLead": true,
+    "directAnswer": "多因两类限制：首先目标节点位于 AI 服务商未开放地区（如香港或部分未授权区域）；其次该节点作为热门公共出口并发请求过多，被 Cloudflare 质询或被 AI 平台识别为高风险机房代理。"
+  },
+  {
+    "id": 95,
+    "question": "机场优惠码在哪里找？",
+    "originalCandidateRoute": "/deals/",
+    "clusterId": "deals-and-trials",
+    "clusterName": "优惠码核验与低门槛试用",
+    "targetRoute": "/deals/",
+    "anchorId": "where-to-find-coupons",
+    "canonicalQuestionId": 95,
+    "isClusterLead": true,
+    "directAnswer": "可信的优惠码主要来源于服务商官方公告渠道（官网弹窗、Telegram 官方频道、邮件通知）及经核验的公开合作档案页。对第三方渠道采集的优惠码，使用前务必在官方结账页核对大小写与实际减免金额。"
+  },
+  {
+    "id": 96,
+    "question": "机场折扣码怎么用？",
+    "originalCandidateRoute": "/deals/",
+    "clusterId": "deals-and-trials",
+    "clusterName": "优惠码核验与低门槛试用",
+    "targetRoute": "/deals/",
+    "anchorId": "how-to-use-coupons",
+    "canonicalQuestionId": 96,
+    "isClusterLead": true,
+    "directAnswer": "在官网选购套餐进入订单确认/结账界面时，在「优惠码/Promo Code」输入框按原样（区分大小写、不含多余空格）粘贴并点击验证，确认应付总额实际扣减后再付款；同时注意是否仅限首单或年付可用。"
+  },
+  {
+    "id": 97,
+    "question": "机场优惠活动靠谱吗？",
+    "originalCandidateRoute": "/deals/",
+    "clusterId": "deals-and-trials",
+    "clusterName": "优惠码核验与低门槛试用",
+    "targetRoute": "/deals/",
+    "anchorId": "are-promos-reliable",
+    "canonicalQuestionId": 97,
+    "isClusterLead": true,
+    "directAnswer": "节假日促销在正规长期服务商处较为常见，但需警惕两类套路：一是先涨原价再打折；二是「买二年送一年」等超长锁定期促销，实质是在提前透支未来风险。优惠活动不得替代对条款与月付试错的核查。"
+  },
+  {
+    "id": 98,
+    "question": "免费试用机场安全吗？",
+    "originalCandidateRoute": "/deals/",
+    "clusterId": "deals-and-trials",
+    "clusterName": "优惠码核验与低门槛试用",
+    "targetRoute": "/deals/",
+    "anchorId": "is-free-trial-safe",
+    "canonicalQuestionId": 98,
+    "isClusterLead": true,
+    "directAnswer": "短期官方免费试用本身通常仅消耗临时测试流量，但仍须注意两项安全边界：1. 切勿使用个人常用主力邮箱密码直接注册；2. 若试用要求下载来源不明的闭源定制客户端，应谨慎评估系统权限风险。"
+  },
+  {
+    "id": 99,
+    "question": "一元试用机场值得买吗？",
+    "originalCandidateRoute": "/deals/",
+    "clusterId": "deals-and-trials",
+    "clusterName": "优惠码核验与低门槛试用",
+    "targetRoute": "/deals/",
+    "anchorId": "is-one-yuan-trial-worth-it",
+    "canonicalQuestionId": 99,
+    "isClusterLead": true,
+    "directAnswer": "「一元试用」的价值在于低成本验证面板操作、订阅导入格式与基础连通性，但往往存在极低流量上限（如 1–5GB）、仅开放部分试听节点或限制试用时长（如 1 天/3 天）。不要用非高峰试用的短暂顺畅直接推论长期稳定。"
+  },
+  {
+    "id": 100,
+    "question": "机场试用应该测试什么？",
+    "originalCandidateRoute": "/deals/",
+    "clusterId": "deals-and-trials",
+    "clusterName": "优惠码核验与低门槛试用",
+    "targetRoute": "/deals/",
+    "anchorId": "what-to-test-in-trial",
+    "canonicalQuestionId": 100,
+    "isClusterLead": true,
+    "directAnswer": "试用期应重点实测四项：1. 在晚上 20:30–22:30 晚高峰打开目标网页与 4K 视频的缓冲表现；2. 核心地区节点（港/新/日/美）的 URL Test 真实响应；3. 常用客户端（Clash/Shadowrocket 等）规则分流是否正常；4. 客服或工单响应是否真实存在。"
+  },
+  {
+    "id": 101,
+    "question": "机场购买前要注意什么？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "account-and-risk",
+    "clusterName": "账号安全、设备限制与跑路防坑",
+    "targetRoute": "/answers/account-and-risk/",
+    "anchorId": "pre-purchase-checklist",
+    "canonicalQuestionId": 101,
+    "isClusterLead": true,
+    "directAnswer": "付款前必须核对六项：实际支付总额与计费周期（是否含隐藏支付手续费）、节点倍率说明、流量重置机制、同时在线设备上限、服务协议中的禁止用途与退款政策，以及官方备用地址获取方式。"
+  },
+  {
+    "id": 102,
+    "question": "机场跑路是什么意思？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "account-and-risk",
+    "clusterName": "账号安全、设备限制与跑路防坑",
+    "targetRoute": "/answers/account-and-risk/",
+    "anchorId": "what-is-exit-scam",
+    "canonicalQuestionId": 102,
+    "isClusterLead": true,
+    "directAnswer": "「机场跑路」指运营方在未提前通知用户或退还剩余余额的情况下，突然关闭官网、下线全部节点服务器并失联，导致用户已购买的未到期套餐权益彻底作废。"
+  },
+  {
+    "id": 103,
+    "question": "怎么判断机场会不会跑路？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "account-and-risk",
+    "clusterName": "账号安全、设备限制与跑路防坑",
+    "targetRoute": "/answers/account-and-risk/",
+    "anchorId": "how-to-spot-exit-risk",
+    "canonicalQuestionId": 103,
+    "isClusterLead": true,
+    "directAnswer": "高风险信号包括：突然推出超低价「终身/三年/五年买断」大额吸金促销、频繁更换不知名匿名收款通道、工单长期无人回复且官方公告群禁言、以及缺乏清晰历史运营轨迹的匿名新站。"
+  },
+  {
+    "id": 104,
+    "question": "机场官网打不开怎么办？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "troubleshooting",
+    "clusterName": "断联排查与域名失联应急",
+    "targetRoute": "/answers/troubleshooting/",
+    "anchorId": "official-site-unreachable",
+    "canonicalQuestionId": 104,
+    "isClusterLead": true,
+    "directAnswer": "官网打不开多数是主域名遭遇 DNS 污染或局部屏蔽，而非立即跑路。可先尝试通过已有的代理节点访问（若节点仍通），或从此前保存的官方公告渠道/发布页核对最新防失联备用域名。"
+  },
+  {
+    "id": 105,
+    "question": "机场客服联系不上怎么办？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "troubleshooting",
+    "clusterName": "断联排查与域名失联应急",
+    "targetRoute": "/answers/troubleshooting/",
+    "anchorId": "support-unreachable",
+    "canonicalQuestionId": 105,
+    "isClusterLead": true,
+    "directAnswer": "先在官网面板检查工单系统历史状态与公告栏是否提及假期/维护暂停；同时核对是否加入了官方通知群组（如 Telegram 频道）。若所有渠道超过数日完全停摆且节点同步中断，则需启动备用服务并停止续费。"
+  },
+  {
+    "id": 106,
+    "question": "机场订阅突然不能用了怎么办？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "troubleshooting",
+    "clusterName": "断联排查与域名失联应急",
+    "targetRoute": "/answers/troubleshooting/",
+    "anchorId": "sub-suddenly-stopped",
+    "canonicalQuestionId": 106,
+    "isClusterLead": true,
+    "directAnswer": "订阅突然不可用先按顺序排查：登录面板核对剩余流量与有效期是否归零；检查是否因并发设备超限或违规触发临时封禁；手动刷新一次订阅拉取新配置；最后查看官方公告是否发生机房迁移。"
+  },
+  {
+    "id": 107,
+    "question": "机场被封了怎么办？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "troubleshooting",
+    "clusterName": "断联排查与域名失联应急",
+    "targetRoute": "/answers/troubleshooting/",
+    "anchorId": "airport-blocked",
+    "canonicalQuestionId": 107,
+    "isClusterLead": true,
+    "directAnswer": "当特定入口 IP 或域名被阻断时，正常运维的服务商会在数小时至一两天内切换入口域名或迁移端口，并在公告中要求用户更新订阅。用户侧只需确保客户端保持可更新状态并保存好发布页即可。"
+  },
+  {
+    "id": 108,
+    "question": "机场换域名怎么办？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "troubleshooting",
+    "clusterName": "断联排查与域名失联应急",
+    "targetRoute": "/answers/troubleshooting/",
+    "anchorId": "domain-changed",
+    "canonicalQuestionId": 108,
+    "isClusterLead": true,
+    "directAnswer": "遇到服务商换域名，切勿直接通过搜索引擎点击来路不明的同名广告站，以免遭遇钓鱼诈骗。应通过已保存的发布页、官方邮件通知或旧面板内置公告链接验证新域名真实性。"
+  },
+  {
+    "id": 109,
+    "question": "机场公告在哪里看？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "troubleshooting",
+    "clusterName": "断联排查与域名失联应急",
+    "targetRoute": "/answers/troubleshooting/",
+    "anchorId": "where-to-read-notices",
+    "canonicalQuestionId": 109,
+    "isClusterLead": true,
+    "directAnswer": "权威公告通常位于官网用户后台首页的公告弹窗、已验证的官方 Telegram 频道、或者通过注册邮箱发送的运维通知。不要轻信非官方 QQ 群或第三方自媒体转述的停服/迁移指令。"
+  },
+  {
+    "id": 110,
+    "question": "机场备用官网有什么用？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "troubleshooting",
+    "clusterName": "断联排查与域名失联应急",
+    "targetRoute": "/answers/troubleshooting/",
+    "anchorId": "backup-domain-purpose",
+    "canonicalQuestionId": 110,
+    "isClusterLead": true,
+    "directAnswer": "备用官网（防失联发布页域名）用于在主域名被区域性屏蔽时，仍能正常登录面板续费、提交工单、重置订阅链接与查看运维公告，是保障长期连续使用的重要入口。"
+  },
+  {
+    "id": 111,
+    "question": "机场导航是什么？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "basics",
+    "clusterName": "基础概念与新手入门",
+    "targetRoute": "/answers/basics/",
+    "anchorId": "what-is-airport-directory",
+    "canonicalQuestionId": 111,
+    "isClusterLead": true,
+    "directAnswer": "机场导航是按线路类型、价格区间、客户端兼容性与运营状态等维度聚合多家代理服务档案与官网核验信息的索引页，核心作用是降低信息搜寻与辨别仿冒官网的成本。"
+  },
+  {
+    "id": 112,
+    "question": "梯子导航是什么？",
+    "originalCandidateRoute": "/choose/ladder/",
+    "clusterId": "ladder-terms",
+    "clusterName": "梯子与科学上网泛词解析",
+    "targetRoute": "/choose/ladder/",
+    "anchorId": "what-is-ladder-directory",
+    "canonicalQuestionId": 112,
+    "isClusterLead": true,
+    "directAnswer": "「梯子导航」与机场导航功能相近，但覆盖面通常更偏向新手向工具聚合——除了节点服务索引外，还会同步整理开源代理客户端下载来源、入门教程与常见概念对比。"
+  },
+  {
+    "id": 113,
+    "question": "机场排行榜靠谱吗？",
+    "originalCandidateRoute": "/top/",
+    "clusterId": "rankings",
+    "clusterName": "排行榜与天梯榜评估标准",
+    "targetRoute": "/top/",
+    "anchorId": "are-rankings-reliable",
+    "canonicalQuestionId": 113,
+    "isClusterLead": true,
+    "directAnswer": "机场排行榜的参考价值完全取决于其「排序透明度」。若榜单混合了广告置顶却伪装成纯客观实测打分，则可信度极低；只有明确披露商业推荐席位、并公开筛选标准与待核验状态的榜单才具备参考价值。"
+  },
+  {
+    "id": 114,
+    "question": "机场天梯榜靠谱吗？",
+    "originalCandidateRoute": "/top/",
+    "clusterId": "rankings",
+    "clusterName": "排行榜与天梯榜评估标准",
+    "targetRoute": "/top/",
+    "anchorId": "are-ladder-charts-reliable",
+    "canonicalQuestionId": 114,
+    "isClusterLead": true,
+    "directAnswer": "「天梯榜」常以主观分级（如 T0/T1）吸引眼球，但网络表现因地区运营商、测试时段与个人预算差异极大，不存在放之四海而皆准的单一梯队。看天梯榜应先读懂其排名的硬性约束前提。"
+  },
+  {
+    "id": 115,
+    "question": "2026 机场天梯榜怎么排名？",
+    "originalCandidateRoute": "/top/",
+    "clusterId": "rankings",
+    "clusterName": "排行榜与天梯榜评估标准",
+    "targetRoute": "/top/",
+    "anchorId": "ranking-methodology-2026",
+    "canonicalQuestionId": 115,
+    "isClusterLead": true,
+    "directAnswer": "合规透明的 2026 机场榜单应将「固定商业合作推荐席位」与「客观条件排序视图」清晰隔离；客观视图按核验状态、计费单价、可用地区、协议支持及是否有独立可查测试证据进行逐层筛选，未核验品牌不得虚构评分。"
+  },
+  {
+    "id": 116,
+    "question": "机场推荐榜单应该看哪些维度？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "source-credibility",
+    "clusterName": "第三方评测与社区可信度评价",
+    "targetRoute": "/answers/source-credibility/",
+    "anchorId": "ranking-dimensions",
+    "canonicalQuestionId": 116,
+    "isClusterLead": true,
+    "directAnswer": "可信的榜单至少应包含七项可核查维度：实付总价与折算月价、流量重置与倍率规则、支持客户端与协议清单、并发设备限制、晚高峰不同运营商实测样本、风险与停服记录，以及推广佣金披露。"
+  },
+  {
+    "id": 117,
+    "question": "机场评测文章可信吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "source-credibility",
+    "clusterName": "第三方评测与社区可信度评价",
+    "targetRoute": "/answers/source-credibility/",
+    "anchorId": "are-reviews-credible",
+    "canonicalQuestionId": 117,
+    "isClusterLead": true,
+    "directAnswer": "机场评测文章的真实度参差不齐。判断可信度主要看三点：是否标注了测试日期、本地网络运营商、时间段与具体测试设备；是否同时写明了缺点与适用限制；以及是否如实披露返佣推广链接（aff）。"
+  },
+  {
+    "id": 118,
+    "question": "机场推荐知乎可信吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "source-credibility",
+    "clusterName": "第三方评测与社区可信度评价",
+    "targetRoute": "/answers/source-credibility/",
+    "anchorId": "zhihu-credibility",
+    "canonicalQuestionId": 118,
+    "isClusterLead": true,
+    "directAnswer": "知乎上「机场推荐」相关回答存在较高比例的商业软文与返佣引流内容，部分榜单文章甚至通过多账号互赞刷前排。阅读时需警惕「全好评、不写缺点、只放短链接且不写实测日期」的回答，交叉核对独立条款。"
+  },
+  {
+    "id": 119,
+    "question": "机场推荐 GitHub 可信吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "source-credibility",
+    "clusterName": "第三方评测与社区可信度评价",
+    "targetRoute": "/answers/source-credibility/",
+    "anchorId": "github-credibility",
+    "canonicalQuestionId": 119,
+    "isClusterLead": true,
+    "directAnswer": "GitHub 上既有高价值的开源客户端代码库（如 Mihomo、sing-box），也存在大量伪装成开源项目的纯 Markdown 机场推广导航页。辨别关键在于看仓库是否包含可编译源码、真实 Issue 讨论与长期版本 Release，而非仅有一个挂满注册链接的 README。"
+  },
+  {
+    "id": 120,
+    "question": "机场推荐 Reddit 可信吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "source-credibility",
+    "clusterName": "第三方评测与社区可信度评价",
+    "targetRoute": "/answers/source-credibility/",
+    "anchorId": "reddit-credibility",
+    "canonicalQuestionId": 120,
+    "isClusterLead": true,
+    "directAnswer": "Reddit（如 r/VPN、r/privacy 等版块）的讨论主要立足于欧美隐私法规、海外商业 VPN（WireGuard/OpenVPN）与本地流媒体需求，对中国大陆跨境链路拥塞、机场订阅体系及三网优化几乎不具直接对照性，切忌生搬硬套。"
+  },
+  {
+    "id": 121,
+    "question": "机场评测应该看速度还是稳定性？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "source-credibility",
+    "clusterName": "第三方评测与社区可信度评价",
+    "targetRoute": "/answers/source-credibility/",
+    "anchorId": "speed-vs-stability",
+    "canonicalQuestionId": 121,
+    "isClusterLead": true,
+    "directAnswer": "实用优先级应为「稳定性（可用率与低丢包）> 晚高峰可用速度 > 闲时极限峰值」。闲时跑出 500Mbps 但晚高峰频繁断流的服务，实际体验远逊于全天候稳定维持 50Mbps–100Mbps 的线路。"
+  },
+  {
+    "id": 122,
+    "question": "机场评测应该看价格还是线路？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "source-credibility",
+    "clusterName": "第三方评测与社区可信度评价",
+    "targetRoute": "/answers/source-credibility/",
+    "anchorId": "price-vs-line",
+    "canonicalQuestionId": 122,
+    "isClusterLead": true,
+    "directAnswer": "应先根据自身预算锁定可承受价格上限，再在该区间内优选线路架构（直连/中转/专线）更透明、口碑更稳的服务；脱离预算谈专线没有意义，而盲目追求低价忽视线路则极易踩中超售陷阱。"
+  },
+  {
+    "id": 123,
+    "question": "机场推荐里常见的坑有哪些？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "account-and-risk",
+    "clusterName": "账号安全、设备限制与跑路防坑",
+    "targetRoute": "/answers/account-and-risk/",
+    "anchorId": "common-pitfalls",
+    "canonicalQuestionId": 123,
+    "isClusterLead": true,
+    "directAnswer": "常见四大坑：1. 被「不限速/不限流量/永久有效」绝对化宣传诱导；2. 忽略节点倍率导致流量瞬间见底；3. 直接购买大额年付未留退路；4. 从非官方渠道下载被篡改的破解客户端。"
+  },
+  {
+    "id": 124,
+    "question": "机场新手最容易踩哪些坑？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "account-and-risk",
+    "clusterName": "账号安全、设备限制与跑路防坑",
+    "targetRoute": "/answers/account-and-risk/",
+    "anchorId": "beginner-pitfalls",
+    "canonicalQuestionId": 124,
+    "isClusterLead": true,
+    "directAnswer": "新手最常踩的坑是：混淆「客户端」与「机场」导致去 App Store 买了付费软件却不知仍需购买订阅；用主力常用密码在陌生网站注册；以及购买前未确认客户端（如 iOS 小火箭或桌面端）是否已提前备妥。"
+  },
+  {
+    "id": 125,
+    "question": "机场套餐名字怎么看？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "account-and-risk",
+    "clusterName": "账号安全、设备限制与跑路防坑",
+    "targetRoute": "/answers/account-and-risk/",
+    "anchorId": "how-to-read-plan-names",
+    "canonicalQuestionId": 125,
+    "isClusterLead": true,
+    "directAnswer": "读懂套餐名需拆解四个要素：计费周期（月/季/年/不限时）、月度或总计流量额度、是否包含专属倍率或入口限制（如「轻量版」可能限制部分专线节点），以及「独享」是否真的提供独立公网 IP。"
+  },
+  {
+    "id": 126,
+    "question": "机场在线设备数是什么意思？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "account-and-risk",
+    "clusterName": "账号安全、设备限制与跑路防坑",
+    "targetRoute": "/answers/account-and-risk/",
+    "anchorId": "online-device-limit",
+    "canonicalQuestionId": 126,
+    "isClusterLead": true,
+    "directAnswer": "「在线设备数」指同一时间通过你的订阅链接向服务器发起并发连接的不同终端 IP/设备上限（例如限制 3 台或 5 台），并非指最多只能在几台设备上安装客户端。"
+  },
+  {
+    "id": 127,
+    "question": "机场限制设备数量吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "account-and-risk",
+    "clusterName": "账号安全、设备限制与跑路防坑",
+    "targetRoute": "/answers/account-and-risk/",
+    "anchorId": "does-it-limit-devices",
+    "canonicalQuestionId": 127,
+    "isClusterLead": true,
+    "directAnswer": "绝大多数机场会限制同时在线设备数（常见 2–5 台），少部分明确宣称「不限制设备数」。但即便宣称不限，服务协议中通常仍禁止公开分享、转卖或异常高频多地并发滥用。"
+  },
+  {
+    "id": 128,
+    "question": "机场可以多人共用吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "account-and-risk",
+    "clusterName": "账号安全、设备限制与跑路防坑",
+    "targetRoute": "/answers/account-and-risk/",
+    "anchorId": "can-share-account",
+    "canonicalQuestionId": 128,
+    "isClusterLead": true,
+    "directAnswer": "仅在服务协议明确允许家庭小范围使用且在线设备数充足的前提下可有限共用；多人异地共用同一账户不仅极易触发 IP 并发风控封号，还存在登录密码、账单记录与订阅控制权互相暴露的风险。"
+  },
+  {
+    "id": 129,
+    "question": "机场共享账号安全吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "account-and-risk",
+    "clusterName": "账号安全、设备限制与跑路防坑",
+    "targetRoute": "/answers/account-and-risk/",
+    "anchorId": "is-shared-account-safe",
+    "canonicalQuestionId": 129,
+    "isClusterLead": true,
+    "directAnswer": "合租或购买低价「共享成品账号」安全隐患极高：账号控制权掌握在发起者手中，随时可能被改密踢出、订阅被他人泄漏触发风控封禁，且无法保护个人账号与访问记录隔离。"
+  },
+  {
+    "id": 130,
+    "question": "机场账号被封是什么原因？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "account-and-risk",
+    "clusterName": "账号安全、设备限制与跑路防坑",
+    "targetRoute": "/answers/account-and-risk/",
+    "anchorId": "why-account-banned",
+    "canonicalQuestionId": 130,
+    "isClusterLead": true,
+    "directAnswer": "账号被封常见原因包括：将个人订阅链接公开发布到社交平台或论坛导致并发爆表；触发服务协议严禁的 BT 版权下载、端口扫描、垃圾邮件群发或恶意攻击；以及信用卡/支付渠道发生恶意拒付（Chargeback）。"
+  },
+  {
+    "id": 131,
+    "question": "机场订阅链接可以分享给别人吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "account-and-risk",
+    "clusterName": "账号安全、设备限制与跑路防坑",
+    "targetRoute": "/answers/account-and-risk/",
+    "anchorId": "can-share-subscription-link",
+    "canonicalQuestionId": 131,
+    "isClusterLead": true,
+    "directAnswer": "绝不应把个人订阅链接随意转发给陌生人或在公开帖中截图展示。订阅链接本身等同于流量与节点使用凭证，任何拿到链接的人都可以直接消耗你的流量并引发多 IP 异常封禁。"
+  },
+  {
+    "id": 132,
+    "question": "机场订阅链接泄露怎么办？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "account-and-risk",
+    "clusterName": "账号安全、设备限制与跑路防坑",
+    "targetRoute": "/answers/account-and-risk/",
+    "anchorId": "sub-link-leaked",
+    "canonicalQuestionId": 132,
+    "isClusterLead": true,
+    "directAnswer": "一旦怀疑订阅链接泄露，应立即登录机场官网用户中心点击「重置订阅链接 / Reset Subscription」，并修改账户登录密码；随后在自己常用设备上删除旧订阅并重新导入新链接。"
+  },
+  {
+    "id": 133,
+    "question": "机场是否支持 Clash Verge？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-clash-verge-rev",
+    "clusterName": "Clash Verge Rev 桌面配置",
+    "targetRoute": "/software/clash-verge-rev/",
+    "anchorId": "support-clash-verge",
+    "canonicalQuestionId": 133,
+    "isClusterLead": true,
+    "directAnswer": "绝大多数主流机场均支持 Clash Verge Rev，因其底层采用 Clash Meta（Mihomo）内核，向下兼容标准 Clash YAML 订阅格式。导入时选择服务商面板的「Clash 订阅」即可。"
+  },
+  {
+    "id": 134,
+    "question": "机场是否支持 Clash Meta？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-mihomo",
+    "clusterName": "Mihomo（Clash Meta）内核兼容",
+    "targetRoute": "/software/mihomo/",
+    "anchorId": "support-clash-meta",
+    "canonicalQuestionId": 134,
+    "isClusterLead": true,
+    "directAnswer": "支持 Clash 订阅的机场基本均兼容 Clash Meta，且支持新协议（如 VLESS Reality、Hysteria2）的服务商更会专门优化 Clash Meta 订阅输出。"
+  },
+  {
+    "id": 135,
+    "question": "机场是否支持 Mihomo？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-mihomo",
+    "clusterName": "Mihomo（Clash Meta）内核兼容",
+    "targetRoute": "/software/mihomo/",
+    "anchorId": "support-mihomo",
+    "canonicalQuestionId": 135,
+    "isClusterLead": true,
+    "directAnswer": "Mihomo 即原 Clash.Meta 内核的最新官方名称。凡是兼容 Clash YAML 或 Clash Meta 的机场订阅均可直接被基于 Mihomo 内核的客户端识别与运行。"
+  },
+  {
+    "id": 136,
+    "question": "机场是否支持 Shadowrocket？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-shadowrocket",
+    "clusterName": "Shadowrocket（小火箭）指南",
+    "targetRoute": "/software/shadowrocket/",
+    "anchorId": "support-shadowrocket",
+    "canonicalQuestionId": 136,
+    "isClusterLead": true,
+    "directAnswer": "Shadowrocket 兼容性极广，几乎所有主流机场均提供通用 Base64 订阅或一键导入链接支持 Shadowrocket。若机场主推纯 Clash YAML，需留意服务商是否同步开启了通用订阅转换。"
+  },
+  {
+    "id": 137,
+    "question": "机场是否支持 Quantumult X？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-quantumult-x",
+    "clusterName": "Quantumult X（圈 X）兼容",
+    "targetRoute": "/software/quantumult-x/",
+    "anchorId": "support-qx",
+    "canonicalQuestionId": 137,
+    "isClusterLead": true,
+    "directAnswer": "多数老牌及中大型机场会在面板提供 Quantumult X 专用节点订阅或重写格式；部分仅提供通用节点或 Clash 格式的服务商，则需利用 QX 内置解析器或官方推荐的订阅格式转换入口。"
+  },
+  {
+    "id": 138,
+    "question": "机场是否支持 Surge？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-surge",
+    "clusterName": "Surge 苹果生态配置",
+    "targetRoute": "/software/surge/",
+    "anchorId": "support-surge",
+    "canonicalQuestionId": 138,
+    "isClusterLead": true,
+    "directAnswer": "支持 Surge 的机场通常会在后台提供专用的 Surge 托管配置（Managed Config）或节点列表链接；由于 Surge 配置语法相对独立，购买前应核查面板是否明确列出 Surge 适配支持。"
+  },
+  {
+    "id": 139,
+    "question": "机场是否支持 Stash？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-stash",
+    "clusterName": "Stash iOS/macOS 兼容",
+    "targetRoute": "/software/stash/",
+    "anchorId": "support-stash",
+    "canonicalQuestionId": 139,
+    "isClusterLead": true,
+    "directAnswer": "Stash 完全兼容 Clash 配置文件格式（YAML），因此只要机场提供标准 Clash 或 Mihomo 订阅地址，即可直接导入 Stash 使用，无需额外复杂转换。"
+  },
+  {
+    "id": 140,
+    "question": "机场是否支持 v2rayN？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-v2rayn",
+    "clusterName": "v2rayN Windows/Linux 指南",
+    "targetRoute": "/software/v2rayn/",
+    "anchorId": "support-v2rayn",
+    "canonicalQuestionId": 140,
+    "isClusterLead": true,
+    "directAnswer": "v2rayN 原生支持通用 Base64 节点订阅（SS/VMess/VLESS/Trojan 等），新版 v2rayN 亦可调用 Mihomo/sing-box 内核运行更多格式，对主流机场兼容性极高。"
+  },
+  {
+    "id": 141,
+    "question": "机场是否支持 v2rayNG？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-v2rayng",
+    "clusterName": "v2rayNG Android 指南",
+    "targetRoute": "/software/v2rayng/",
+    "anchorId": "support-v2rayng",
+    "canonicalQuestionId": 141,
+    "isClusterLead": true,
+    "directAnswer": "v2rayNG 兼容大多数机场的通用订阅链接及 V2Ray/Xray 节点协议；但对于仅依赖 Hysteria2 等最新协议且仅输出 Clash YAML 的机场，需核对 v2rayNG 版本及内核支持情况。"
+  },
+  {
+    "id": 142,
+    "question": "机场是否支持 sing-box？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-sing-box",
+    "clusterName": "sing-box 通用内核与 JSON 配置",
+    "targetRoute": "/software/sing-box/",
+    "anchorId": "support-sing-box",
+    "canonicalQuestionId": 142,
+    "isClusterLead": true,
+    "directAnswer": "由于 sing-box 要求严格规范的 JSON 配置文件，并非所有机场面板都原生提供 sing-box 一键订阅链接。选购前应确认面板是否列出「sing-box」专用导出选项，或支持稳定订阅转换。"
+  },
+  {
+    "id": 143,
+    "question": "机场是否支持 Hiddify？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-hiddify",
+    "clusterName": "Hiddify 跨平台客户端兼容",
+    "targetRoute": "/software/hiddify/",
+    "anchorId": "support-hiddify",
+    "canonicalQuestionId": 143,
+    "isClusterLead": true,
+    "directAnswer": "Hiddify 客户端底层兼容 sing-box 及主流 Clash/通用订阅解析，在大多数支持通用订阅或 Clash 订阅的机场中均可直接粘贴导入，但复杂自定义分流规则仍建议核实生效情况。"
+  },
+  {
+    "id": 144,
+    "question": "机场和代理有什么区别？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "basics",
+    "clusterName": "基础概念与新手入门",
+    "targetRoute": "/answers/basics/",
+    "anchorId": "airport-vs-proxy",
+    "canonicalQuestionId": 144,
+    "isClusterLead": true,
+    "directAnswer": "「代理（Proxy）」是如 SOCKS5、HTTP CONNECT、Shadowsocks 等网络转发技术与通信协议的总称；「机场」则是搭建并维护代理服务器群、按流量向用户销售订阅接入权的商业服务主体。"
+  },
+  {
+    "id": 145,
+    "question": "机场和节点订阅有什么区别？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "basics",
+    "clusterName": "基础概念与新手入门",
+    "targetRoute": "/answers/basics/",
+    "anchorId": "airport-vs-node-sub",
+    "canonicalQuestionId": 145,
+    "isClusterLead": true,
+    "directAnswer": "机场是服务商实体（含官网、计费面板、工单与机房运维），而「节点订阅」是机场向你交付技术配置的数据接口（一段包含节点参数的 URL）。订阅本身依赖于背后的机场持续运维才能保持可用。"
+  },
+  {
+    "id": 146,
+    "question": "机场订阅和代理软件是什么关系？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "basics",
+    "clusterName": "基础概念与新手入门",
+    "targetRoute": "/answers/basics/",
+    "anchorId": "sub-vs-client",
+    "canonicalQuestionId": 146,
+    "isClusterLead": true,
+    "directAnswer": "两者是「数据内容」与「运行引擎」的关系，缺一不可：代理软件（如 Clash Verge Rev、Shadowrocket）负责在本地接管网络并执行规则分流；机场订阅则负责向软件提供海外中继节点的地址与认证密钥。"
+  },
+  {
+    "id": 147,
+    "question": "机场需要自己搭建吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "basics",
+    "clusterName": "基础概念与新手入门",
+    "targetRoute": "/answers/basics/",
+    "anchorId": "need-self-host",
+    "canonicalQuestionId": 147,
+    "isClusterLead": true,
+    "directAnswer": "普通用户不需要自己购买 VPS 搭建服务器。自建需要具备 Linux 运维、TLS 证书维护、抗封锁参数调优与防扫描安全能力，且单台海外 VPS 遭遇公网晚高峰拥塞时缺乏多入口调度余地。"
+  },
+  {
+    "id": 148,
+    "question": "自建节点和买机场哪个好？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "basics",
+    "clusterName": "基础概念与新手入门",
+    "targetRoute": "/answers/basics/",
+    "anchorId": "self-host-vs-airport",
+    "canonicalQuestionId": 148,
+    "isClusterLead": true,
+    "directAnswer": "自建节点的核心优势是出口 IP 独享可控、隐私边界清晰、不受他人滥用连累；机场的优势在于单 GB 成本更低、现成多地区切换以及省去繁琐运维。高隐私或固定静态业务可选自建，日常多区访问多选机场。"
+  },
+  {
+    "id": 149,
+    "question": "机场适合外贸用户吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "work-scenarios",
+    "clusterName": "外贸、编程与跨境电商办公场景",
+    "targetRoute": "/choose/work/",
+    "anchorId": "foreign-trade-suitability",
+    "canonicalQuestionId": 149,
+    "isClusterLead": true,
+    "directAnswer": "外贸日常查询海外客户资料、访问 Google/WhatsApp/LinkedIn 可使用稳定机场；但若涉及多平台店铺账号防关联、海外收款后台安全登录，建议搭配固定地区独立静态 IP 或合规企业专线方案。"
+  },
+  {
+    "id": 150,
+    "question": "机场适合留学生吗？",
+    "originalCandidateRoute": "/choose/budget/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "student-suitability",
+    "canonicalQuestionId": 150,
+    "isClusterLead": true,
+    "directAnswer": "留学生在海外校内访问国内资源需求属于「回国代理」，与常规出海机场方向相反；国内在读学生若仅用于查阅 GitHub、Google Scholar 等学术资料，可优先选择轻量化、低月付或按量计费方案控制预算。"
+  },
+  {
+    "id": 151,
+    "question": "机场适合程序员吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "work-scenarios",
+    "clusterName": "外贸、编程与跨境电商办公场景",
+    "targetRoute": "/choose/work/",
+    "anchorId": "programmer-suitability",
+    "canonicalQuestionId": 151,
+    "isClusterLead": true,
+    "directAnswer": "程序员拉取 GitHub、npm、Docker Hub、PyPI 或调试 AI 编程助手（如 Cursor/Copilot）非常适合使用规则分流精确的机场，通过配置命令行代理（HTTP/SOCKS5）或 TUN 模式即可兼顾内网开发环境与海外源站拉取。"
+  },
+  {
+    "id": 152,
+    "question": "机场适合跨境电商吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "work-scenarios",
+    "clusterName": "外贸、编程与跨境电商办公场景",
+    "targetRoute": "/choose/work/",
+    "anchorId": "ecommerce-suitability",
+    "canonicalQuestionId": 152,
+    "isClusterLead": true,
+    "directAnswer": "跨境电商（Amazon/TikTok Shop/独立站）严禁将普通多人共享机场直接用于店铺主账号后台登录，因为高复用动态出口 IP 极易触发平台店铺关联审核或异常风控；商业店铺应坚持独立干净静态住宅或企业级专网方案。"
+  },
+  {
+    "id": 153,
+    "question": "机场适合刷短视频吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "streaming",
+    "clusterName": "流媒体与短视频解锁边界",
+    "targetRoute": "/choose/streaming/",
+    "anchorId": "short-video-suitability",
+    "canonicalQuestionId": 153,
+    "isClusterLead": true,
+    "directAnswer": "刷 YouTube Shorts 较容易，而对 TikTok 或 Instagram Reels 等移动短视频应用，除需机场提供干净低丢包节点外，还需确保设备定位、SIM 状态与 DNS 配置未泄露本地真实位置。"
+  },
+  {
+    "id": 154,
+    "question": "机场适合看流媒体吗？",
+    "originalCandidateRoute": "/choose/streaming/",
+    "clusterId": "streaming",
+    "clusterName": "流媒体与短视频解锁边界",
+    "targetRoute": "/choose/streaming/",
+    "anchorId": "streaming-suitability",
+    "canonicalQuestionId": 154,
+    "isClusterLead": true,
+    "directAnswer": "只要选择具备对应地区解锁能力、晚高峰带宽稳健且单月流量额度充足（建议 200GB 以上）的机场，日常观看 1080p/4K 流媒体完全可行，但需核对高倍率节点扣费比例。"
+  },
+  {
+    "id": 155,
+    "question": "机场适合打游戏吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "use-cases",
+    "clusterName": "游戏加速与特殊场景边界",
+    "targetRoute": "/answers/use-cases/",
+    "anchorId": "gaming-suitability",
+    "canonicalQuestionId": 155,
+    "isClusterLead": true,
+    "directAnswer": "代理机场主要针对 TCP 网页与流媒体流量优化，虽部分支持 UDP 转发，但缺少针对特定游戏服务器集群的专用路由、抗抖动丢包补发机制与 NAT 类型优化（如主机联机 NAT A/B），并不适合竞技类低延迟网游。"
+  },
+  {
+    "id": 156,
+    "question": "游戏加速能用机场吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "use-cases",
+    "clusterName": "游戏加速与特殊场景边界",
+    "targetRoute": "/answers/use-cases/",
+    "anchorId": "game-accelerator-vs-airport",
+    "canonicalQuestionId": 156,
+    "isClusterLead": true,
+    "directAnswer": "不能直接把机场当作专业游戏加速器替代品。专业游戏加速器针对单一游戏进程做底层 UDP 专线转发与路径去重，避免全局分流干扰；机场则面向浏览器与通用应用流量，强行用于竞技游戏易出现跳 Ping 或掉线。"
+  },
+  {
+    "id": 157,
+    "question": "机场延迟低就一定快吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "low-ping-not-fast",
+    "canonicalQuestionId": 157,
+    "isClusterLead": true,
+    "directAnswer": "延迟低（Ping 小）只代表数据包往返一次耗时短（物理距离近），并不等同于大带宽吞吐能力高。若节点服务器端口带宽受限或晚高峰严重超售，即便 Ping 只有 30ms，实际下载速度仍可能卡在数 Mbps。"
+  },
+  {
+    "id": 158,
+    "question": "机场速度快就一定稳定吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "fast-not-stable",
+    "canonicalQuestionId": 158,
+    "isClusterLead": true,
+    "directAnswer": "瞬时测速跑得高只能说明闲时瞬间峰值带宽充足，无法证明长期稳定性。真正决定稳定性的指标是连续一周晚高峰的丢包率、TCP 重传率、断流重连频率及入口路线抗抖动能力。"
+  },
+  {
+    "id": 159,
+    "question": "机场节点丢包是什么意思？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "what-is-packet-loss",
+    "canonicalQuestionId": 159,
+    "isClusterLead": true,
+    "directAnswer": "节点丢包指从你本地发往代理服务器（或由代理发往目标网站）的数据包在途中未能成功送达目标的比例。哪怕只有 3%–5% 的丢包率，都会引起 TCP 频繁重传、网页加载半天卡死或视频反复缓冲降画质。"
+  },
+  {
+    "id": 160,
+    "question": "机场测速怎么看才准确？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "accurate-speedtest",
+    "canonicalQuestionId": 160,
+    "isClusterLead": true,
+    "directAnswer": "准确测速须满足四个条件：在晚高峰时段实测、同时测试单线程与多线程表现、使用实际目标服务（如 4K 视频起播与大文件下载）而非单一测速面板脚本，并记录本地运营商与测试时间戳。"
+  },
+  {
+    "id": 161,
+    "question": "机场测速软件可信吗？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "is-speedtest-app-reliable",
+    "canonicalQuestionId": 161,
+    "isClusterLead": true,
+    "directAnswer": "客户端内置或第三方批量测速脚本仅能作为初筛参考：一方面批量并发测速瞬间挤占大量端口容易测出虚假低分或触发限流；另一方面部分测速脚本针对特定测速节点有偏置，不能等价于真实浏览体验。"
+  },
+  {
+    "id": 162,
+    "question": "机场测速结果和实际体验为什么不一样？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "nodes-and-speed",
+    "clusterName": "节点指标、测速原理与晚高峰",
+    "targetRoute": "/answers/nodes-and-speed/",
+    "anchorId": "speedtest-vs-experience",
+    "canonicalQuestionId": 162,
+    "isClusterLead": true,
+    "directAnswer": "两者存在偏差主要源自四点：测速只测单一连接吞吐而日常浏览包含海量 DNS 查询与并发小文件 TLS 握手；单线程表现好坏影响网页首屏；出口 IP 是否被目标站限流/验证码拦截；以及本地分流规则是否正确生效。"
+  },
+  {
+    "id": 163,
+    "question": "机场推荐页面应该怎么对比套餐？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "standards",
+    "clusterName": "评测方法、数据更新与收录标准",
+    "targetRoute": "/standards/",
+    "anchorId": "how-to-compare-plans",
+    "canonicalQuestionId": 163,
+    "isClusterLead": true,
+    "directAnswer": "对比机场套餐应拉齐统一口径：同时列明实际支付总价、按月折算单价、有效可用流量（剔除倍率误区）、单位流量成本（元/GB）、并发设备上限及核验来源与日期，避免拿「年付折合月价」直接对比「月付单价」。"
+  },
+  {
+    "id": 164,
+    "question": "机场品牌页应该看哪些信息？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "standards",
+    "clusterName": "评测方法、数据更新与收录标准",
+    "targetRoute": "/standards/",
+    "anchorId": "brand-page-checklist",
+    "canonicalQuestionId": 164,
+    "isClusterLead": true,
+    "directAnswer": "合格的品牌档案页应包含：官方核验状态与来源日期、完整套餐原文及折算明细、优惠码原样及适用排除限制、已知使用限制与风险线索（不隐藏负面信息），以及清晰区分同品牌易混淆衍生词。"
+  },
+  {
+    "id": 165,
+    "question": "机场官网入口怎么辨别真假？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "troubleshooting",
+    "clusterName": "断联排查与域名失联应急",
+    "targetRoute": "/answers/troubleshooting/",
+    "anchorId": "verify-official-domain",
+    "canonicalQuestionId": 165,
+    "isClusterLead": true,
+    "directAnswer": "辨别真假官网入口遵循三步：核对链接是否启用完整 HTTPS 证书且域名拼写完全一致（警惕形近字母替换）；与已核验档案页或官方公告渠道比对；避免点击搜索引擎竞价广告中伪装的品牌高仿站。"
+  },
+  {
+    "id": 166,
+    "question": "机场备用地址怎么保存？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "troubleshooting",
+    "clusterName": "断联排查与域名失联应急",
+    "targetRoute": "/answers/troubleshooting/",
+    "anchorId": "save-backup-urls",
+    "canonicalQuestionId": 166,
+    "isClusterLead": true,
+    "directAnswer": "建议购买成功后第一时间在本地加密笔记或独立书签夹保存服务商的「防失联发布页」、官方公告频道链接及最近一次正常工单联系邮箱，切勿仅靠浏览器历史记录查找入口。"
+  },
+  {
+    "id": 167,
+    "question": "机场购买后如何开始使用？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "basics",
+    "clusterName": "基础概念与新手入门",
+    "targetRoute": "/answers/basics/",
+    "anchorId": "after-purchase-steps",
+    "canonicalQuestionId": 167,
+    "isClusterLead": true,
+    "directAnswer": "下单后标准操作：1. 在订单页确认套餐已激活且流量到账；2. 保存防失联备用页与官方公告渠道；3. 复制与自己设备客户端匹配的订阅链接；4. 在正规客户端导入、开启规则模式并测试常用访问。"
+  },
+  {
+    "id": 168,
+    "question": "机场使用过程中需要注意什么？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "basics",
+    "clusterName": "基础概念与新手入门",
+    "targetRoute": "/answers/basics/",
+    "anchorId": "usage-precautions",
+    "canonicalQuestionId": 168,
+    "isClusterLead": true,
+    "directAnswer": "日常使用需注意：切勿在规则模式下误开全局流量下载超大国内文件或挂 BT 下载；定期检查客户端与内核安全更新；保护订阅地址不被截图外泄；以及避免短时间内在多台不同地点设备上频繁并发登录。"
+  },
+  {
+    "id": 169,
+    "question": "机场长期使用怎么降低风险？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "account-and-risk",
+    "clusterName": "账号安全、设备限制与跑路防坑",
+    "targetRoute": "/answers/account-and-risk/",
+    "anchorId": "reduce-long-term-risk",
+    "canonicalQuestionId": 169,
+    "isClusterLead": true,
+    "directAnswer": "降低长期依赖风险的核心法则：1. 主力服务坚持按月或按季短周期续费；2. 预留一个按量计费/不限时低沉没成本的独立品牌作为应急备份；3. 客户端配置尽量使用标准公开订阅格式，便于随时零成本迁移。"
+  },
+  {
+    "id": 170,
+    "question": "机场推荐 2026 应该怎么更新？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "standards",
+    "clusterName": "评测方法、数据更新与收录标准",
+    "targetRoute": "/standards/",
+    "anchorId": "how-to-update-2026",
+    "canonicalQuestionId": 170,
+    "isClusterLead": true,
+    "directAnswer": "2026 年度内容更新应以事实变更为唯一触发条件：仅当品牌价格、套餐流量、官网入口状态、客户端兼容性或实测样本发生实际更新时才更新内容与日期标记，禁止无实质变更仅靠批量改标题年份欺骗检索。"
+  },
+  {
+    "id": 171,
+    "question": "机场相关内容为什么需要经常更新？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "standards",
+    "clusterName": "评测方法、数据更新与收录标准",
+    "targetRoute": "/standards/",
+    "anchorId": "why-frequent-updates",
+    "canonicalQuestionId": 171,
+    "isClusterLead": true,
+    "directAnswer": "机场与代理软件生态变化极快：官网域名封锁轮换、优惠码到期、上游专线与 AI/流媒体风控策略调整，以及客户端内核迭代（如 Clash 转向 Mihomo/sing-box）均会在数周内使旧指南失效，因此必须持续核验更新。"
+  },
+  {
+    "id": 172,
+    "question": "机场品牌词落地页应该写哪些问题？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "standards",
+    "clusterName": "评测方法、数据更新与收录标准",
+    "targetRoute": "/standards/",
+    "anchorId": "brand-landing-checklist",
+    "canonicalQuestionId": 172,
+    "isClusterLead": true,
+    "directAnswer": "品牌落地页必须客观回答：品牌真实名称与关联产品区分、当前验证状态与数据源、各档位套餐实付额与流量规则、优惠码使用前置限制、设备数与协议兼容边界，以及已知争议或风险提示。"
+  },
+  {
+    "id": 173,
+    "question": "机场替代推荐是什么意思？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "troubleshooting",
+    "clusterName": "断联排查与域名失联应急",
+    "targetRoute": "/answers/troubleshooting/",
+    "anchorId": "alternative-recommendation-meaning",
+    "canonicalQuestionId": 173,
+    "isClusterLead": true,
+    "directAnswer": "「机场替代推荐」指当用户当前主力服务出现长时间失联、涨价降配、跑路风险或不再适配新设备/新需求时，按同等价格区间、相似线路类型与客户端兼容度提供可无缝替换的备选清单。"
+  },
+  {
+    "id": 174,
+    "question": "某个机场打不开时可以换什么？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "troubleshooting",
+    "clusterName": "断联排查与域名失联应急",
+    "targetRoute": "/answers/troubleshooting/",
+    "anchorId": "switch-when-unreachable",
+    "canonicalQuestionId": 174,
+    "isClusterLead": true,
+    "directAnswer": "当某个机场暂时打不开时，先用既有节点或防失联发布页核查是否仅为官网域名屏蔽；若确认节点与官方渠道均长期中断无法恢复，应及时切换至预先储备的低成本备用机场，并重点核对新服务商条款与月付试错。"
+  },
+  {
+    "id": 175,
+    "question": "某个机场跑路后怎么处理？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "account-and-risk",
+    "clusterName": "账号安全、设备限制与跑路防坑",
+    "targetRoute": "/answers/account-and-risk/",
+    "anchorId": "post-exit-scam-actions",
+    "canonicalQuestionId": 175,
+    "isClusterLead": true,
+    "directAnswer": "遭遇疑似跑路后：首先立即在本地客户端删除失效订阅与未知配置并停止后续任何续费或所谓「迁站补偿付费」；其次若使用过相同账号密码务必修改其他重要网站密码；最后保留订单凭证作为参考（若通过合规可申诉支付通道可视情况申诉，但切勿轻信有偿追款诈骗）。"
+  },
+  {
+    "id": 176,
+    "question": "机场导航页应该收录哪些内容？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "standards",
+    "clusterName": "评测方法、数据更新与收录标准",
+    "targetRoute": "/standards/",
+    "anchorId": "directory-inclusion-scope",
+    "canonicalQuestionId": 176,
+    "isClusterLead": true,
+    "directAnswer": "合规的机场导航页应收录具名且有可溯源官方参考的品牌档案、明确标注「待核验/风险暂停」状态，并剔除无名裸链接或高危欺诈站，同时附带清晰筛选字段与利益披露声明。"
+  },
+  {
+    "id": 177,
+    "question": "梯子推荐页应该解决哪些问题？",
+    "originalCandidateRoute": "/choose/ladder/",
+    "clusterId": "ladder-terms",
+    "clusterName": "梯子与科学上网泛词解析",
+    "targetRoute": "/choose/ladder/",
+    "anchorId": "ladder-checklist",
+    "canonicalQuestionId": 177,
+    "isClusterLead": true,
+    "directAnswer": "梯子推荐专题页应帮用户解决四件事：厘清「梯子/VPN/机场」概念区别；按手机/电脑系统匹配开源或官方正版客户端；通过排除法筛选适配预算与用途的服务；以及提示安全下载与防钓鱼常识。"
+  },
+  {
+    "id": 178,
+    "question": "科学上网工具推荐页应该写什么？",
+    "originalCandidateRoute": "/choose/ladder/",
+    "clusterId": "ladder-terms",
+    "clusterName": "梯子与科学上网泛词解析",
+    "targetRoute": "/choose/ladder/",
+    "anchorId": "ladder-checklist",
+    "canonicalQuestionId": 177,
+    "isClusterLead": false,
+    "directAnswer": "科学上网工具推荐页应同时涵盖「工具软件层（客户端来源、协议支持、系统权限）」与「网络服务层（订阅导入、线路稳定性、费用与风险边界）」，确保用户不会只看软件名称而不知如何配合可用服务。"
+  },
+  {
+    "id": 179,
+    "question": "魔法上网工具推荐页应该写什么？",
+    "originalCandidateRoute": "/choose/ladder/",
+    "clusterId": "ladder-terms",
+    "clusterName": "梯子与科学上网泛词解析",
+    "targetRoute": "/choose/ladder/",
+    "anchorId": "ladder-checklist",
+    "canonicalQuestionId": 177,
+    "isClusterLead": false,
+    "directAnswer": "面向「魔法上网工具」检索意图的专题内容，应先完成标准术语映射（对应到正规代理客户端与合规订阅概念），再提供清晰的设备选型指引与安全校验步骤，避免使用空洞黑话误导新手。"
+  },
+  {
+    "id": 180,
+    "question": "机场优惠码页面应该写哪些问题？",
+    "originalCandidateRoute": "/deals/",
+    "clusterId": "deals-and-trials",
+    "clusterName": "优惠码核验与低门槛试用",
+    "targetRoute": "/deals/",
+    "anchorId": "deals-checklist",
+    "canonicalQuestionId": 180,
+    "isClusterLead": true,
+    "directAnswer": "机场优惠码页面必须明确：优惠码原样大小写拼写、对应具体折扣力度、适用套餐与周期限制（如是否仅限年付或排除特价福利款）、真实核验状态，以及未核验前不得标注「100% 有效」。"
+  },
+  {
+    "id": 181,
+    "question": "免费试用机场页面应该写哪些问题？",
+    "originalCandidateRoute": "/deals/",
+    "clusterId": "deals-and-trials",
+    "clusterName": "优惠码核验与低门槛试用",
+    "targetRoute": "/deals/",
+    "anchorId": "deals-checklist",
+    "canonicalQuestionId": 180,
+    "isClusterLead": false,
+    "directAnswer": "免费/一元试用机场页面应重点揭示：试用的前提条件（是否需绑定邮箱/TG、是否限定天数与流量上限）、试用到期后是否涉及自动扣费或强制门槛，以及试用期内必须完成的晚高峰测试步骤。"
+  },
+  {
+    "id": 182,
+    "question": "按量计费机场页面应该写哪些问题？",
+    "originalCandidateRoute": "/choose/budget/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "budget-checklist",
+    "canonicalQuestionId": 182,
+    "isClusterLead": true,
+    "directAnswer": "按量计费机场专题应重点对比：流量包有效期限（真不限时 vs 有隐藏登录活跃要求）、单位 GB 成本与普通月付的盈亏平衡点、倍率节点扣费机制，以及作为备用方案的配置保存方式。"
+  },
+  {
+    "id": 183,
+    "question": "便宜机场推荐页面应该写哪些问题？",
+    "originalCandidateRoute": "/choose/budget/",
+    "clusterId": "budget-and-billing",
+    "clusterName": "预算、计费周期与流量规则",
+    "targetRoute": "/choose/budget/",
+    "anchorId": "budget-checklist",
+    "canonicalQuestionId": 182,
+    "isClusterLead": false,
+    "directAnswer": "便宜机场推荐页必须逐项核算真实低价门槛（如低价年付实际一次性支出 vs 低门槛月付）、列出流量额度与限速限制，并充分提示超低价超售及跑路风险，绝不仅凭宣传低价排序。"
+  },
+  {
+    "id": 184,
+    "question": "稳定机场推荐页面应该写哪些问题？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "standards",
+    "clusterName": "评测方法、数据更新与收录标准",
+    "targetRoute": "/standards/",
+    "anchorId": "homepage-checklist",
+    "canonicalQuestionId": 184,
+    "isClusterLead": true,
+    "directAnswer": "面向稳定性需求的推荐内容必须拆解：多运营商晚高峰表现差异、多入口冗余机制、节点倍率一致性、运维公告响应历史，以及如何通过主备双线路组合提升整体可用率。"
+  },
+  {
+    "id": 185,
+    "question": "专线机场推荐页面应该写哪些问题？",
+    "originalCandidateRoute": "/network/",
+    "clusterId": "network-architecture",
+    "clusterName": "专线、中转与直连线路架构",
+    "targetRoute": "/network/",
+    "anchorId": "network-checklist",
+    "canonicalQuestionId": 185,
+    "isClusterLead": true,
+    "directAnswer": "专线机场专题应明确解释 IPLC/IEPL/中转/直连的物理与路由边界、说明专线成本高昂的客观原因、揭露「伪专线」常见话术，并结合预算判断普通用户是否真正需要专线。"
+  },
+  {
+    "id": 186,
+    "question": "Clash 机场推荐页面应该写哪些问题？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-clash",
+    "clusterName": "Clash 生态与兼容性",
+    "targetRoute": "/software/clash/",
+    "anchorId": "clash-checklist",
+    "canonicalQuestionId": 186,
+    "isClusterLead": true,
+    "directAnswer": "Clash 机场专题应交代原版 Clash 归档后向 Clash Verge Rev / Mihomo 迁移的生态现状，提供订阅格式兼容性校验清单、YAML 导入排障步骤及规则覆写注意事项。"
+  },
+  {
+    "id": 187,
+    "question": "Shadowrocket 机场推荐页面应该写哪些问题？",
+    "originalCandidateRoute": "/software/",
+    "clusterId": "software-shadowrocket",
+    "clusterName": "Shadowrocket（小火箭）指南",
+    "targetRoute": "/software/shadowrocket/",
+    "anchorId": "shadowrocket-checklist",
+    "canonicalQuestionId": 187,
+    "isClusterLead": true,
+    "directAnswer": "Shadowrocket 专题应包含正版商店购买鉴别、通用与专用订阅导入指引、iOS 按需连接网络切换特性说明、常见证书/节点超时排障以及适用机场的协议兼容清单。"
+  },
+  {
+    "id": 188,
+    "question": "2026 梯子推荐页面应该写哪些问题？",
+    "originalCandidateRoute": "/choose/ladder/",
+    "clusterId": "ladder-terms",
+    "clusterName": "梯子与科学上网泛词解析",
+    "targetRoute": "/choose/ladder/",
+    "anchorId": "ladder-checklist",
+    "canonicalQuestionId": 177,
+    "isClusterLead": false,
+    "directAnswer": "2026 梯子推荐页面应聚焦当年主流客户端内核迭代（如 Mihomo 与 sing-box 普及）、新协议支持、跨设备合规安全边界及按预算/使用场景逐层排除的决策框架。"
+  },
+  {
+    "id": 189,
+    "question": "2026 机场推荐页面应该写哪些问题？",
+    "originalCandidateRoute": "/answers/",
+    "clusterId": "standards",
+    "clusterName": "评测方法、数据更新与收录标准",
+    "targetRoute": "/standards/",
+    "anchorId": "homepage-checklist",
+    "canonicalQuestionId": 184,
+    "isClusterLead": false,
+    "directAnswer": "2026 机场推荐首页与核心专题应基于可核查的当年套餐信息、明确的商业披露、客观排除式筛选逻辑、真实核验状态标记与结构化对比表，杜绝凭空捏造排名与虚假测速数据。"
+  }
+];
+
+export function getFaqsByRoute(route: string): FaqItem[] {
+  return FAQ_ITEMS.filter((item) => item.targetRoute === route);
+}
+
+export function getFaqsByCluster(clusterId: string): FaqItem[] {
+  return FAQ_ITEMS.filter((item) => item.clusterId === clusterId);
+}

@@ -1,0 +1,22 @@
+{
+  "name": "DAOYIBLOG · 机场与梯子推荐导览",
+  "short_name": "DAOYIBLOG",
+  "description": "2026年12月更新：收录57家机场与梯子VPN核验台账、梯子排行、专线机场技术科普与189问解答。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F5F7",
+  "theme_color": "#24272D",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

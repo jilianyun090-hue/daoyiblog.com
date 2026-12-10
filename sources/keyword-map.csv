@@ -1,0 +1,87 @@
+keyword,priority,candidateRoute,status
+机场推荐,1,/,editor_review
+机场推荐 2026,1,/,editor_review
+2026 机场推荐,1,/,editor_review
+稳定机场推荐,1,/,editor_review
+便宜机场推荐,1,/choose/budget/,editor_review
+专线机场推荐,1,/network/,editor_review
+高速机场推荐,1,/,editor_review
+好用机场推荐,1,/,editor_review
+靠谱机场推荐,1,/,editor_review
+老牌机场推荐,1,/,editor_review
+机场排行榜,1,/top/,editor_review
+机场天梯榜,1,/top/,editor_review
+2026 机场排行榜,1,/top/,editor_review
+2026 机场天梯榜,1,/top/,editor_review
+2026 最优质机场排行榜,1,/top/,editor_review
+2026 机场推荐排行榜,1,/top/,editor_review
+机场推荐知乎,1,/,editor_review
+机场推荐 GitHub,1,/,editor_review
+机场推荐 Reddit,1,/,editor_review
+梯子推荐,2,/choose/ladder/,editor_review
+2026 梯子推荐,2,/choose/ladder/,editor_review
+好用的梯子推荐,2,/choose/ladder/,editor_review
+稳定梯子推荐,2,/choose/ladder/,editor_review
+便宜梯子推荐,2,/choose/budget/,editor_review
+手机梯子推荐,2,/choose/ladder/,editor_review
+电脑梯子推荐,2,/choose/ladder/,editor_review
+梯子软件推荐,2,/choose/ladder/,editor_review
+梯子工具推荐,2,/choose/ladder/,editor_review
+梯子导航,2,/choose/ladder/,editor_review
+梯子排行榜,2,/top/,editor_review
+2026 梯子排行榜,2,/top/,editor_review
+翻墙梯子推荐,2,/choose/ladder/,editor_review
+科学上网梯子推荐,2,/choose/ladder/,editor_review
+魔法上网工具,2,/choose/ladder/,editor_review
+科学上网工具,2,/choose/ladder/,editor_review
+科学上网软件推荐,2,/choose/ladder/,editor_review
+科学上网机场推荐,2,/choose/ladder/,editor_review
+Clash 机场推荐,3,/software/,editor_review
+Clash 订阅机场推荐,3,/software/,editor_review
+Clash 节点推荐,3,/software/,editor_review
+Clash 科学上网机场,3,/software/,editor_review
+Clash Verge 机场推荐,3,/software/,editor_review
+Clash Meta 机场推荐,3,/software/,editor_review
+Shadowrocket 机场推荐,3,/software/,editor_review
+Shadowrocket 节点推荐,3,/software/,editor_review
+小火箭机场推荐,3,/software/,editor_review
+小火箭订阅推荐,3,/software/,editor_review
+Quantumult X 机场推荐,3,/software/,editor_review
+圈 X 机场推荐,3,/software/,editor_review
+Surge 机场推荐,3,/software/,editor_review
+Stash 机场推荐,3,/software/,editor_review
+v2rayN 机场推荐,3,/software/,editor_review
+v2rayNG 机场推荐,3,/software/,editor_review
+sing-box 机场推荐,3,/software/,editor_review
+Hiddify 机场推荐,3,/software/,editor_review
+低价机场推荐,4,/choose/budget/,editor_review
+高性价比机场推荐,4,/choose/budget/,editor_review
+按量计费机场,4,/choose/budget/,editor_review
+不限时机场推荐,4,/choose/budget/,editor_review
+流量包机场推荐,4,/choose/budget/,editor_review
+月付机场推荐,4,/choose/budget/,editor_review
+年付机场推荐,4,/choose/budget/,editor_review
+机场优惠码,4,/deals/,editor_review
+机场折扣码,4,/deals/,editor_review
+机场优惠活动,4,/deals/,editor_review
+机场试用,4,/deals/,editor_review
+免费试用机场,4,/deals/,editor_review
+一元试用机场,4,/deals/,editor_review
+便宜稳定机场,4,/choose/budget/,editor_review
+学生党机场推荐,4,/choose/budget/,editor_review
+小流量机场推荐,4,/,editor_review
+大流量机场推荐,4,/,editor_review
+IEPL 机场推荐,5,/network/,editor_review
+IPLC 机场推荐,5,/network/,editor_review
+中转机场推荐,5,/network/,editor_review
+直连机场推荐,5,/network/,editor_review
+BGP 机场推荐,5,/network/,editor_review
+CN2 机场推荐,5,/network/,editor_review
+原生 IP 机场推荐,5,/network/,editor_review
+流媒体解锁机场,5,/choose/streaming/,editor_review
+Netflix 机场推荐,5,/choose/streaming/,editor_review
+Disney+ 机场推荐,5,/choose/streaming/,editor_review
+ChatGPT 机场推荐,5,/choose/ai/,editor_review
+TikTok 机场推荐,5,/choose/streaming/,editor_review
+低延迟机场推荐,5,/,editor_review
+晚高峰稳定机场,5,/,editor_review

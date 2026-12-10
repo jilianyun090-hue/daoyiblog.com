@@ -1,0 +1,425 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-glacier);
+  color: var(--ink-carbon);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: calc(var(--header-height-expanded) + 1.5rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-glacier);
+  color: var(--ink-carbon);
+  font-size: 1rem;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent-burgundy);
+  outline-offset: 3px;
+}
+
+/* 无障碍跳过导航链接 */
+.skip-link {
+  position: fixed;
+  inset-block-start: -100px;
+  inset-inline-start: 1rem;
+  z-index: 2000;
+  background: var(--bg-chassis);
+  color: var(--ink-on-dark);
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--border-titanium);
+  font-weight: 600;
+  text-decoration: none;
+  transition: inset-block-start var(--dur-fast) var(--ease-mechanical);
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* 版心与正文容器 */
+.nx-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter-inline);
+}
+
+.nx-prose {
+  width: 100%;
+  max-width: var(--prose-max);
+}
+
+.nx-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 工业标签与状态徽章 */
+.nx-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--border-hairline-strong);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  border-radius: var(--radius-xs);
+  white-space: nowrap;
+}
+
+.nx-badge--burgundy {
+  background: var(--accent-burgundy);
+  border-color: var(--accent-burgundy);
+  color: var(--ink-on-dark);
+}
+
+.nx-badge--sponsored {
+  background: var(--accent-burgundy-soft);
+  border-color: var(--accent-burgundy-border);
+  color: var(--accent-burgundy);
+}
+
+.nx-badge--pending {
+  background: var(--status-pending-bg);
+  border-color: rgba(122, 84, 18, 0.25);
+  color: var(--status-pending);
+}
+
+.nx-badge--verified {
+  background: var(--status-verified-bg);
+  border-color: rgba(29, 94, 67, 0.25);
+  color: var(--status-verified);
+}
+
+.nx-badge--risk {
+  background: var(--status-risk-bg);
+  border-color: rgba(153, 27, 27, 0.35);
+  color: var(--status-risk);
+}
+
+/* 工业按钮规范：确保至少 40px 可触控高度 */
+.nx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 42px;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--border-hairline-strong);
+  background: var(--bg-surface);
+  color: var(--ink-carbon);
+  border-radius: var(--radius-xs);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-snappy),
+    border-color var(--dur-fast) var(--ease-snappy),
+    color var(--dur-fast) var(--ease-snappy),
+    transform var(--dur-fast) var(--ease-snappy);
+}
+
+.nx-btn:hover {
+  border-color: var(--ink-carbon);
+  background: var(--bg-mist);
+}
+
+.nx-btn--primary {
+  background: var(--accent-burgundy);
+  border-color: var(--accent-burgundy);
+  color: var(--ink-on-dark);
+}
+
+.nx-btn--primary:hover {
+  background: var(--accent-burgundy-hover);
+  border-color: var(--accent-burgundy-hover);
+}
+
+.nx-btn--dark {
+  background: var(--bg-chassis);
+  border-color: var(--bg-chassis);
+  color: var(--ink-on-dark);
+}
+
+.nx-btn--dark:hover {
+  background: var(--bg-chassis-elevated);
+  border-color: var(--bg-chassis-elevated);
+}
+
+.nx-btn[aria-disabled='true'],
+.nx-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+/* 章节通用顶栏与细线系统 */
+.nx-section {
+  padding-block: var(--section-gap);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.nx-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.nx-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-burgundy);
+  margin: 0 0 0.625rem;
+}
+
+.nx-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  background: var(--accent-burgundy);
+}
+
+.nx-h1 {
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.nx-h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2.35rem);
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.nx-h3 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* 响应式表格：遵守 modern-web-guidance @container 规范 */
+.nx-table-region {
+  width: 100%;
+  overflow-x: auto;
+  container-type: inline-size;
+  border: 1px solid var(--border-hairline-strong);
+  background: var(--bg-surface);
+}
+
+.nx-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+
+.nx-table caption {
+  padding: 0.875rem 1.125rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--bg-mist);
+  border-bottom: 1px solid var(--border-hairline-strong);
+  text-align: left;
+}
+
+.nx-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--bg-mist);
+  color: var(--ink-carbon);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.03em;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-hairline-strong);
+  white-space: nowrap;
+}
+
+.nx-table tbody th,
+.nx-table tbody td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: top;
+}
+
+.nx-table tbody tr:last-child th,
+.nx-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.nx-table tbody tr:hover {
+  background: rgba(232, 235, 239, 0.45);
+}
+
+/* 卡片网格及错层铭牌样式 */
+.nx-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline-strong);
+  padding: 1.5rem;
+  position: relative;
+  transition:
+    border-color var(--dur-fast) var(--ease-snappy),
+    box-shadow var(--dur-base) var(--ease-mechanical),
+    transform var(--dur-base) var(--ease-mechanical);
+}
+
+.nx-card:hover {
+  border-color: var(--ink-carbon);
+  box-shadow: var(--shadow-panel);
+}
+
+/* 机械线揭幕与滚动联动动画（仅限支持且未禁用动画时启用） */
+@media (prefers-reduced-motion: no-preference) {
+  .nx-reveal-line {
+    display: block;
+    animation: nx-line-up var(--dur-reveal) var(--ease-mechanical) both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+
+  @keyframes nx-line-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      clip-path: inset(0 0 0% 0);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .nx-scroll-reveal {
+      animation: nx-scroll-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+
+    @keyframes nx-scroll-rise {
+      from {
+        opacity: 0.35;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 共享元素转场支持 */
+@supports (view-transition-name: none) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 240ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* 高对比度模式适配 */
+@media (forced-colors: active) {
+  .nx-badge,
+  .nx-btn,
+  .nx-card {
+    border: 1px solid CanvasText;
+  }
+  [aria-current='page'] {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* 320px 超小屏细节适配 */
+@media (max-width: 480px) {
+  .nx-card {
+    padding: 1rem;
+  }
+  .nx-btn {
+    width: 100%;
+  }
+}

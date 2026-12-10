@@ -1,0 +1,190 @@
+id,question,candidateRoute,status
+1,机场是什么？,/answers/,editor_review
+2,机场和 VPN 有什么区别？,/answers/,editor_review
+3,机场和梯子是一回事吗？,/choose/ladder/,editor_review
+4,为什么很多人把机场叫做梯子？,/choose/ladder/,editor_review
+5,科学上网工具是什么意思？,/choose/ladder/,editor_review
+6,魔法上网工具是什么意思？,/choose/ladder/,editor_review
+7,机场推荐应该看哪些因素？,/answers/,editor_review
+8,2026 年还有稳定机场推荐吗？,/answers/,editor_review
+9,新手怎么选择机场？,/answers/,editor_review
+10,机场适合新手使用吗？,/answers/,editor_review
+11,机场一般怎么使用？,/answers/,editor_review
+12,机场订阅链接是什么？,/answers/,editor_review
+13,机场订阅链接怎么导入 Clash？,/software/,editor_review
+14,机场订阅链接怎么导入 Shadowrocket？,/software/,editor_review
+15,机场订阅链接怎么导入 v2rayN？,/software/,editor_review
+16,机场订阅链接怎么导入 Stash？,/software/,editor_review
+17,机场订阅链接怎么导入 Quantumult X？,/software/,editor_review
+18,机场订阅链接怎么导入 sing-box？,/software/,editor_review
+19,Clash 机场推荐怎么选？,/software/,editor_review
+20,Shadowrocket 机场推荐怎么选？,/software/,editor_review
+21,小火箭机场推荐怎么选？,/software/,editor_review
+22,v2rayN 机场推荐怎么选？,/software/,editor_review
+23,安卓手机用什么机场客户端？,/answers/,editor_review
+24,iPhone 用什么机场客户端？,/answers/,editor_review
+25,Windows 电脑怎么用机场？,/answers/,editor_review
+26,Mac 电脑怎么用机场？,/answers/,editor_review
+27,机场节点是什么意思？,/answers/,editor_review
+28,机场节点倍率是什么意思？,/answers/,editor_review
+29,机场节点延迟怎么看？,/answers/,editor_review
+30,机场节点速度怎么看？,/answers/,editor_review
+31,机场节点越多越好吗？,/answers/,editor_review
+32,机场节点地区怎么选？,/answers/,editor_review
+33,香港节点适合什么场景？,/answers/,editor_review
+34,台湾节点适合什么场景？,/answers/,editor_review
+35,日本节点适合什么场景？,/answers/,editor_review
+36,新加坡节点适合什么场景？,/answers/,editor_review
+37,美国节点适合什么场景？,/answers/,editor_review
+38,机场晚高峰卡顿正常吗？,/answers/,editor_review
+39,机场晚高峰卡怎么办？,/answers/,editor_review
+40,机场为什么白天快晚上慢？,/answers/,editor_review
+41,机场速度慢是什么原因？,/answers/,editor_review
+42,机场连不上是什么原因？,/answers/,editor_review
+43,机场订阅链接失效怎么办？,/answers/,editor_review
+44,机场节点全红怎么办？,/answers/,editor_review
+45,机场显示超时怎么办？,/answers/,editor_review
+46,Clash 导入订阅失败怎么办？,/software/,editor_review
+47,Shadowrocket 导入订阅失败怎么办？,/software/,editor_review
+48,v2rayN 连接失败怎么办？,/software/,editor_review
+49,机场流量用完了怎么办？,/answers/,editor_review
+50,机场流量每月会重置吗？,/answers/,editor_review
+51,机场流量倍率怎么计算？,/answers/,editor_review
+52,机场套餐里的 100G 够用吗？,/answers/,editor_review
+53,小流量用户适合买什么机场？,/answers/,editor_review
+54,大流量用户适合买什么机场？,/answers/,editor_review
+55,按量计费机场适合哪些人？,/choose/budget/,editor_review
+56,不限时机场是什么意思？,/choose/budget/,editor_review
+57,不限时机场和月付机场哪个好？,/choose/budget/,editor_review
+58,月付机场适合哪些用户？,/choose/budget/,editor_review
+59,季付机场划算吗？,/answers/,editor_review
+60,年付机场值得买吗？,/choose/budget/,editor_review
+61,机场买月付还是年付？,/choose/budget/,editor_review
+62,机场可以长期使用吗？,/answers/,editor_review
+63,便宜机场靠谱吗？,/choose/budget/,editor_review
+64,低价机场有什么风险？,/choose/budget/,editor_review
+65,便宜机场推荐看哪些指标？,/choose/budget/,editor_review
+66,高性价比机场怎么判断？,/choose/budget/,editor_review
+67,稳定机场推荐看什么？,/answers/,editor_review
+68,专线机场是什么意思？,/network/,editor_review
+69,IPLC 机场是什么意思？,/network/,editor_review
+70,IEPL 机场是什么意思？,/network/,editor_review
+71,中转机场是什么意思？,/network/,editor_review
+72,直连机场是什么意思？,/network/,editor_review
+73,专线机场和中转机场哪个好？,/network/,editor_review
+74,IPLC 和 IEPL 有什么区别？,/network/,editor_review
+75,直连机场和中转机场有什么区别？,/network/,editor_review
+76,专线机场为什么更贵？,/network/,editor_review
+77,普通用户有必要买专线机场吗？,/network/,editor_review
+78,机场能解锁 Netflix 吗？,/choose/streaming/,editor_review
+79,机场能解锁 Disney+ 吗？,/choose/streaming/,editor_review
+80,机场能看 YouTube 吗？,/choose/streaming/,editor_review
+81,机场能用 TikTok 吗？,/choose/streaming/,editor_review
+82,机场能用 ChatGPT 吗？,/choose/ai/,editor_review
+83,机场能用 Gemini 吗？,/choose/ai/,editor_review
+84,机场能用 Claude 吗？,/choose/ai/,editor_review
+85,ChatGPT 机场推荐怎么选？,/choose/ai/,editor_review
+86,流媒体解锁机场怎么选？,/choose/streaming/,editor_review
+87,Netflix 机场推荐看什么？,/choose/streaming/,editor_review
+88,TikTok 机场推荐看什么？,/choose/streaming/,editor_review
+89,机场原生 IP 是什么意思？,/network/,editor_review
+90,原生 IP 机场有什么用？,/network/,editor_review
+91,机场住宅 IP 是什么意思？,/answers/,editor_review
+92,机场动态 IP 和静态 IP 有什么区别？,/answers/,editor_review
+93,机场为什么有些节点不能看流媒体？,/choose/streaming/,editor_review
+94,机场为什么有些节点不能用 AI 工具？,/choose/ai/,editor_review
+95,机场优惠码在哪里找？,/deals/,editor_review
+96,机场折扣码怎么用？,/deals/,editor_review
+97,机场优惠活动靠谱吗？,/deals/,editor_review
+98,免费试用机场安全吗？,/deals/,editor_review
+99,一元试用机场值得买吗？,/deals/,editor_review
+100,机场试用应该测试什么？,/deals/,editor_review
+101,机场购买前要注意什么？,/answers/,editor_review
+102,机场跑路是什么意思？,/answers/,editor_review
+103,怎么判断机场会不会跑路？,/answers/,editor_review
+104,机场官网打不开怎么办？,/answers/,editor_review
+105,机场客服联系不上怎么办？,/answers/,editor_review
+106,机场订阅突然不能用了怎么办？,/answers/,editor_review
+107,机场被封了怎么办？,/answers/,editor_review
+108,机场换域名怎么办？,/answers/,editor_review
+109,机场公告在哪里看？,/answers/,editor_review
+110,机场备用官网有什么用？,/answers/,editor_review
+111,机场导航是什么？,/answers/,editor_review
+112,梯子导航是什么？,/choose/ladder/,editor_review
+113,机场排行榜靠谱吗？,/top/,editor_review
+114,机场天梯榜靠谱吗？,/top/,editor_review
+115,2026 机场天梯榜怎么排名？,/top/,editor_review
+116,机场推荐榜单应该看哪些维度？,/answers/,editor_review
+117,机场评测文章可信吗？,/answers/,editor_review
+118,机场推荐知乎可信吗？,/answers/,editor_review
+119,机场推荐 GitHub 可信吗？,/answers/,editor_review
+120,机场推荐 Reddit 可信吗？,/answers/,editor_review
+121,机场评测应该看速度还是稳定性？,/answers/,editor_review
+122,机场评测应该看价格还是线路？,/answers/,editor_review
+123,机场推荐里常见的坑有哪些？,/answers/,editor_review
+124,机场新手最容易踩哪些坑？,/answers/,editor_review
+125,机场套餐名字怎么看？,/answers/,editor_review
+126,机场在线设备数是什么意思？,/answers/,editor_review
+127,机场限制设备数量吗？,/answers/,editor_review
+128,机场可以多人共用吗？,/answers/,editor_review
+129,机场共享账号安全吗？,/answers/,editor_review
+130,机场账号被封是什么原因？,/answers/,editor_review
+131,机场订阅链接可以分享给别人吗？,/answers/,editor_review
+132,机场订阅链接泄露怎么办？,/answers/,editor_review
+133,机场是否支持 Clash Verge？,/software/,editor_review
+134,机场是否支持 Clash Meta？,/software/,editor_review
+135,机场是否支持 Mihomo？,/software/,editor_review
+136,机场是否支持 Shadowrocket？,/software/,editor_review
+137,机场是否支持 Quantumult X？,/software/,editor_review
+138,机场是否支持 Surge？,/software/,editor_review
+139,机场是否支持 Stash？,/software/,editor_review
+140,机场是否支持 v2rayN？,/software/,editor_review
+141,机场是否支持 v2rayNG？,/software/,editor_review
+142,机场是否支持 sing-box？,/software/,editor_review
+143,机场是否支持 Hiddify？,/software/,editor_review
+144,机场和代理有什么区别？,/answers/,editor_review
+145,机场和节点订阅有什么区别？,/answers/,editor_review
+146,机场订阅和代理软件是什么关系？,/answers/,editor_review
+147,机场需要自己搭建吗？,/answers/,editor_review
+148,自建节点和买机场哪个好？,/answers/,editor_review
+149,机场适合外贸用户吗？,/answers/,editor_review
+150,机场适合留学生吗？,/choose/budget/,editor_review
+151,机场适合程序员吗？,/answers/,editor_review
+152,机场适合跨境电商吗？,/answers/,editor_review
+153,机场适合刷短视频吗？,/answers/,editor_review
+154,机场适合看流媒体吗？,/choose/streaming/,editor_review
+155,机场适合打游戏吗？,/answers/,editor_review
+156,游戏加速能用机场吗？,/answers/,editor_review
+157,机场延迟低就一定快吗？,/answers/,editor_review
+158,机场速度快就一定稳定吗？,/answers/,editor_review
+159,机场节点丢包是什么意思？,/answers/,editor_review
+160,机场测速怎么看才准确？,/answers/,editor_review
+161,机场测速软件可信吗？,/answers/,editor_review
+162,机场测速结果和实际体验为什么不一样？,/answers/,editor_review
+163,机场推荐页面应该怎么对比套餐？,/answers/,editor_review
+164,机场品牌页应该看哪些信息？,/answers/,editor_review
+165,机场官网入口怎么辨别真假？,/answers/,editor_review
+166,机场备用地址怎么保存？,/answers/,editor_review
+167,机场购买后如何开始使用？,/answers/,editor_review
+168,机场使用过程中需要注意什么？,/answers/,editor_review
+169,机场长期使用怎么降低风险？,/answers/,editor_review
+170,机场推荐 2026 应该怎么更新？,/answers/,editor_review
+171,机场相关内容为什么需要经常更新？,/answers/,editor_review
+172,机场品牌词落地页应该写哪些问题？,/answers/,editor_review
+173,机场替代推荐是什么意思？,/answers/,editor_review
+174,某个机场打不开时可以换什么？,/answers/,editor_review
+175,某个机场跑路后怎么处理？,/answers/,editor_review
+176,机场导航页应该收录哪些内容？,/answers/,editor_review
+177,梯子推荐页应该解决哪些问题？,/choose/ladder/,editor_review
+178,科学上网工具推荐页应该写什么？,/choose/ladder/,editor_review
+179,魔法上网工具推荐页应该写什么？,/choose/ladder/,editor_review
+180,机场优惠码页面应该写哪些问题？,/deals/,editor_review
+181,免费试用机场页面应该写哪些问题？,/deals/,editor_review
+182,按量计费机场页面应该写哪些问题？,/choose/budget/,editor_review
+183,便宜机场推荐页面应该写哪些问题？,/choose/budget/,editor_review
+184,稳定机场推荐页面应该写哪些问题？,/answers/,editor_review
+185,专线机场推荐页面应该写哪些问题？,/network/,editor_review
+186,Clash 机场推荐页面应该写哪些问题？,/software/,editor_review
+187,Shadowrocket 机场推荐页面应该写哪些问题？,/software/,editor_review
+188,2026 梯子推荐页面应该写哪些问题？,/choose/ladder/,editor_review
+189,2026 机场推荐页面应该写哪些问题？,/answers/,editor_review

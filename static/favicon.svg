@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="64" fill="#24272D" />
+  <rect x="28" y="28" width="456" height="456" rx="44" fill="none" stroke="#C5CBD2" stroke-width="6" stroke-opacity="0.28" />
+  <!-- 工业阶梯导轨与节点矩阵符号 -->
+  <path d="M124 388V124h46v214h110V226h46v162H124z" fill="#F4F5F7" />
+  <rect x="280" y="124" width="108" height="48" rx="6" fill="#791F38" />
+  <circle cx="334" cy="288" r="30" fill="#AD5269" />
+  <line x1="170" y1="226" x2="280" y2="226" stroke="#C5CBD2" stroke-width="10" stroke-opacity="0.45" />
+</svg>

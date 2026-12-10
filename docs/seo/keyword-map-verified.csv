@@ -1,0 +1,88 @@
+id,keyword,priority,searchIntent,originalCandidateRoute,verifiedCanonical,supportingRoutes,conflictResolved,mergeTarget,verificationStatus,sourceOrigin,notes
+1,机场推荐,P1,commercial_hub,/,/,/top/|/catalog/|/compare/,none,机场推荐,verified_ready,keywords.txt+keyword-map.csv,首页核心主词；聚焦选型标准、展示卡与硬性条件排除，不抢专题长尾
+2,机场推荐 2026,P1,commercial_hub,/,/,/top/,synonym_merged_no_thin_page,机场推荐,verified_ready,keywords.txt+keyword-map.csv,年度核心词合并至稳定URL /，禁止单建 /2026/ 平行页，真实核验更新后才改标题年份
+3,2026 机场推荐,P1,commercial_hub,/,/,/top/,synonym_merged_no_thin_page,机场推荐,verified_ready,keywords.txt+keyword-map.csv,年度变体词与「机场推荐 2026」合并至 /，通过正文语义与标题自然覆盖
+4,稳定机场推荐,P1,commercial_hub,/,/,/top/|/network/,none,机场推荐,verified_ready,keywords.txt+keyword-map.csv,首页与核心筛选指标主承接，具体稳定性测试维度链接至 /standards/ 与 /network/
+5,便宜机场推荐,P1,commercial_budget,/choose/budget/,/choose/budget/,/|/compare/,none,便宜机场推荐,verified_ready,keywords.txt+keyword-map.csv,虽列于keywords.txt首页重点词，但canonical严格归属 /choose/budget/，首页仅作入口摘要不抢排名
+6,专线机场推荐,P1,commercial_line,/network/,/network/,/|/network/iplc-iepl/,none,专线机场推荐,verified_ready,keywords.txt+keyword-map.csv,虽列于keywords.txt首页重点词，但canonical严格归属 /network/，首页仅设线路剖面入口摘要
+7,高速机场推荐,P1,commercial_hub,/,/,/top/|/network/,synonym_merged_no_thin_page,机场推荐,verified_ready,keywords.txt+keyword-map.csv,合并入首页与选型表，严禁在无实测基线下虚构峰值测速
+8,好用机场推荐,P1,commercial_hub,/,/,/choose/ladder/,synonym_merged_no_thin_page,机场推荐,verified_ready,keywords.txt+keyword-map.csv,归并首页综合选型语义，避免为同义形容词建薄页
+9,靠谱机场推荐,P1,commercial_hub,/,/,/standards/|/answers/account-and-risk/,synonym_merged_no_thin_page,机场推荐,verified_ready,keywords.txt+keyword-map.csv,归并首页综合推荐，风险核查细则外链至 /answers/account-and-risk/
+10,老牌机场推荐,P1,commercial_hub,/,/,/catalog/|/top/,synonym_merged_no_thin_page,机场推荐,verified_ready,keywords.txt+keyword-map.csv,归并首页筛选口径，需核验运营历史证据，未核验不称老牌
+11,机场排行榜,P1,commercial_ranking,/top/,/top/,/|/compare/,none,机场排行榜,verified_ready,keywords.txt+keyword-map.csv,/top/ 第一主词；明确区分固定合作席位与独立客观排序逻辑
+12,机场天梯榜,P1,commercial_ranking,/top/,/top/,/,synonym_merged_no_thin_page,机场排行榜,verified_ready,keywords.txt+keyword-map.csv,与「机场排行榜」同义聚类至 /top/，不建独立天梯榜重复页
+13,2026 机场排行榜,P1,commercial_ranking,/top/,/top/,/,synonym_merged_no_thin_page,机场排行榜,verified_ready,keywords.txt+keyword-map.csv,年度榜单词归属 /top/ 稳定URL，随真实核验更新年份
+14,2026 机场天梯榜,P1,commercial_ranking,/top/,/top/,/,synonym_merged_no_thin_page,机场排行榜,verified_ready,keywords.txt+keyword-map.csv,年度天梯榜归并至 /top/，配合 FAQ 锚点说明排序维度
+15,2026 最优质机场排行榜,P1,commercial_ranking,/top/,/top/,/,synonym_merged_no_thin_page,机场排行榜,verified_ready,keywords.txt+keyword-map.csv,归并至 /top/，在榜单说明中界定「优质」的可核查指标边界
+16,2026 机场推荐排行榜,P1,commercial_ranking,/top/,/top/,/,synonym_merged_no_thin_page,机场排行榜,verified_ready,keywords.txt+keyword-map.csv,归并至 /top/，与首页 / 的区别在于多维横向评分/约束排序表
+17,机场推荐知乎,P1,evaluative_source,/,/answers/source-credibility/,/|/standards/,source_credibility_isolation,第三方推荐来源可信度评价,verified_ready,keywords.txt+keyword-map.csv,从 / 拆出至来源可信度评价专题 /answers/source-credibility/（首页保留摘要专节并内链），严禁冒充知乎平台
+18,机场推荐 GitHub,P1,evaluative_source,/,/answers/source-credibility/,/|/standards/,source_credibility_isolation,第三方推荐来源可信度评价,verified_ready,keywords.txt+keyword-map.csv,在 /answers/source-credibility/ 以开源仓库核验与推广引流鉴别专节承接，严禁冒充 GitHub 仓库或榜单
+19,机场推荐 Reddit,P1,evaluative_source,/,/answers/source-credibility/,/|/standards/,source_credibility_isolation,第三方推荐来源可信度评价,verified_ready,keywords.txt+keyword-map.csv,在 /answers/source-credibility/ 以海外社区讨论时效性与地区视角差异评价承接，严禁冒充 Reddit 社区
+20,梯子推荐,P2,commercial_scenario,/choose/ladder/,/choose/ladder/,/|/top/,none,梯子推荐,verified_ready,keywords.txt+keyword-map.csv,/choose/ladder/ 核心主词，解决「梯子/科学上网」泛词与代理机场术语转换
+21,2026 梯子推荐,P2,commercial_scenario,/choose/ladder/,/choose/ladder/,/,synonym_merged_no_thin_page,梯子推荐,verified_ready,keywords.txt+keyword-map.csv,年度梯子词并入 /choose/ladder/ 稳定URL
+22,好用的梯子推荐,P2,commercial_scenario,/choose/ladder/,/choose/ladder/,/,synonym_merged_no_thin_page,梯子推荐,verified_ready,keywords.txt+keyword-map.csv,同义修饰词归并 /choose/ladder/
+23,稳定梯子推荐,P2,commercial_scenario,/choose/ladder/,/choose/ladder/,/network/,synonym_merged_no_thin_page,梯子推荐,verified_ready,keywords.txt+keyword-map.csv,归并 /choose/ladder/，稳定性底层原理解释链向 /network/
+24,便宜梯子推荐,P2,commercial_budget,/choose/budget/,/choose/budget/,/choose/ladder/,none,便宜机场推荐,verified_ready,keywords.txt+keyword-map.csv,含明确价格约束「便宜」，canonical 归 /choose/budget/，/choose/ladder/ 仅作入口跳转避免抢词
+25,手机梯子推荐,P2,commercial_scenario,/choose/ladder/,/choose/ladder/,/software/shadowrocket/|/software/v2rayng/,synonym_merged_no_thin_page,梯子推荐,verified_ready,keywords.txt+keyword-map.csv,归并 /choose/ladder/ 移动端选型区块，具体客户端教程链接至 /software/shadowrocket/ 与 /software/v2rayng/
+26,电脑梯子推荐,P2,commercial_scenario,/choose/ladder/,/choose/ladder/,/software/clash-verge-rev/|/software/v2rayn/,synonym_merged_no_thin_page,梯子推荐,verified_ready,keywords.txt+keyword-map.csv,归并 /choose/ladder/ 桌面端选型区块，具体客户端链向 /software/clash-verge-rev/ 与 /software/v2rayn/
+27,梯子软件推荐,P2,commercial_scenario,/choose/ladder/,/choose/ladder/,/software/,synonym_merged_no_thin_page,梯子推荐,verified_ready,keywords.txt+keyword-map.csv,归并 /choose/ladder/ 并明确区分「客户端软件」与「节点订阅服务」，软件详情链向 /software/
+28,梯子工具推荐,P2,commercial_scenario,/choose/ladder/,/choose/ladder/,/software/,synonym_merged_no_thin_page,梯子推荐,verified_ready,keywords.txt+keyword-map.csv,归并 /choose/ladder/，不单独建薄页
+29,梯子导航,P2,commercial_scenario,/choose/ladder/,/choose/ladder/,/catalog/,synonym_merged_no_thin_page,梯子推荐,verified_ready,keywords.txt+keyword-map.csv,归并 /choose/ladder/，全量服务索引链向 /catalog/
+30,梯子排行榜,P2,commercial_ranking,/top/,/top/,/choose/ladder/,none,机场排行榜,verified_ready,keywords.txt+keyword-map.csv,排行意图统一收口至 /top/，防止 /choose/ladder/ 与 /top/ 互抢「排行榜」词
+31,2026 梯子排行榜,P2,commercial_ranking,/top/,/top/,/choose/ladder/,synonym_merged_no_thin_page,机场排行榜,verified_ready,keywords.txt+keyword-map.csv,归并至 /top/ 稳定URL
+32,翻墙梯子推荐,P2,commercial_scenario,/choose/ladder/,/choose/ladder/,/,synonym_merged_no_thin_page,梯子推荐,verified_ready,keywords.txt+keyword-map.csv,泛称同义词归并 /choose/ladder/
+33,科学上网梯子推荐,P2,commercial_scenario,/choose/ladder/,/choose/ladder/,/,synonym_merged_no_thin_page,梯子推荐,verified_ready,keywords.txt+keyword-map.csv,泛称同义词归并 /choose/ladder/
+34,魔法上网工具,P2,commercial_scenario,/choose/ladder/,/choose/ladder/,/software/,synonym_merged_no_thin_page,梯子推荐,verified_ready,keywords.txt+keyword-map.csv,作为术语别名并在 /choose/ladder/ 首段及 FAQ 锚点清晰解释，不建单页
+35,科学上网工具,P2,commercial_scenario,/choose/ladder/,/choose/ladder/,/software/,none,梯子推荐,verified_ready,keywords.txt+keyword-map.csv,/choose/ladder/ 次核心词，与「梯子推荐」协同承接泛工具意图
+36,科学上网软件推荐,P2,commercial_scenario,/choose/ladder/,/choose/ladder/,/software/,synonym_merged_no_thin_page,梯子推荐,verified_ready,keywords.txt+keyword-map.csv,归并 /choose/ladder/ 并导流至 /software/ 具体客户端
+37,科学上网机场推荐,P2,commercial_scenario,/choose/ladder/,/choose/ladder/,/,synonym_merged_no_thin_page,梯子推荐,verified_ready,keywords.txt+keyword-map.csv,桥接「科学上网」与「机场」语境，归属 /choose/ladder/，不与首页「机场推荐」互抢
+38,Clash 机场推荐,P3,commercial_client,/software/,/software/clash/,/software/|/choose/client/,split_software_hub_to_entity,Clash 机场推荐,verified_ready,keywords.txt+keyword-map.csv,从 /software/ 目录页精准分流至 /software/clash/ 专题，说明原版停更与兼容生态
+39,Clash 订阅机场推荐,P3,commercial_client,/software/,/software/clash/,/software/,split_software_hub_to_entity,Clash 机场推荐,verified_ready,keywords.txt+keyword-map.csv,同义归并至 /software/clash/，聚焦 Clash YAML 订阅格式支持核对
+40,Clash 节点推荐,P3,commercial_client,/software/,/software/clash/,/software/,split_software_hub_to_entity,Clash 机场推荐,verified_ready,keywords.txt+keyword-map.csv,同义归并至 /software/clash/
+41,Clash 科学上网机场,P3,commercial_client,/software/,/software/clash/,/software/|/choose/ladder/,split_software_hub_to_entity,Clash 机场推荐,verified_ready,keywords.txt+keyword-map.csv,同义归并至 /software/clash/
+42,Clash Verge 机场推荐,P3,commercial_client,/software/,/software/clash-verge-rev/,/software/|/software/clash/,split_software_hub_to_entity,Clash Verge 机场推荐,verified_ready,keywords.txt+keyword-map.csv,精确指向活跃桌面端 /software/clash-verge-rev/，覆盖订阅覆写与 Mihomo 内核兼容性
+43,Clash Meta 机场推荐,P3,commercial_client,/software/,/software/mihomo/,/software/|/software/clash/,split_software_hub_to_entity,Clash Meta 机场推荐,verified_ready,keywords.txt+keyword-map.csv,指向 /software/mihomo/，明确 Clash.Meta 更名 Mihomo 的历史与规则集兼容
+44,Shadowrocket 机场推荐,P3,commercial_client,/software/,/software/shadowrocket/,/software/,split_software_hub_to_entity,Shadowrocket 机场推荐,verified_ready,keywords.txt+keyword-map.csv,精准归属 /software/shadowrocket/，承接 iOS 小火箭选型与订阅格式要求
+45,Shadowrocket 节点推荐,P3,commercial_client,/software/,/software/shadowrocket/,/software/,split_software_hub_to_entity,Shadowrocket 机场推荐,verified_ready,keywords.txt+keyword-map.csv,归并至 /software/shadowrocket/，不建单独节点薄页
+46,小火箭机场推荐,P3,commercial_client,/software/,/software/shadowrocket/,/software/,split_software_hub_to_entity,Shadowrocket 机场推荐,verified_ready,keywords.txt+keyword-map.csv,中文俗称同义合并至 /software/shadowrocket/，在标题与首段自然覆盖
+47,小火箭订阅推荐,P3,commercial_client,/software/,/software/shadowrocket/,/software/,split_software_hub_to_entity,Shadowrocket 机场推荐,verified_ready,keywords.txt+keyword-map.csv,中文俗称同义合并至 /software/shadowrocket/
+48,Quantumult X 机场推荐,P3,commercial_client,/software/,/software/quantumult-x/,/software/,split_software_hub_to_entity,Quantumult X 机场推荐,verified_ready,keywords.txt+keyword-map.csv,精准归属 /software/quantumult-x/，聚焦脚本/策略组兼容与官方源校验
+49,圈 X 机场推荐,P3,commercial_client,/software/,/software/quantumult-x/,/software/,split_software_hub_to_entity,Quantumult X 机场推荐,verified_ready,keywords.txt+keyword-map.csv,中文俗称「圈 X」同义合并至 /software/quantumult-x/
+50,Surge 机场推荐,P3,commercial_client,/software/,/software/surge/,/software/,split_software_hub_to_entity,Surge 机场推荐,verified_ready,keywords.txt+keyword-map.csv,精准归属 /software/surge/，说明 Apple 生态托管配置与模块供应链要求
+51,Stash 机场推荐,P3,commercial_client,/software/,/software/stash/,/software/,split_software_hub_to_entity,Stash 机场推荐,verified_ready,keywords.txt+keyword-map.csv,精准归属 /software/stash/，重点覆盖 Clash YAML 在 iOS/macOS 的脚本支持
+52,v2rayN 机场推荐,P3,commercial_client,/software/,/software/v2rayn/,/software/,split_software_hub_to_entity,v2rayN 机场推荐,verified_ready,keywords.txt+keyword-map.csv,精准归属 /software/v2rayn/，聚焦 Windows/Linux 客户端多内核兼容与路由配置
+53,v2rayNG 机场推荐,P3,commercial_client,/software/,/software/v2rayng/,/software/,split_software_hub_to_entity,v2rayNG 机场推荐,verified_ready,keywords.txt+keyword-map.csv,精准归属 /software/v2rayng/，聚焦 Android 分流与工作资料兼容
+54,sing-box 机场推荐,P3,commercial_client,/software/,/software/sing-box/,/software/,split_software_hub_to_entity,sing-box 机场推荐,verified_ready,keywords.txt+keyword-map.csv,精准归属 /software/sing-box/，强调 JSON 配置格式与机场订阅转换要求
+55,Hiddify 机场推荐,P3,commercial_client,/software/,/software/hiddify/,/software/,split_software_hub_to_entity,Hiddify 机场推荐,verified_ready,keywords.txt+keyword-map.csv,精准归属 /software/hiddify/，强调跨平台基于 sing-box 的订阅兼容性
+56,低价机场推荐,P4,commercial_budget,/choose/budget/,/choose/budget/,/,synonym_merged_no_thin_page,便宜机场推荐,verified_ready,keywords.txt+keyword-map.csv,归并 /choose/budget/，提示超低价超售与跑路风险边界
+57,高性价比机场推荐,P4,commercial_budget,/choose/budget/,/choose/budget/,/compare/,synonym_merged_no_thin_page,便宜机场推荐,verified_ready,keywords.txt+keyword-map.csv,归并 /choose/budget/，以单位流量成本（元/GB）与线路门槛界定性价比
+58,按量计费机场,P4,commercial_budget,/choose/budget/,/choose/budget/,/catalog/,none,按量计费机场,verified_ready,keywords.txt+keyword-map.csv,/choose/budget/ 核心子意图，建立独立「按量/不限时流量包」对照区块与筛选预设
+59,不限时机场推荐,P4,commercial_budget,/choose/budget/,/choose/budget/,/catalog/,synonym_merged_no_thin_page,按量计费机场,verified_ready,keywords.txt+keyword-map.csv,与「按量计费机场」合并于 /choose/budget/，专项核查有效期与永久条款歧义
+60,流量包机场推荐,P4,commercial_budget,/choose/budget/,/choose/budget/,/catalog/,synonym_merged_no_thin_page,按量计费机场,verified_ready,keywords.txt+keyword-map.csv,同义归并至 /choose/budget/ 按量/流量包区块
+61,月付机场推荐,P4,commercial_budget,/choose/budget/,/choose/budget/,/compare/,synonym_merged_no_thin_page,便宜机场推荐,verified_ready,keywords.txt+keyword-map.csv,归并 /choose/budget/ 付款周期对比区块，强调月付抗风险优势
+62,年付机场推荐,P4,commercial_budget,/choose/budget/,/choose/budget/,/compare/,synonym_merged_no_thin_page,便宜机场推荐,verified_ready,keywords.txt+keyword-map.csv,归并 /choose/budget/，同时展示年付折合月价、实际年付总额与续费风险
+63,机场优惠码,P4,commercial_deal,/deals/,/deals/,/catalog/,none,机场优惠码,verified_ready,keywords.txt+keyword-map.csv,/deals/ 第一主词；原样保留优惠码大小写，未独立核验不标有效标签
+64,机场折扣码,P4,commercial_deal,/deals/,/deals/,/,synonym_merged_no_thin_page,机场优惠码,verified_ready,keywords.txt+keyword-map.csv,同义归并至 /deals/
+65,机场优惠活动,P4,commercial_deal,/deals/,/deals/,/,synonym_merged_no_thin_page,机场优惠码,verified_ready,keywords.txt+keyword-map.csv,同义归并至 /deals/，附带活动适用周期与排除条款核查
+66,机场试用,P4,commercial_deal,/deals/,/deals/,/choose/budget/,synonym_merged_no_thin_page,免费试用机场,verified_ready,keywords.txt+keyword-map.csv,归并至 /deals/ 试用专节，说明试用测试清单与防踩坑步骤
+67,免费试用机场,P4,commercial_deal,/deals/,/deals/,/,none,免费试用机场,verified_ready,keywords.txt+keyword-map.csv,/deals/ 核心主词之一，区分真正免费额度与工单/门槛试用
+68,一元试用机场,P4,commercial_deal,/deals/,/deals/,/choose/budget/,synonym_merged_no_thin_page,免费试用机场,verified_ready,keywords.txt+keyword-map.csv,归并至 /deals/ 低门槛试用清单，重点核查「一元试用」真实限制与周期
+69,便宜稳定机场,P4,commercial_budget,/choose/budget/,/choose/budget/,/,synonym_merged_no_thin_page,便宜机场推荐,verified_ready,keywords.txt+keyword-map.csv,归并 /choose/budget/，解释低价与稳定性之间的现实权衡
+70,学生党机场推荐,P4,commercial_budget,/choose/budget/,/choose/budget/,/,synonym_merged_no_thin_page,便宜机场推荐,verified_ready,keywords.txt+keyword-map.csv,归并 /choose/budget/ 轻度预算档位，涉及学生优惠须核查资格条款
+71,小流量机场推荐,P4,commercial_budget,/,/choose/budget/,/|/compare/,moved_from_home_to_specialist,按量计费机场,verified_ready,keywords.txt+keyword-map.csv,由原 / 调整至 /choose/budget/（P4 套餐档位词归专题，避免首页吞并预算词）
+72,大流量机场推荐,P4,commercial_budget,/,/choose/budget/,/|/compare/,moved_from_home_to_specialist,便宜机场推荐,verified_ready,keywords.txt+keyword-map.csv,由原 / 调整至 /choose/budget/（按 500GB+/1TB 档位与单位流量成本对照，避免首页抢词）
+73,IEPL 机场推荐,P5,commercial_line,/network/,/network/iplc-iepl/,/network/,split_network_hub_to_entity,IPLC/IEPL 专线机场,verified_ready,keywords.txt+keyword-map.csv,与 IPLC 合并归属 /network/iplc-iepl/，拆清以太网专线与传输层区别且不建两篇重复页
+74,IPLC 机场推荐,P5,commercial_line,/network/,/network/iplc-iepl/,/network/,split_network_hub_to_entity,IPLC/IEPL 专线机场,verified_ready,keywords.txt+keyword-map.csv,与 IEPL 合并归属 /network/iplc-iepl/，声明宣传口径与真实测验差异
+75,中转机场推荐,P5,commercial_line,/network/,/network/transit/,/network/,split_network_hub_to_entity,中转机场推荐,verified_ready,keywords.txt+keyword-map.csv,精准归属 /network/transit/，对比国内BGP入口中转与纯公网直连成本与稳定性
+76,直连机场推荐,P5,commercial_line,/network/,/network/direct-bgp-cn2/,/network/,split_network_hub_to_entity,直连/BGP/CN2 线路对照,verified_ready,keywords.txt+keyword-map.csv,与 BGP/CN2 合并于 /network/direct-bgp-cn2/，系统解析直连、BGP多线与CN2路线边界
+77,BGP 机场推荐,P5,commercial_line,/network/,/network/direct-bgp-cn2/,/network/transit/,split_network_hub_to_entity,直连/BGP/CN2 线路对照,verified_ready,keywords.txt+keyword-map.csv,归属 /network/direct-bgp-cn2/，区分入口BGP与落地BGP含义
+78,CN2 机场推荐,P5,commercial_line,/network/,/network/direct-bgp-cn2/,/network/,split_network_hub_to_entity,直连/BGP/CN2 线路对照,verified_ready,keywords.txt+keyword-map.csv,归属 /network/direct-bgp-cn2/，说明 CN2 GT 与 CN2 GIA 的实务差异及未核验宣传识别
+79,原生 IP 机场推荐,P5,commercial_line,/network/,/network/native-ip/,/choose/streaming/|/choose/ai/,split_network_hub_to_entity,原生 IP 机场推荐,verified_ready,keywords.txt+keyword-map.csv,精准归属 /network/native-ip/，关联住宅IP/广播IP/风控归属，并向流媒体与AI专题供血
+80,流媒体解锁机场,P5,commercial_scenario,/choose/streaming/,/choose/streaming/,/network/native-ip/,none,流媒体解锁机场,verified_ready,keywords.txt+keyword-map.csv,/choose/streaming/ 核心主词，标明解锁状态受上游风控动态影响、未实时实测不作保证
+81,Netflix 机场推荐,P5,commercial_scenario,/choose/streaming/,/choose/streaming/,/network/native-ip/,synonym_merged_no_thin_page,流媒体解锁机场,verified_ready,keywords.txt+keyword-map.csv,归并 /choose/streaming/，聚焦非自制剧解锁与地区库差异
+82,Disney+ 机场推荐,P5,commercial_scenario,/choose/streaming/,/choose/streaming/,/network/native-ip/,synonym_merged_no_thin_page,流媒体解锁机场,verified_ready,keywords.txt+keyword-map.csv,归并 /choose/streaming/，聚焦版权地区检测与并发设备体验
+83,ChatGPT 机场推荐,P5,commercial_scenario,/choose/ai/,/choose/ai/,/network/native-ip/|/world/ai/,none,ChatGPT 机场推荐,verified_ready,keywords.txt+keyword-map.csv,/choose/ai/ 核心主词，覆盖 ChatGPT/Gemini/Claude 地区资格与 IP 洁净度约束
+84,TikTok 机场推荐,P5,commercial_scenario,/choose/streaming/,/choose/streaming/,/network/native-ip/,synonym_merged_no_thin_page,流媒体解锁机场,verified_ready,keywords.txt+keyword-map.csv,归并 /choose/streaming/，强调 SIM/DNS/时区与原生IP要求高于普通视频解锁
+85,低延迟机场推荐,P5,commercial_line,/,/network/,/|/top/,moved_from_home_to_specialist,专线机场推荐,verified_ready,keywords.txt+keyword-map.csv,由原 / 移入 /network/，在物理路由、RTT与中转/专线跳数板块承接技术向延迟需求
+86,晚高峰稳定机场,P5,commercial_line,/,/network/,/|/answers/nodes-and-speed/,moved_from_home_to_specialist,专线机场推荐,verified_ready,keywords.txt+keyword-map.csv,由原 / 移入 /network/，从国际出口拥塞与跨网调度机制承接晚高峰稳定性词，不与首页「稳定机场推荐」互抢
+87,VPN推荐,P2,commercial_scenario,(none),/choose/vpn/,/|/choose/ladder/|/answers/basics/,supplemental_intent_added,VPN推荐,verified_ready,master_prompt+backlog,补充自系统架构与68篇选题库；/choose/vpn/ 独占「VPN推荐」，严格区分企业远程接入 VPN 与个人代理机场订阅

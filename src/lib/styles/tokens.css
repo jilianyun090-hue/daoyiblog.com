@@ -1,0 +1,61 @@
+:root {
+  /* NEXUS GUIDE V4.1 核心工业色板 */
+  --bg-glacier: #F4F5F7;
+  --bg-mist: #E8EBEF;
+  --bg-surface: #FFFFFF;
+  --bg-chassis: #24272D;
+  --bg-chassis-elevated: #2D3138;
+
+  --border-titanium: #C5CBD2;
+  --border-hairline: rgba(36, 39, 45, 0.14);
+  --border-hairline-strong: rgba(36, 39, 45, 0.26);
+
+  --ink-carbon: #24272D;
+  --ink-secondary: #4B525E;
+  --ink-muted: #5C6470;
+  --ink-on-dark: #F4F5F7;
+  --ink-on-dark-muted: #C5CBD2;
+
+  --accent-burgundy: #791F38;
+  --accent-burgundy-hover: #5E162A;
+  --accent-rose-metal: #AD5269;
+  --accent-burgundy-soft: rgba(121, 31, 56, 0.08);
+  --accent-burgundy-border: rgba(121, 31, 56, 0.28);
+
+  --status-verified: #1D5E43;
+  --status-verified-bg: rgba(29, 94, 67, 0.09);
+  --status-pending: #7A5412;
+  --status-pending-bg: rgba(122, 84, 18, 0.1);
+  --status-risk: #991B1B;
+  --status-risk-bg: rgba(153, 27, 27, 0.09);
+
+  /* 字体家族 */
+  --font-sans: 'Manrope', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* 尺寸与版心系统 */
+  --container-max: 1440px;
+  --prose-max: 760px;
+  --header-height-expanded: 76px;
+  --header-height-compact: 58px;
+  --gutter-inline: clamp(1rem, 3vw, 3rem);
+  --section-gap: clamp(3.5rem, 6vw, 6rem);
+
+  /* 圆角与边框 */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+
+  /* 机械感曲线与时长 */
+  --ease-mechanical: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-reveal: 520ms;
+
+  /* 阴影（克制工业层叠） */
+  --shadow-subtle: 0 1px 2px rgba(36, 39, 45, 0.05);
+  --shadow-panel: 0 14px 36px -12px rgba(36, 39, 45, 0.14);
+}
