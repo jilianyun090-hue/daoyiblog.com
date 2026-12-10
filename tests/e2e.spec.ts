@@ -118,6 +118,9 @@ test.describe('NEXUS GUIDE V4.1 全链路验收测试', () => {
     expect(topHeaders).not.toContain('未核验');
     expect(topHeaders).not.toContain('冲突提示');
     expect(topHeaders).not.toContain('核验状态');
+    expect(topHeaders).not.toContain('席位性质');
+    expect(topHeaders).toContain('线路特色 / 简介');
+    expect(topHeaders).toContain('官网注册');
     await expect(page.locator('table a.nx-mini-reg').first()).toHaveAttribute('rel', 'sponsored nofollow noopener');
   });
 

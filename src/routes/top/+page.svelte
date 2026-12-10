@@ -92,13 +92,17 @@
             <th scope="col">最低月均折算</th>
             <th scope="col">最低单位成本</th>
             <th scope="col">优惠码</th>
-            <th scope="col">操作与官网直达</th>
+            <th scope="col">线路特色 / 简介</th>
+            <th scope="col">官网注册</th>
+            <th scope="col">对比</th>
           </tr>
         </thead>
         <tbody>
           {#each top8 as item}
             {@const minM = getMinMonthlyEquivalentCNY(item)}
             {@const minGb = getMinUnitPricePerGB(item)}
+            {@const lineTypes = Array.isArray(item.claimedSpecs.lineTypes.value) ? item.claimedSpecs.lineTypes.value : []}
+            {@const protocols = Array.isArray(item.claimedSpecs.protocols.value) ? item.claimedSpecs.protocols.value : []}
             <tr>
               <th scope="row" class="nx-mono">#{item.top8Rank}</th>
               <td>
@@ -106,13 +110,35 @@
                   <ProviderLogo provider={item} size="sm" />
                   <div>
                     <a href={`/service/${item.slug}/`}><strong>{item.name}</strong></a>
-                    <small>{item.plans.length} 档参考套餐</small>
+                    <small>{item.plans.length} 档套餐</small>
                   </div>
                 </div>
               </td>
               <td class="nx-mono">{minM !== null ? `¥${minM.toFixed(2)}/月` : '--'}</td>
               <td class="nx-mono">{minGb !== null ? `¥${minGb.toFixed(3)}/GB` : '--'}</td>
               <td class="nx-mono">{item.couponCode ?? '无'}</td>
+              <td class="nx-note-cell">
+                {#if lineTypes.length > 0 || protocols.length > 0}
+                  <div class="nx-cell-tags nx-mono">
+                    {[...lineTypes, ...protocols].join(' · ')}
+                  </div>
+                {/if}
+                <p class="nx-cell-desc">{item.descriptionSource ?? '暂无详细介绍，点击详情查看套餐。'}</p>
+              </td>
+              <td>
+                {#if !item.riskArchive && item.publishLink}
+                  <a
+                    href={item.registrationUrl}
+                    target="_blank"
+                    rel="sponsored nofollow noopener"
+                    class="nx-mini-reg"
+                  >
+                    官网注册 →
+                  </a>
+                {:else}
+                  <span class="nx-badge nx-badge--risk">暂不开放</span>
+                {/if}
+              </td>
               <td>
                 <div class="nx-row-actions">
                   <button
@@ -123,16 +149,6 @@
                     {compareStore.has(item.slug) ? '已选' : '+对比'}
                   </button>
                   <a href={`/service/${item.slug}/`} class="nx-mini-link">详情</a>
-                  {#if !item.riskArchive && item.publishLink}
-                    <a
-                      href={item.registrationUrl}
-                      target="_blank"
-                      rel="sponsored nofollow noopener"
-                      class="nx-mini-reg"
-                    >
-                      官网注册 →
-                    </a>
-                  {/if}
                 </div>
               </td>
             </tr>
@@ -181,24 +197,53 @@
             <th scope="col">品牌</th>
             <th scope="col">最低单位成本</th>
             <th scope="col">最低月均折算</th>
-            <th scope="col">席位性质</th>
-            <th scope="col">对比与官网注册</th>
+            <th scope="col">线路特色 / 简介</th>
+            <th scope="col">官网注册</th>
+            <th scope="col">对比</th>
           </tr>
         </thead>
         <tbody>
           {#each objectiveRanked as entry, idx}
+            {@const lineTypes = Array.isArray(entry.provider.claimedSpecs.lineTypes.value)
+              ? entry.provider.claimedSpecs.lineTypes.value
+              : []}
+            {@const protocols = Array.isArray(entry.provider.claimedSpecs.protocols.value)
+              ? entry.provider.claimedSpecs.protocols.value
+              : []}
             <tr>
               <th scope="row" class="nx-mono">{String(idx + 1).padStart(2, '0')}</th>
               <td>
-                <a href={`/service/${entry.provider.slug}/`}><strong>{entry.provider.name}</strong></a>
+                <div class="nx-obj-brand">
+                  <a href={`/service/${entry.provider.slug}/`}><strong>{entry.provider.name}</strong></a>
+                  {#if entry.provider.isTop8}
+                    <span class="nx-badge nx-badge--sponsored">推荐 #{entry.provider.top8Rank}</span>
+                  {/if}
+                </div>
               </td>
               <td class="nx-mono">¥{entry.minUnitGB.toFixed(3)}/GB</td>
               <td class="nx-mono">¥{entry.minMonthly.toFixed(2)}/月</td>
+              <td class="nx-note-cell">
+                {#if lineTypes.length > 0 || protocols.length > 0}
+                  <div class="nx-cell-tags nx-mono">
+                    {[...lineTypes, ...protocols].join(' · ')}
+                  </div>
+                {/if}
+                <p class="nx-cell-desc">
+                  {entry.provider.descriptionSource ?? '暂无详细介绍，点击详情查看套餐。'}
+                </p>
+              </td>
               <td>
-                {#if entry.provider.isTop8}
-                  <span class="nx-badge nx-badge--sponsored">合作前八 #{entry.provider.top8Rank}</span>
+                {#if !entry.provider.riskArchive && entry.provider.publishLink}
+                  <a
+                    href={entry.provider.registrationUrl}
+                    target="_blank"
+                    rel="sponsored nofollow noopener"
+                    class="nx-mini-reg"
+                  >
+                    官网注册 →
+                  </a>
                 {:else}
-                  <span class="nx-badge">常规目录</span>
+                  <span class="nx-badge nx-badge--risk">暂不开放</span>
                 {/if}
               </td>
               <td>
@@ -211,16 +256,6 @@
                     {compareStore.has(entry.provider.slug) ? '已选 ✓' : '+ 对比'}
                   </button>
                   <a href={`/service/${entry.provider.slug}/`} class="nx-mini-link">详情</a>
-                  {#if !entry.provider.riskArchive && entry.provider.publishLink}
-                    <a
-                      href={entry.provider.registrationUrl}
-                      target="_blank"
-                      rel="sponsored nofollow noopener"
-                      class="nx-mini-reg"
-                    >
-                      官网注册 →
-                    </a>
-                  {/if}
                 </div>
               </td>
             </tr>
@@ -288,9 +323,35 @@
   }
 
   .nx-note-cell {
-    max-width: 260px;
+    max-width: 300px;
+    min-width: 210px;
     font-size: 0.82rem;
     color: var(--ink-secondary);
+  }
+
+  .nx-obj-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .nx-cell-tags {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent-burgundy);
+    margin-bottom: 0.2rem;
+  }
+
+  .nx-cell-desc {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .nx-row-actions {
