@@ -177,11 +177,11 @@
   <div class="nx-toggle-row">
     <label class="nx-check">
       <input type="checkbox" bind:checked={requireUniversalClient} />
-      <span>仅保留无通用客户端限制冲突记录的品牌（排除第三方报告改用专用端品牌）</span>
+      <span>仅保留支持通用第三方客户端（Clash / Mihomo / Sing-box）导入的品牌</span>
     </label>
     <label class="nx-check">
       <input type="checkbox" bind:checked={showPendingCandidates} />
-      <span>额外显示 10 家「仅链接待补充资料」候选（不参与硬筛选排序）</span>
+      <span>额外显示 10 家「仅官网链接」候选品牌（不参与套餐条件排序）</span>
     </label>
   </div>
 
@@ -219,7 +219,6 @@
                   {:else}
                     <span class="nx-badge">目录 #{item.directoryOrder}</span>
                   {/if}
-                  <span class="nx-badge nx-badge--pending">待核验</span>
                 </div>
                 <h3>
                   <a href={`/service/${item.slug}/`}>{item.name}</a>
@@ -252,7 +251,17 @@
           </dl>
 
           <div class="nx-matched-foot">
-            <a href={`/service/${item.slug}/`} class="nx-link-arrow">查看套餐与核查记录 →</a>
+            <a href={`/service/${item.slug}/`} class="nx-link-arrow">查看完整套餐 →</a>
+            {#if !item.riskArchive && item.publishLink}
+              <a
+                href={item.registrationUrl}
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                class="nx-btn nx-btn--primary"
+              >
+                官网注册 →
+              </a>
+            {/if}
           </div>
         </article>
       {/each}
@@ -489,6 +498,11 @@
 
   .nx-matched-foot {
     margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem;
   }
 
   .nx-link-arrow {

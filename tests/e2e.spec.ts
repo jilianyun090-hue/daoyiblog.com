@@ -29,12 +29,14 @@ test.describe('NEXUS GUIDE V4.1 全链路验收测试', () => {
     const heroShot = testInfo.project.name === 'mobile-320' ? 'home-hero-mobile-320.png' : 'home-hero-desktop-1440.png';
     await page.screenshot({ path: `docs/qa/screenshots/${heroShot}`, fullPage: false });
 
-    // 前三品牌展台切换交互
+    // 前三品牌展台切换交互及官网注册超链接可见
     const podiumTabs = page.locator('.nx-podium-tab');
     await expect(podiumTabs).toHaveCount(3);
     await podiumTabs.nth(1).click();
     await expect(page.locator('.nx-podium-stage h3')).toHaveText('光年梯');
-    await expect(page.locator('.nx-podium-conflict')).toContainText('第三方报告');
+    const podiumRegLink = page.locator('.nx-podium-actions a:has-text("前往官网注册")');
+    await expect(podiumRegLink).toBeVisible();
+    await expect(podiumRegLink).toHaveAttribute('rel', 'sponsored nofollow noopener');
 
     // 线路原理交互图切换
     await page.getByRole('tab', { name: /IPLC \/ IEPL 专线/ }).click();
@@ -66,9 +68,9 @@ test.describe('NEXUS GUIDE V4.1 全链路验收测试', () => {
   test('硬性条件排除式选购器与对比抽屉交互', async ({ page }) => {
     await page.goto('/');
 
-    // 1. 测试硬性预算过滤 + 通用客户端限制过滤（排除光年梯）
+    // 1. 测试硬性预算过滤 + 通用客户端支持过滤（排除仅专用客户端限制品牌）
     await page.locator('#sel-budget').selectOption('15');
-    await page.locator('label:has-text("仅保留无通用客户端限制冲突") input').check();
+    await page.locator('label:has-text("仅保留支持通用第三方客户端") input').check();
     const excludedText = await page.locator('.nx-excluded-details').textContent();
     expect(excludedText).toContain('光年梯');
 
@@ -86,7 +88,7 @@ test.describe('NEXUS GUIDE V4.1 全链路验收测试', () => {
     await expect(drawer).toBeHidden();
   });
 
-  test('极连云主档案、实体边界澄清与未核验锁购验证', async ({ page }) => {
+  test('极连云主档案、实体边界澄清与官网注册超链接验证', async ({ page }) => {
     await page.goto('/service/jilianyun/');
     await expect(page.locator('h1')).toHaveText('极连云');
     await expect(page.locator('.nx-jly-clarity')).toContainText('极连云机场');
@@ -94,11 +96,29 @@ test.describe('NEXUS GUIDE V4.1 全链路验收测试', () => {
     await expect(page.locator('.nx-jly-clarity')).toContainText('极连云加速器');
     await expect(page.locator('.nx-jly-clarity')).toContainText('极连云IP');
 
-    // 优惠码原样保留且不得出现可用绿标
+    // 优惠码原样保留且官网注册按键为真实可点击超链接
     await expect(page.locator('.nx-coupon-code')).toHaveText('JLY888');
-    // 未核验前不得开放可点击购买按钮
-    const lockedBtn = page.locator('button:has-text("购买入口已锁定")');
-    await expect(lockedBtn).toBeDisabled();
+    const regLink = page.locator('a[href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW"]').first();
+    await expect(regLink).toBeVisible();
+    await expect(regLink).toHaveAttribute('rel', 'sponsored nofollow noopener');
+    await expect(regLink).toHaveAttribute('target', '_blank');
+    expect(await page.locator('button:has-text("购买入口已锁定")').count()).toBe(0);
+  });
+
+  test('神行加速3档套餐完整性与排行榜表头清爽度验证', async ({ page }) => {
+    await page.goto('/service/shenxingjiasu/');
+    const tableText = await page.locator('table tbody').textContent();
+    expect(tableText).toContain('年付特惠版');
+    expect(tableText).toContain('性价比包');
+    expect(tableText).toContain('基础包');
+    expect(tableText).toContain('¥24.88/月');
+
+    await page.goto('/top/');
+    const topHeaders = (await page.locator('table thead').allTextContents()).join(' ');
+    expect(topHeaders).not.toContain('未核验');
+    expect(topHeaders).not.toContain('冲突提示');
+    expect(topHeaders).not.toContain('核验状态');
+    await expect(page.locator('table a.nx-mini-reg').first()).toHaveAttribute('rel', 'sponsored nofollow noopener');
   });
 
   test('风险品牌物理隔离（奈云、隐云）与排行榜客观独立性', async ({ page }) => {
@@ -110,7 +130,7 @@ test.describe('NEXUS GUIDE V4.1 全链路验收测试', () => {
     await page.goto('/service/naiyun/');
     await expect(page.locator('.nx-risk-alert')).toBeVisible();
     await expect(page.locator('.nx-risk-alert')).toContainText('禁止购买');
-    expect(await page.locator('a:has-text("立即购买")').count()).toBe(0);
+    expect(await page.locator('a:has-text("官网注册")').count()).toBe(0);
   });
 
   test('全站搜索与 404 状态测试', async ({ page }) => {

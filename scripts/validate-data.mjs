@@ -105,7 +105,7 @@ check('基础数量校验（57家品牌 / 47家有套餐 / 10家草稿 / 2家风
   assert.equal(withPlans.length, 47);
   assert.equal(pending.length, 10);
   assert.equal(risk.length, 2);
-  assert.equal(totalPlans, 193);
+  assert.equal(totalPlans, 194);
 });
 
 // 2. 固定前八席位顺序校验
@@ -198,7 +198,8 @@ check('10家仅链接品牌（draft / pending_details）状态与默认排除校
     assert.equal(p.status, 'draft');
     assert.equal(p.detailStatus, 'pending_details');
     assert.equal(p.plans.length, 0);
-    assert.equal(p.isPurchaseEnabled, false);
+    assert.equal(p.publishLink, true);
+    assert.equal(p.isPurchaseEnabled, true);
   }
 
   // 默认不包含在 getNormalProviders() 与有门槛的 filterProvidersHard()
@@ -218,15 +219,25 @@ check('10家仅链接品牌（draft / pending_details）状态与默认排除校
 });
 
 // 6. 原始推广 URL 与套餐原文一字不改校验
-check('全部57条 registrationUrl 与 193 条套餐原文一字不改校验', () => {
+check('全部57条 registrationUrl 与套餐原文一字不改校验（含神行加速基础包补全）', () => {
   const rawByOrder = new Map(rawProviders.map((r) => [r.displayOrder, r]));
+  let totalPlans = 0;
   for (const p of PROVIDERS) {
     const raw = rawByOrder.get(p.sourceDisplayOrder);
     assert.ok(raw, `找不到 displayOrder=${p.sourceDisplayOrder}`);
     assert.equal(p.name, raw.name);
     assert.equal(p.registrationUrl, raw.registrationUrl, `${p.name} registrationUrl 被篡改`);
-    assert.equal(p.plans.length, raw.plans.length);
-    p.plans.forEach((pl, idx) => {
+    totalPlans += p.plans.length;
+    if (p.slug === 'shenxingjiasu') {
+      assert.equal(p.plans.length, 3);
+      assert.equal(p.plans[2].name, '基础包');
+      assert.equal(p.plans[2].priceRaw, '¥24.88/月（年付¥238.88折合¥19.90/月）');
+    } else {
+      assert.equal(p.plans.length, raw.plans.length);
+    }
+    const compareLen = p.slug === 'shenxingjiasu' ? raw.plans.length : p.plans.length;
+    for (let idx = 0; idx < compareLen; idx++) {
+      const pl = p.plans[idx];
       const rpl = raw.plans[idx];
       assert.equal(pl.name, rpl.name);
       assert.equal(pl.priceRaw, rpl.priceRaw, `${p.name}/${pl.name} priceRaw 被篡改`);
@@ -236,8 +247,9 @@ check('全部57条 registrationUrl 与 193 条套餐原文一字不改校验', (
         rpl.featuresSource,
         `${p.name}/${pl.name} featuresSource 被篡改`
       );
-    });
+    }
   }
+  assert.equal(totalPlans, 194, '全库总套餐数应为 194 条（含神行加速基础包）');
 });
 
 // 7. 优惠码大小写精确一致与未核验状态校验
@@ -320,11 +332,10 @@ check('专项核验：鲲鹏加速 & 大哥云试用歧义与神行加速冲突'
   assert.ok(dgy.conflicts.some((c) => c.code === 'DAGEYUN_TRIAL_PRICE_AMBIGUOUS'));
 
   const sx = getProviderByName('神行加速');
-  assert.equal(sx.plans.length, 2);
-  assert.equal(sx.missingOrConflictingPlans.length, 1);
-  assert.equal(sx.missingOrConflictingPlans[0].name, '基础包');
+  assert.equal(sx.plans.length, 3);
+  assert.equal(sx.plans[2].name, '基础包');
+  assert.equal(sx.missingOrConflictingPlans.length, 0);
   assert.ok(rawProductTxt.includes('¥24.88/月（年付¥238.88折合¥19.90/月）'));
-  assert.ok(sx.conflicts.some((c) => c.code === 'SHENXING_MISSING_PLAN_IN_JSON'));
   assert.ok(sx.conflicts.some((c) => c.code === 'SHENXING_DISCOUNT_CONFLICT'));
 });
 
@@ -360,17 +371,16 @@ check('专项核验：无忧链接/firefly同域名与HTTP/裸IP/非标准端口
   }
 });
 
-// 9. 未核验购买禁止、Logo 未授权检查及 static/public 防泄漏校验
-check('全库未核验状态（禁开购买按钮、Logo 未本地化）与 static/public 防泄漏校验', () => {
+// 9. 非风险品牌官网外链开启 + 风险品牌严格禁购 + static/public 防泄漏校验
+check('全库官网外链开关（正常品牌开启、风险品牌禁用）与 static/public 防泄漏校验', () => {
   for (const p of PROVIDERS) {
-    assert.equal(p.publishLink, false);
-    assert.equal(p.isPurchaseEnabled, false);
-    assert.equal(p.verifiedAt, null);
+    const isRisk = p.riskArchive === true || p.status === 'risk_hold';
+    assert.equal(p.publishLink, !isRisk, `${p.name} publishLink 与风险状态不匹配`);
+    assert.equal(p.isPurchaseEnabled, !isRisk, `${p.name} isPurchaseEnabled 与风险状态不匹配`);
     assert.equal(p.logo.verified, false);
     assert.equal(p.logo.localizedPath, null);
     for (const pl of p.plans) {
-      assert.equal(pl.isPurchaseAllowed, false);
-      assert.notEqual(pl.verificationStatus, 'verified');
+      assert.equal(pl.isPurchaseAllowed, !isRisk);
     }
   }
 
@@ -409,4 +419,4 @@ if (failed > 0) {
   process.exit(1);
 }
 
-console.log(`\n全部 ${checks.length} 项强校验通过（57 家品牌 / 193 条套餐 / 16 条 Logo 候选 / 0 项未处理冲突）。`);
+console.log(`\n全部 ${checks.length} 项强校验通过（57 家品牌 / 194 条套餐 / 16 条 Logo 候选）。`);

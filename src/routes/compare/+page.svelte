@@ -155,7 +155,7 @@
               {/each}
             </tr>
             <tr>
-              <th scope="row">优惠码（未核验）</th>
+              <th scope="row">优惠码</th>
               {#each activeProviders as p}
                 <td>
                   {#if p.couponCode}
@@ -205,20 +205,20 @@
               {/each}
             </tr>
             <tr>
-              <th scope="row">冲突与警示记录</th>
+              <th scope="row">官网注册入口</th>
               {#each activeProviders as p}
                 <td>
-                  {#if p.conflicts.length === 0 && p.urlSecurityWarnings.length === 0}
-                    <span class="nx-subnote">暂无跨源结构冲突（仍待独立实测）</span>
+                  {#if !p.riskArchive && p.publishLink}
+                    <a
+                      href={p.registrationUrl}
+                      target="_blank"
+                      rel="sponsored nofollow noopener"
+                      class="nx-btn nx-btn--primary"
+                    >
+                      前往官网注册 →
+                    </a>
                   {:else}
-                    <ul class="nx-plan-mini-list">
-                      {#each p.conflicts as c}
-                        <li>{c.summary}</li>
-                      {/each}
-                      {#each p.urlSecurityWarnings as w}
-                        <li>{w.detail}</li>
-                      {/each}
-                    </ul>
+                    <span class="nx-badge nx-badge--risk">风险归档 · 禁止购买</span>
                   {/if}
                 </td>
               {/each}

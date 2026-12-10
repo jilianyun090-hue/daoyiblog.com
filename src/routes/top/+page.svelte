@@ -45,7 +45,7 @@
 
 <SeoHead
   title="2026 机场排行榜与梯子排行（12月更新·45家实价单价榜+前8推荐）| DAOYIBLOG"
-  description="2026年12月机场排行榜与梯子排行：45家含套餐机场按最低¥/GB与月均折算独立排名（不受佣金影响），明确披露前8固定合作席位与待核验状态。"
+  description="2026年12月机场排行榜与梯子排行：45家含套餐机场按最低¥/GB与月均折算独立排名（不受佣金影响），明确披露前8固定合作席位、完整套餐与官网直达注册链接。"
   canonicalPath="/top/"
   breadcrumbs={[
     { name: '首页', path: '/' },
@@ -67,7 +67,7 @@
     <h1 class="nx-h1">2026 机场排行榜：合作推荐席位与客观价目双榜</h1>
     <p class="nx-prose nx-lead">
       市面常见的“机场天梯榜”常将推广排名与客观指标混为一谈。在本站榜单中，<strong>第一部分（#1–#8）为固定合作推荐席位披露</strong>；
-      <strong>第二部分为完全不受佣金影响的纯客观数据排序表</strong>，仅按结构化套餐中的最低单位流量成本或最低月均折算排序。任何未经独立实测的性能或 SLA 均不赋予虚假评分。
+      <strong>第二部分为完全不受佣金影响的纯客观数据排序表</strong>，仅按结构化套餐中的最低单位流量成本或最低月均折算排序，并均附官网注册直达链接。
     </p>
   </header>
 
@@ -76,7 +76,7 @@
     <div class="nx-rank-subhead">
       <div>
         <h2 id="sponsored-rank-title" class="nx-h2">一、固定合作推荐席位（#1 – #8）</h2>
-        <p>顺序依据合作席位规则锁定，与客观单位流量高低无关；所有资料尚处于待独立核验状态。</p>
+        <p>顺序依据合作席位规则固定展示，可直接查看详情、对比参数或点击官网注册超链接。</p>
       </div>
       <span class="nx-badge nx-badge--sponsored">合作推荐席位披露</span>
     </div>
@@ -91,9 +91,8 @@
             <th scope="col">品牌</th>
             <th scope="col">最低月均折算</th>
             <th scope="col">最低单位成本</th>
-            <th scope="col">优惠码（未核验）</th>
-            <th scope="col">关键核查/冲突提示</th>
-            <th scope="col">操作</th>
+            <th scope="col">优惠码</th>
+            <th scope="col">操作与官网直达</th>
           </tr>
         </thead>
         <tbody>
@@ -114,13 +113,6 @@
               <td class="nx-mono">{minM !== null ? `¥${minM.toFixed(2)}/月` : '--'}</td>
               <td class="nx-mono">{minGb !== null ? `¥${minGb.toFixed(3)}/GB` : '--'}</td>
               <td class="nx-mono">{item.couponCode ?? '无'}</td>
-              <td class="nx-note-cell">
-                {#if item.conflicts.length > 0}
-                  {item.conflicts[0].summary}
-                {:else}
-                  参考资料来源声称，待独立测速验证
-                {/if}
-              </td>
               <td>
                 <div class="nx-row-actions">
                   <button
@@ -130,7 +122,17 @@
                   >
                     {compareStore.has(item.slug) ? '已选' : '+对比'}
                   </button>
-                  <a href={`/service/${item.slug}/`} class="nx-mini-link">档案</a>
+                  <a href={`/service/${item.slug}/`} class="nx-mini-link">详情</a>
+                  {#if !item.riskArchive && item.publishLink}
+                    <a
+                      href={item.registrationUrl}
+                      target="_blank"
+                      rel="sponsored nofollow noopener"
+                      class="nx-mini-reg"
+                    >
+                      官网注册 →
+                    </a>
+                  {/if}
                 </div>
               </td>
             </tr>
@@ -180,8 +182,7 @@
             <th scope="col">最低单位成本</th>
             <th scope="col">最低月均折算</th>
             <th scope="col">席位性质</th>
-            <th scope="col">核验状态</th>
-            <th scope="col">对比</th>
+            <th scope="col">对比与官网注册</th>
           </tr>
         </thead>
         <tbody>
@@ -200,15 +201,27 @@
                   <span class="nx-badge">常规目录</span>
                 {/if}
               </td>
-              <td><span class="nx-badge nx-badge--pending">参考资料待核验</span></td>
               <td>
-                <button
-                  type="button"
-                  class="nx-mini-btn"
-                  onclick={() => compareStore.toggle(entry.provider.slug, entry.provider.name)}
-                >
-                  {compareStore.has(entry.provider.slug) ? '已选 ✓' : '+ 对比'}
-                </button>
+                <div class="nx-row-actions">
+                  <button
+                    type="button"
+                    class="nx-mini-btn"
+                    onclick={() => compareStore.toggle(entry.provider.slug, entry.provider.name)}
+                  >
+                    {compareStore.has(entry.provider.slug) ? '已选 ✓' : '+ 对比'}
+                  </button>
+                  <a href={`/service/${entry.provider.slug}/`} class="nx-mini-link">详情</a>
+                  {#if !entry.provider.riskArchive && entry.provider.publishLink}
+                    <a
+                      href={entry.provider.registrationUrl}
+                      target="_blank"
+                      rel="sponsored nofollow noopener"
+                      class="nx-mini-reg"
+                    >
+                      官网注册 →
+                    </a>
+                  {/if}
+                </div>
               </td>
             </tr>
           {/each}
@@ -298,8 +311,25 @@
 
   .nx-mini-link {
     font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--accent-burgundy);
+    font-weight: 600;
+    color: var(--ink-secondary);
     text-decoration: none;
+  }
+
+  .nx-mini-reg {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 30px;
+    padding: 0.15rem 0.65rem;
+    background: var(--accent-burgundy);
+    color: var(--ink-on-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nx-mini-reg:hover {
+    background: var(--bg-chassis);
   }
 </style>

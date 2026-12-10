@@ -57,7 +57,7 @@
   </section>
 
   <section class="nx-art-section" aria-labelledby="draft-art-title">
-    <h2 id="draft-art-title" class="nx-h2">二、待核验草稿选题队列（{draftArticles.length} 篇 · 不纳入索引）</h2>
+    <h2 id="draft-art-title" class="nx-h2">二、后续储备深度选题队列（{draftArticles.length} 篇）</h2>
     <p class="nx-muted">以下选题仅展示研究队列计划，因缺少品牌后台或正文级查重对比支撑，暂不开放发布链接。</p>
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <div class="nx-table-region" tabindex="0" role="region" aria-label="草稿队列清单">

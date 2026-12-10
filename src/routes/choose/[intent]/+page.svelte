@@ -68,9 +68,9 @@
   <section class="nx-candidates-section" aria-labelledby="candidates-heading">
     <div class="nx-sec-top">
       <div>
-        <h2 id="candidates-heading" class="nx-h2">符合参考资料筛选条件的候选品牌（{candidates.length} 家）</h2>
+        <h2 id="candidates-heading" class="nx-h2">符合条件筛选的候选品牌（{candidates.length} 家）</h2>
         <p class="nx-muted">
-          提示：固定前八按席位展示在前，其余正常品牌按固定顺序展示；资料均标明待独立核验。
+          提示：固定前八按推荐席位展示在前，其余正常品牌按固定顺序展示，均附完整套餐及官网注册超链接。
         </p>
       </div>
       <a href="/compare/" class="nx-btn">前往多维对比台</a>

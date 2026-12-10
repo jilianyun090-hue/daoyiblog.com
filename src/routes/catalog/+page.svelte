@@ -81,7 +81,7 @@
 
   <header class="nx-page-header">
     <p class="nx-eyebrow">FULL DIRECTORY // 57 条建档记录</p>
-    <h1 class="nx-h1">全量机场品牌与核验状态目录</h1>
+    <h1 class="nx-h1">全量机场品牌与官网链接目录</h1>
     <p class="nx-prose nx-page-lead">
       本目录将前八合作推荐席位、37 家已收套餐服务商（按确定性固定随机种子
       <code class="nx-mono">{DIRECTORY_SHUFFLE_SEED}</code> 排序）、10 家仅链接待补充资料记录及
@@ -160,8 +160,8 @@
 
   <section class="nx-catalog-section" aria-labelledby="cat-pending-title">
     <div class="nx-cat-subhead">
-      <h2 id="cat-pending-title" class="nx-h2">三、仅链接待补充资料草稿（10 家）</h2>
-      <span class="nx-badge nx-badge--pending">暂缺套餐明细 · 不参与硬筛选</span>
+      <h2 id="cat-pending-title" class="nx-h2">三、仅收录官网链接品牌（10 家）</h2>
+      <span class="nx-badge">暂缺明细 · 可直达官网查看</span>
     </div>
     <div class="nx-grid">
       {#each pendingProviders as item (item.id)}

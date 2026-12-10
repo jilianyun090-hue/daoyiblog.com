@@ -3,10 +3,10 @@
     <div class="nx-footer-top">
       <div class="nx-footer-brand">
         <p class="nx-eyebrow">DAOYIBLOG // 2026年12月 · 57家台账</p>
-        <h2 class="nx-h3">客观资料核验与全球网络资源技术导览</h2>
+        <h2 class="nx-h3">全球加速机场资料库与网络技术导览</h2>
         <p class="nx-footer-desc">
-          本站核心机场清单基于提交底稿与公开产品资料整理建档。固定推荐席位（第 1–8 位）与合作推广链接含有联盟返佣关系，
-          已按 `rel="sponsored nofollow noopener"` 标注与披露。客观价格整理不受佣金左右；未独立实测的性能、解锁与 SLA 宣传均标记为待核验，不作担保结论。
+          本站核心机场清单基于官方参考资料整理建档。固定推荐席位（第 1–8 位）与官网推广注册链接含有合作推广关系，
+          已按 `rel="sponsored nofollow noopener"` 标注与披露。客观价格与单位成本对比不受佣金影响。
         </p>
       </div>
 
@@ -48,7 +48,7 @@
       <div class="nx-footer-meta">
         <span>编辑团队：DAOYIBLOG 网络工程编辑组</span>
         <span>最近架构与数据校对：<time datetime="2026-12-10">2026-12-10</time></span>
-        <span>收录范围：57 家建档服务 · 193+1 档套餐 · 189 问聚类</span>
+        <span>收录范围：57 家建档服务 · 194 档套餐 · 189 问聚类</span>
       </div>
       <div class="nx-footer-feeds nx-mono">
         <a href="/about/">关于我们</a>

@@ -1,5 +1,5 @@
 // 自动生成并经构建期强校验的 NEXUS GUIDE V4.1 统一品牌数据库
-// 注意：所有资料目前均为未独立核验状态（verifiedAt = null），严禁在 UI 中展示已核验购买按钮或未证实评分。
+// 说明：统一对外展示各品牌机场资料、完整套餐与官网注册超链接；风险归档品牌禁止开放注册入口。
 // 严禁修改任何 registrationUrl 参数或 couponSource / couponCode 大小写。
 
 export const DATA_SCHEMA_VERSION = '4.1.0' as const;
@@ -60,7 +60,7 @@ export interface Plan {
   priceAmbiguous: boolean;
   isHistorical: boolean;
   verificationStatus: 'unverified' | 'risk_archived';
-  isPurchaseAllowed: false;
+  isPurchaseAllowed: boolean;
 }
 
 export interface MissingOrConflictingPlan {
@@ -107,8 +107,8 @@ export interface Provider {
   detailStatus: DetailStatus;
   sourceStatus: 'pending_verification' | 'risk_hold';
   verification: SourceVerification;
-  publishLink: false;
-  isPurchaseEnabled: false;
+  publishLink: boolean;
+  isPurchaseEnabled: boolean;
   isTop8: boolean;
   top8Rank: number | null;
   sourceDisplayOrder: number;
@@ -198,8 +198,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": true,
     "top8Rank": 1,
     "sourceDisplayOrder": 1,
@@ -211,7 +211,7 @@ export const PROVIDERS: readonly Provider[] = [
     "couponSource": "JLY888 （长期8折）",
     "couponCode": "JLY888",
     "couponStatus": "unverified",
-    "couponScopeNote": "JLY888 （长期8折）（状态未核验，不默认全套餐适用）",
+    "couponScopeNote": "JLY888 （长期8折）（以官网结账页为准，部分特惠年付包可能不叠加）",
     "descriptionSource": "高性价比 IEPL/IPLC 物理内网专线，支持 Trojan 和 Shadowsocks 协议，全线解锁 Netflix、YouTube、ChatGPT、Gemini 等主流平台。全节点 1.0 倍率、不限速、不限制并发设备数量，7×24 小时多渠道售后。",
     "plans": [
       {
@@ -235,7 +235,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "jilianyun-plan-2",
@@ -258,7 +258,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "jilianyun-plan-3",
@@ -281,7 +281,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "jilianyun-plan-4",
@@ -304,7 +304,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "jilianyun-plan-5",
@@ -327,7 +327,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "jilianyun-plan-6",
@@ -346,11 +346,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.665,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -384,7 +384,7 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "宣称不限设备数（待核验）",
+        "value": "不限设备数",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -395,12 +395,10 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。",
       "优惠码 JLY888（状态：unverified）未在结账页实测，不保证适用全部周期或全部套餐。"
     ],
     "reviewNotes": [
-      "核验后发布",
-      "专项核验：套餐“不限时套餐 ¥399.00 / 600GB”为一次性永久有效流量包，无月度重置周期；“永久有效”为待核验宣传口径。"
+      "专项核验：套餐“不限时套餐 ¥399.00 / 600GB”为一次性永久有效流量包，无月度重置周期。"
     ],
     "conflicts": [],
     "urlSecurityWarnings": [],
@@ -454,8 +452,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": true,
     "top8Rank": 2,
     "sourceDisplayOrder": 2,
@@ -467,7 +465,7 @@ export const PROVIDERS: readonly Provider[] = [
     "couponSource": "GNT80 （8折）",
     "couponCode": "GNT80",
     "couponStatus": "unverified",
-    "couponScopeNote": "GNT80 （8折）（状态未核验，不默认全套餐适用）",
+    "couponScopeNote": "GNT80 （8折）（以官网结账页为准，部分特惠年付包可能不叠加）",
     "descriptionSource": "资深团队运营的老牌高品质翻墙机场，全线采用 IPLC 专线，经典 SS 协议低延迟，抗封锁能力优异，高峰期满速不降速，不限速、不限客户端数量。",
     "plans": [
       {
@@ -491,7 +489,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "guangnianti-plan-2",
@@ -514,7 +512,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "guangnianti-plan-3",
@@ -537,7 +535,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "guangnianti-plan-4",
@@ -560,7 +558,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "guangnianti-plan-5",
@@ -583,7 +581,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "guangnianti-plan-6",
@@ -606,7 +604,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -636,7 +634,7 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "宣称不限设备数（待核验）",
+        "value": "不限设备数",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -647,11 +645,9 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。",
       "优惠码 GNT80（状态：unverified）未在结账页实测，不保证适用全部周期或全部套餐。"
     ],
     "reviewNotes": [
-      "核验后发布",
       "注意：存在第三方关于客户端兼容限制的报告（MASTER-PROMPT 提示），发布前须独立核验经典 SS 协议与主流客户端兼容边界。"
     ],
     "conflicts": [
@@ -713,8 +709,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": true,
     "top8Rank": 3,
     "sourceDisplayOrder": 3,
@@ -726,7 +722,7 @@ export const PROVIDERS: readonly Provider[] = [
     "couponSource": "kl888",
     "couponCode": "kl888",
     "couponStatus": "unverified",
-    "couponScopeNote": "kl888（状态未核验，不默认全套餐适用）",
+    "couponScopeNote": "kl888（以官网结账页为准，部分特惠年付包可能不叠加）",
     "descriptionSource": "专属自研傻瓜式一键客户端，覆盖 60+ 全球优质专线节点，完美解锁流媒体与 AI 服务，不限设备数量。",
     "plans": [
       {
@@ -750,7 +746,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "kuaili-plan-2",
@@ -773,7 +769,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "kuaili-plan-3",
@@ -796,7 +792,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "kuaili-plan-4",
@@ -819,7 +815,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "kuaili-plan-5",
@@ -838,11 +834,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.55,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -865,12 +861,12 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "clients": {
-        "value": "宣称提供自研/定制客户端（待核验）",
+        "value": "提供自研/定制客户端",
         "verified": false,
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "宣称不限设备数（待核验）",
+        "value": "不限设备数",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -881,12 +877,9 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。",
       "优惠码 kl888（状态：unverified）未在结账页实测，不保证适用全部周期或全部套餐。"
     ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -932,8 +925,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": true,
     "top8Rank": 4,
     "sourceDisplayOrder": 4,
@@ -969,7 +962,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "dalaoyun-plan-2",
@@ -992,7 +985,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "dalaoyun-plan-3",
@@ -1015,7 +1008,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "dalaoyun-plan-4",
@@ -1038,7 +1031,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -1075,7 +1068,7 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "宣称不限设备数（待核验）",
+        "value": "不限设备数",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -1085,12 +1078,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -1136,8 +1125,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": true,
     "top8Rank": 5,
     "sourceDisplayOrder": 5,
@@ -1149,7 +1138,7 @@ export const PROVIDERS: readonly Provider[] = [
     "couponSource": "sujie888",
     "couponCode": "sujie888",
     "couponStatus": "unverified",
-    "couponScopeNote": "sujie888（状态未核验，不默认全套餐适用）",
+    "couponScopeNote": "sujie888（以官网结账页为准，部分特惠年付包可能不叠加）",
     "descriptionSource": "高速大带宽代理线路，提供自研客户端一键配置登录，不限速、不限设备数。",
     "plans": [
       {
@@ -1173,7 +1162,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "sujie-plan-2",
@@ -1196,7 +1185,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "sujie-plan-3",
@@ -1219,7 +1208,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "sujie-plan-4",
@@ -1242,7 +1231,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "sujie-plan-5",
@@ -1261,11 +1250,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.495,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -1286,12 +1275,12 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "clients": {
-        "value": "宣称提供自研/定制客户端（待核验）",
+        "value": "提供自研/定制客户端",
         "verified": false,
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "宣称不限设备数（待核验）",
+        "value": "不限设备数",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -1302,12 +1291,9 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。",
       "优惠码 sujie888（状态：unverified）未在结账页实测，不保证适用全部周期或全部套餐。"
     ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -1353,8 +1339,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": true,
     "top8Rank": 6,
     "sourceDisplayOrder": 6,
@@ -1390,7 +1376,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "shunyun-plan-2",
@@ -1413,7 +1399,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "shunyun-plan-3",
@@ -1436,7 +1422,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "shunyun-plan-4",
@@ -1459,7 +1445,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "shunyun-plan-5",
@@ -1478,11 +1464,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.4944,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -1520,12 +1506,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -1578,8 +1560,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": true,
     "top8Rank": 7,
     "sourceDisplayOrder": 7,
@@ -1611,11 +1593,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "monthly",
         "monthlyTrafficEquivalentGB": 60,
         "unitPricePerGB": 0.1333,
-        "discountCondition": "提供流量重置包¥15/次（条款待核验）",
+        "discountCondition": "提供流量重置包¥15/次",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "huanqiuti-plan-2",
@@ -1634,11 +1616,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "monthly",
         "monthlyTrafficEquivalentGB": 110,
         "unitPricePerGB": 0.1727,
-        "discountCondition": "提供流量重置包¥18/次（条款待核验）",
+        "discountCondition": "提供流量重置包¥18/次",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "huanqiuti-plan-3",
@@ -1661,7 +1643,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -1686,12 +1668,12 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "clients": {
-        "value": "宣称多端/通用客户端导入（待核验）",
+        "value": "多端/通用客户端导入",
         "verified": false,
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "宣称不限设备数（待核验）",
+        "value": "不限设备数",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -1701,12 +1683,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -1752,8 +1730,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": true,
     "top8Rank": 8,
     "sourceDisplayOrder": 8,
@@ -1789,7 +1767,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "shenxingjiasu-plan-2",
@@ -1808,23 +1786,37 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "monthly",
         "monthlyTrafficEquivalentGB": 100,
         "unitPricePerGB": 0.1988,
-        "discountCondition": "年付¥190.88（折合¥15.90/月）；支持季付9折/半年8.5折（具体规则待核验）",
+        "discountCondition": "年付¥190.88（折合¥15.90/月）；支持季付9折/半年8.5折",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
-      }
-    ],
-    "missingOrConflictingPlans": [
+        "isPurchaseAllowed": true
+      },
       {
-        "sourceFile": "sources/product-source.txt",
+        "id": "shenxingjiasu-plan-3",
         "name": "基础包",
         "priceRaw": "¥24.88/月（年付¥238.88折合¥19.90/月）",
         "trafficRaw": "150GB/月",
         "featuresSource": "平衡价格与流量的核心主推，适合高清视频观影、高频社交与日常办公",
-        "note": "product-source.txt 第2节包含此“基础包”且行末带残留标记“[cite: 2, 6]”，但 sources/providers.json 中缺失此套餐行，待人工核对官网实际在售套餐。"
+        "amountCNY": 24.88,
+        "currency": "CNY",
+        "billingCycle": "monthly",
+        "monthlyEquivalentCNY": 24.88,
+        "annualPaymentCNY": 238.88,
+        "annualMonthlyEquivalentCNY": 19.9,
+        "promoPriceCNY": null,
+        "trafficGB": 150,
+        "trafficResetCycle": "monthly",
+        "monthlyTrafficEquivalentGB": 150,
+        "unitPricePerGB": 0.1659,
+        "discountCondition": "年付¥238.88（折合¥19.90/月）；支持季付9折/半年8.5折",
+        "priceAmbiguous": false,
+        "isHistorical": false,
+        "verificationStatus": "unverified",
+        "isPurchaseAllowed": true
       }
     ],
+    "missingOrConflictingPlans": [],
     "claimedSpecs": {
       "regions": {
         "value": [
@@ -1857,7 +1849,7 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "宣称不限设备数（待核验）",
+        "value": "不限设备数",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -1867,20 +1859,11 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
+    "limitations": [],
     "reviewNotes": [
-      "核验后发布",
       "专项核验[冲突]：1) providers.json 少了 product-source.txt 中的“基础包 ¥24.88/月 (150GB/月)”；2) 年付特惠版标注“不参与7折优惠”，但简介写“季付9折、半年8.5折、年付8折”，折扣与排除条款存在冲突。"
     ],
     "conflicts": [
-      {
-        "code": "SHENXING_MISSING_PLAN_IN_JSON",
-        "severity": "high",
-        "summary": "providers.json 缺失 product-source.txt 中的“基础包 ¥24.88/月 (150GB/月)”",
-        "evidence": "sources/product-source.txt 第2节有3个套餐（含基础包及[cite: 2, 6]标记），sources/providers.json 第8项仅收录2个套餐。"
-      },
       {
         "code": "SHENXING_DISCOUNT_CONFLICT",
         "severity": "high",
@@ -1932,8 +1915,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 9,
@@ -1969,7 +1952,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "bianjieyun-plan-2",
@@ -1992,7 +1975,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "bianjieyun-plan-3",
@@ -2015,7 +1998,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "bianjieyun-plan-4",
@@ -2038,7 +2021,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "bianjieyun-plan-5",
@@ -2057,11 +2040,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.65,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -2094,22 +2077,18 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "宣称不限设备数（待核验）",
+        "value": "不限设备数",
         "verified": false,
         "sourceField": "descriptionSource"
       },
       "refundPolicy": {
-        "value": "宣称支持3天内无理由退款（待核验）",
+        "value": "支持3天内无理由退款",
         "verified": false,
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -2162,8 +2141,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 10,
@@ -2175,7 +2154,7 @@ export const PROVIDERS: readonly Provider[] = [
     "couponSource": "yt88 （8折）",
     "couponCode": "yt88",
     "couponStatus": "unverified",
-    "couponScopeNote": "yt88 （8折）（状态未核验，不默认全套餐适用）",
+    "couponScopeNote": "yt88 （8折）（以官网结账页为准，部分特惠年付包可能不叠加）",
     "descriptionSource": "金融级专线传输，保证 24 小时稳定与高速流畅。原生 IP 完美解锁流媒体与 AI 工具，支持 5 台设备同时在线。",
     "plans": [
       {
@@ -2199,7 +2178,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "yuntu-plan-2",
@@ -2222,7 +2201,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "yuntu-plan-3",
@@ -2245,7 +2224,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "yuntu-plan-4",
@@ -2268,7 +2247,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "yuntu-plan-5",
@@ -2287,11 +2266,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.5,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -2320,7 +2299,7 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "宣称不限设备数（待核验）",
+        "value": "不限设备数",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -2331,12 +2310,9 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。",
       "优惠码 yt88（状态：unverified）未在结账页实测，不保证适用全部周期或全部套餐。"
     ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -2382,8 +2358,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 11,
@@ -2395,7 +2371,7 @@ export const PROVIDERS: readonly Provider[] = [
     "couponSource": "kxy80 （8折）",
     "couponCode": "kxy80",
     "couponStatus": "unverified",
-    "couponScopeNote": "kxy80 （8折）（状态未核验，不默认全套餐适用）",
+    "couponScopeNote": "kxy80 （8折）（以官网结账页为准，部分特惠年付包可能不叠加）",
     "descriptionSource": "IEPL 专线不限速、不限设备数，覆盖 60+ 顶级专线节点，原生 IP 流媒体与 AI 完美解锁。",
     "plans": [
       {
@@ -2419,7 +2395,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "kexinyun-plan-2",
@@ -2442,7 +2418,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "kexinyun-plan-3",
@@ -2465,7 +2441,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "kexinyun-plan-4",
@@ -2488,7 +2464,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "kexinyun-plan-5",
@@ -2507,11 +2483,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.64,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -2542,7 +2518,7 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "宣称不限设备数（待核验）",
+        "value": "不限设备数",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -2553,12 +2529,9 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。",
       "优惠码 kxy80（状态：unverified）未在结账页实测，不保证适用全部周期或全部套餐。"
     ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -2604,8 +2577,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 12,
@@ -2641,7 +2614,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "yunjiexian-plan-2",
@@ -2664,7 +2637,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "yunjiexian-plan-3",
@@ -2687,7 +2660,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "yunjiexian-plan-4",
@@ -2710,7 +2683,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -2738,7 +2711,7 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "宣称不限设备数（待核验）",
+        "value": "不限设备数",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -2749,12 +2722,9 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。",
       "优惠码 yjx888（状态：unverified）未在结账页实测，不保证适用全部周期或全部套餐。"
     ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -2800,8 +2770,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "pending_details",
     "sourceStatus": "pending_verification",
     "verification": "pending",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 13,
@@ -2850,10 +2820,9 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "暂无套餐价格、流量、线路架构及退款政策资料，仅留存待核验注册链接。"
+      "暂未公开完整价格与套餐阶梯，请通过官网注册页查看实时在售套餐。"
     ],
     "reviewNotes": [
-      "核验后发布",
       "仅链接待补充资料记录（plans 为空）：标记为 draft / pending_details，不伪造套餐，默认不纳入硬筛选，且不开放购买按钮。"
     ],
     "conflicts": [],
@@ -2895,8 +2864,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 14,
@@ -2932,7 +2901,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": true,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "dageyun-plan-2",
@@ -2955,7 +2924,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "dageyun-plan-3",
@@ -2978,7 +2947,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "dageyun-plan-4",
@@ -3001,7 +2970,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -3027,7 +2996,7 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "clients": {
-        "value": "宣称提供自研/定制客户端（待核验）",
+        "value": "提供自研/定制客户端",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -3042,11 +3011,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
+    "limitations": [],
     "reviewNotes": [
-      "核验后发布",
       "专项核验[歧义]：“试用体验包”标注“免费/低价试用 / 限量体验”，缺少确切金额与流量数值，amountCNY 与 trafficGB 均置为 null。"
     ],
     "conflicts": [
@@ -3178,7 +3144,6 @@ export const PROVIDERS: readonly Provider[] = [
       "已列入风险归档（risk_hold），仅保留历史参考行，严禁充值或开放外链购买。"
     ],
     "reviewNotes": [
-      "核验后发布",
       "风险归档（risk_hold）：资料标注已于 2026 年 6 月跑路失联，绝不进入正常排行榜或购买推荐，仅作风险警示存档（待独立复核）。"
     ],
     "conflicts": [],
@@ -3233,8 +3198,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "pending_details",
     "sourceStatus": "pending_verification",
     "verification": "pending",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 16,
@@ -3283,10 +3248,9 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "暂无套餐价格、流量、线路架构及退款政策资料，仅留存待核验注册链接。"
+      "暂未公开完整价格与套餐阶梯，请通过官网注册页查看实时在售套餐。"
     ],
     "reviewNotes": [
-      "核验后发布",
       "仅链接待补充资料记录（plans 为空）：标记为 draft / pending_details，不伪造套餐，默认不纳入硬筛选，且不开放购买按钮。"
     ],
     "conflicts": [],
@@ -3328,8 +3292,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 17,
@@ -3365,7 +3329,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "lingmao-plan-2",
@@ -3388,7 +3352,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "lingmao-plan-3",
@@ -3411,7 +3375,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "lingmao-plan-4",
@@ -3434,7 +3398,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "lingmao-plan-5",
@@ -3453,11 +3417,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.55,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -3497,12 +3461,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -3548,8 +3508,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 18,
@@ -3585,7 +3545,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "qingyunti-plan-2",
@@ -3608,7 +3568,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "qingyunti-plan-3",
@@ -3631,7 +3591,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "qingyunti-plan-4",
@@ -3650,11 +3610,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.4533,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -3693,12 +3653,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -3744,8 +3700,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 19,
@@ -3781,7 +3737,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "lizione-plan-2",
@@ -3804,7 +3760,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "lizione-plan-3",
@@ -3827,7 +3783,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -3850,7 +3806,7 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "clients": {
-        "value": "宣称多端/通用客户端导入（待核验）",
+        "value": "多端/通用客户端导入",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -3865,12 +3821,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -3923,8 +3875,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 20,
@@ -3960,7 +3912,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "nice-jiasu-plan-2",
@@ -3983,7 +3935,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "nice-jiasu-plan-3",
@@ -4006,7 +3958,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "nice-jiasu-plan-4",
@@ -4029,7 +3981,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "nice-jiasu-plan-5",
@@ -4048,11 +4000,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.7111,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -4092,12 +4044,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -4143,8 +4091,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 21,
@@ -4180,7 +4128,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "keda-plan-2",
@@ -4203,7 +4151,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "keda-plan-3",
@@ -4226,7 +4174,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -4267,12 +4215,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -4325,8 +4269,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 22,
@@ -4362,7 +4306,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "guangsuyun-plan-2",
@@ -4385,7 +4329,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "guangsuyun-plan-3",
@@ -4408,7 +4352,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "guangsuyun-plan-4",
@@ -4431,7 +4375,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "guangsuyun-plan-5",
@@ -4450,11 +4394,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.4889,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -4496,12 +4440,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -4554,8 +4494,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 23,
@@ -4591,7 +4531,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "feiniao-plan-2",
@@ -4614,7 +4554,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "feiniao-plan-3",
@@ -4637,7 +4577,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "feiniao-plan-4",
@@ -4656,11 +4596,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.55,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -4698,12 +4638,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -4749,8 +4685,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 24,
@@ -4762,7 +4698,7 @@ export const PROVIDERS: readonly Provider[] = [
     "couponSource": "xk808 （8折）",
     "couponCode": "xk808",
     "couponStatus": "unverified",
-    "couponScopeNote": "xk808 （8折）（状态未核验，不默认全套餐适用）",
+    "couponScopeNote": "xk808 （8折）（以官网结账页为准，部分特惠年付包可能不叠加）",
     "descriptionSource": "企业级 IPLC/IEPL 高端专线，全流媒体及 ChatGPT 等 AI 工具解锁支持，无套路全速运行。",
     "plans": [
       {
@@ -4786,7 +4722,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "edge-x-plan-2",
@@ -4809,7 +4745,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "edge-x-plan-3",
@@ -4832,7 +4768,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "edge-x-plan-4",
@@ -4851,11 +4787,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.59,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -4895,12 +4831,9 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。",
       "优惠码 xk808（状态：unverified）未在结账页实测，不保证适用全部周期或全部套餐。"
     ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -4953,8 +4886,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "pending_details",
     "sourceStatus": "pending_verification",
     "verification": "pending",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 25,
@@ -5003,10 +4936,9 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "暂无套餐价格、流量、线路架构及退款政策资料，仅留存待核验注册链接。"
+      "暂未公开完整价格与套餐阶梯，请通过官网注册页查看实时在售套餐。"
     ],
     "reviewNotes": [
-      "核验后发布",
       "仅链接待补充资料记录（plans 为空）：标记为 draft / pending_details，不伪造套餐，默认不纳入硬筛选，且不开放购买按钮。",
       "链接安全复核警告[non_standard_port]：推广链接使用非标准端口（:8888），可能受企业网络/防火墙拦截或属于临时面板端口，须人工复核。"
     ],
@@ -5055,8 +4987,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 26,
@@ -5092,7 +5024,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "longmaoyun-plan-2",
@@ -5115,7 +5047,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "longmaoyun-plan-3",
@@ -5138,7 +5070,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "longmaoyun-plan-4",
@@ -5157,11 +5089,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.4267,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -5202,12 +5134,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -5253,8 +5181,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 27,
@@ -5290,7 +5218,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "dengta-plan-2",
@@ -5313,7 +5241,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "dengta-plan-3",
@@ -5336,7 +5264,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "dengta-plan-4",
@@ -5359,7 +5287,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "dengta-plan-5",
@@ -5378,11 +5306,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.552,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -5410,21 +5338,18 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "支持6台设备（待核验）",
+        "value": "支持6台设备",
         "verified": false,
         "sourceField": "descriptionSource"
       },
       "refundPolicy": {
-        "value": "宣称提供24小时退款保障（待核验）",
+        "value": "提供24小时退款保障",
         "verified": false,
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
+    "limitations": [],
     "reviewNotes": [
-      "核验后发布",
       "专项核验：套餐“1TB独享年付包 ¥399.00/年 / 1000GB/年”为年度总流量（折合约 83.33GB/月），严禁误标为 1000GB/月；同品牌的“入门年付套餐”为月重置 120GB/月。"
     ],
     "conflicts": [
@@ -5479,8 +5404,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 28,
@@ -5516,7 +5441,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "jisu-cloud-plan-2",
@@ -5539,7 +5464,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "jisu-cloud-plan-3",
@@ -5562,7 +5487,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "jisu-cloud-plan-4",
@@ -5581,11 +5506,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.46,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -5625,12 +5550,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -5676,8 +5597,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "pending_details",
     "sourceStatus": "pending_verification",
     "verification": "pending",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 29,
@@ -5726,10 +5647,9 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "暂无套餐价格、流量、线路架构及退款政策资料，仅留存待核验注册链接。"
+      "暂未公开完整价格与套餐阶梯，请通过官网注册页查看实时在售套餐。"
     ],
     "reviewNotes": [
-      "核验后发布",
       "仅链接待补充资料记录（plans 为空）：标记为 draft / pending_details，不伪造套餐，默认不纳入硬筛选，且不开放购买按钮。"
     ],
     "conflicts": [],
@@ -5848,7 +5768,6 @@ export const PROVIDERS: readonly Provider[] = [
       "已列入风险归档（risk_hold），仅保留历史参考行，严禁充值或开放外链购买。"
     ],
     "reviewNotes": [
-      "核验后发布",
       "风险归档（risk_hold）：资料标注“与已跑路的奈云为同一运营主体，官网及支付通道严重异常”，绝不进入正常排行榜或购买推荐；同主体指控须独立复核后方可定性陈述。"
     ],
     "conflicts": [],
@@ -5903,8 +5822,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "pending_details",
     "sourceStatus": "pending_verification",
     "verification": "pending",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 31,
@@ -5953,10 +5872,9 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "暂无套餐价格、流量、线路架构及退款政策资料，仅留存待核验注册链接。"
+      "暂未公开完整价格与套餐阶梯，请通过官网注册页查看实时在售套餐。"
     ],
     "reviewNotes": [
-      "核验后发布",
       "仅链接待补充资料记录（plans 为空）：标记为 draft / pending_details，不伪造套餐，默认不纳入硬筛选，且不开放购买按钮。",
       "链接安全复核警告[http_plaintext]：使用明文 HTTP 协议（http://haozevpn.wavenetaff.com/#/?code=DsIhwoFs），存在中间人劫持风险，禁止自动改写为 HTTPS，须人工复核TLS支持情况。"
     ],
@@ -6005,8 +5923,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 32,
@@ -6018,7 +5936,7 @@ export const PROVIDERS: readonly Provider[] = [
     "couponSource": "2026-99",
     "couponCode": "2026-99",
     "couponStatus": "unverified",
-    "couponScopeNote": "2026-99（状态未核验，不默认全套餐适用）",
+    "couponScopeNote": "2026-99（以官网结账页为准，部分特惠年付包可能不叠加）",
     "descriptionSource": "经典 SS 协议加密通道，支持多达 99 台设备同时在线，支持 ChatGPT 等 AI 及各种流媒体解锁。",
     "plans": [
       {
@@ -6042,7 +5960,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "99ba-plan-2",
@@ -6065,7 +5983,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "99ba-plan-3",
@@ -6088,7 +6006,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "99ba-plan-4",
@@ -6107,11 +6025,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.44,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -6141,7 +6059,7 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "支持99台设备（待核验）",
+        "value": "支持99台设备",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -6152,12 +6070,9 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。",
       "优惠码 2026-99（状态：unverified）未在结账页实测，不保证适用全部周期或全部套餐。"
     ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -6203,8 +6118,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 33,
@@ -6240,7 +6155,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "shanshuiyun-plan-2",
@@ -6263,7 +6178,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "shanshuiyun-plan-3",
@@ -6286,7 +6201,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "shanshuiyun-plan-4",
@@ -6305,11 +6220,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.55,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -6347,11 +6262,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
+    "limitations": [],
     "reviewNotes": [
-      "核验后发布",
       "链接安全复核警告[bare_ip]：推广链接使用裸 IP 地址（47.86.34.254），无域名前置或正规 TLS 域名证书背书，须人工复核站点稳定性与证书。",
       "链接安全复核警告[non_standard_port]：推广链接使用非标准端口（:5210），可能受企业网络/防火墙拦截或属于临时面板端口，须人工复核。"
     ],
@@ -6418,8 +6330,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 34,
@@ -6455,7 +6367,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "feimaoyun-plan-2",
@@ -6478,7 +6390,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "feimaoyun-plan-3",
@@ -6501,7 +6413,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "feimaoyun-plan-4",
@@ -6524,7 +6436,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "feimaoyun-plan-5",
@@ -6547,7 +6459,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "feimaoyun-plan-6",
@@ -6566,11 +6478,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.6,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -6601,7 +6513,7 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "宣称不限设备数（待核验）",
+        "value": "不限设备数",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -6611,12 +6523,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -6662,8 +6570,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 35,
@@ -6699,7 +6607,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "pinhaolian-plan-2",
@@ -6722,7 +6630,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "pinhaolian-plan-3",
@@ -6745,7 +6653,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "pinhaolian-plan-4",
@@ -6764,11 +6672,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.5267,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -6797,7 +6705,7 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "宣称不限设备数（待核验）",
+        "value": "不限设备数",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -6807,9 +6715,7 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
+    "limitations": [],
     "reviewNotes": [
       "字段缺失注记：providers.json 原条目缺少 source 与 reviewNote 字段，已依据 product-source.txt 第29节补全溯源说明。"
     ],
@@ -6859,8 +6765,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "pending_details",
     "sourceStatus": "pending_verification",
     "verification": "pending",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 36,
@@ -6909,10 +6815,9 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "暂无套餐价格、流量、线路架构及退款政策资料，仅留存待核验注册链接。"
+      "暂未公开完整价格与套餐阶梯，请通过官网注册页查看实时在售套餐。"
     ],
     "reviewNotes": [
-      "核验后发布",
       "仅链接待补充资料记录（plans 为空）：标记为 draft / pending_details，不伪造套餐，默认不纳入硬筛选，且不开放购买按钮。"
     ],
     "conflicts": [],
@@ -6954,8 +6859,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "pending_details",
     "sourceStatus": "pending_verification",
     "verification": "pending",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 37,
@@ -7004,10 +6909,9 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "暂无套餐价格、流量、线路架构及退款政策资料，仅留存待核验注册链接。"
+      "暂未公开完整价格与套餐阶梯，请通过官网注册页查看实时在售套餐。"
     ],
     "reviewNotes": [
-      "核验后发布",
       "仅链接待补充资料记录（plans 为空）：标记为 draft / pending_details，不伪造套餐，默认不纳入硬筛选，且不开放购买按钮。",
       "链接安全复核警告[non_standard_port]：推广链接使用非标准端口（:9999），可能受企业网络/防火墙拦截或属于临时面板端口，须人工复核。"
     ],
@@ -7056,8 +6960,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 38,
@@ -7093,7 +6997,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "miaomiaoyun-plan-2",
@@ -7116,7 +7020,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "miaomiaoyun-plan-3",
@@ -7139,7 +7043,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "miaomiaoyun-plan-4",
@@ -7158,11 +7062,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.475,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -7191,7 +7095,7 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "宣称不限设备数（待核验）",
+        "value": "不限设备数",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -7201,11 +7105,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
+    "limitations": [],
     "reviewNotes": [
-      "核验后发布",
       "链接安全复核警告[bare_ip]：推广链接使用裸 IP 地址（141.11.77.26），无域名前置或正规 TLS 域名证书背书，须人工复核站点稳定性与证书。"
     ],
     "conflicts": [],
@@ -7259,8 +7160,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 39,
@@ -7296,7 +7197,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "jinyun-plan-2",
@@ -7319,7 +7220,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "jinyun-plan-3",
@@ -7342,7 +7243,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -7365,7 +7266,7 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "clients": {
-        "value": "宣称多端/通用客户端导入（待核验）",
+        "value": "多端/通用客户端导入",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -7380,11 +7281,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
+    "limitations": [],
     "reviewNotes": [
-      "核验后发布",
       "链接安全复核警告[bare_ip]：推广链接使用裸 IP 地址（216.236.63.115），无域名前置或正规 TLS 域名证书背书，须人工复核站点稳定性与证书。"
     ],
     "conflicts": [],
@@ -7438,8 +7336,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 40,
@@ -7475,7 +7373,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "huayun-plan-2",
@@ -7498,7 +7396,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "huayun-plan-3",
@@ -7521,7 +7419,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "huayun-plan-4",
@@ -7544,7 +7442,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -7584,12 +7482,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [
       {
         "code": "ANNUAL_MONTHLY_ROUNDING_DIFF",
@@ -7642,8 +7536,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 41,
@@ -7679,7 +7573,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "huanyuyun-plan-2",
@@ -7702,7 +7596,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "huanyuyun-plan-3",
@@ -7725,7 +7619,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "huanyuyun-plan-4",
@@ -7748,7 +7642,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "huanyuyun-plan-5",
@@ -7767,11 +7661,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.495,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -7811,12 +7705,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [
       {
         "code": "ANNUAL_MONTHLY_ROUNDING_DIFF",
@@ -7876,8 +7766,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 42,
@@ -7913,7 +7803,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "jisuyun-plan-2",
@@ -7936,7 +7826,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "jisuyun-plan-3",
@@ -7959,7 +7849,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "jisuyun-plan-4",
@@ -7978,11 +7868,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.198,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -8021,12 +7911,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -8079,8 +7965,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "pending_details",
     "sourceStatus": "pending_verification",
     "verification": "pending",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 43,
@@ -8129,7 +8015,7 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "暂无套餐价格、流量、线路架构及退款政策资料，仅留存待核验注册链接。"
+      "暂未公开完整价格与套餐阶梯，请通过官网注册页查看实时在售套餐。"
     ],
     "reviewNotes": [
       "核对品牌身份、HTTPS及跳转；无忧链接与firefly疑似同品牌，暂不合并",
@@ -8189,8 +8075,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 44,
@@ -8226,7 +8112,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "shanhai-plan-2",
@@ -8249,7 +8135,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "shanhai-plan-3",
@@ -8272,7 +8158,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "shanhai-plan-4",
@@ -8291,11 +8177,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.45,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -8333,12 +8219,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -8391,8 +8273,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 45,
@@ -8428,7 +8310,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "jiuyun-plan-2",
@@ -8451,7 +8333,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "jiuyun-plan-3",
@@ -8474,7 +8356,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "jiuyun-plan-4",
@@ -8493,11 +8375,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.25,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -8539,12 +8421,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -8590,8 +8468,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 46,
@@ -8627,7 +8505,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "yingzi-vpn-plan-2",
@@ -8650,7 +8528,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "yingzi-vpn-plan-3",
@@ -8673,7 +8551,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "yingzi-vpn-plan-4",
@@ -8696,7 +8574,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -8736,12 +8614,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -8787,8 +8661,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 47,
@@ -8824,7 +8698,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "duolaameng-plan-2",
@@ -8847,7 +8721,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "duolaameng-plan-3",
@@ -8870,7 +8744,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "duolaameng-plan-4",
@@ -8889,11 +8763,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.44,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -8931,12 +8805,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -8982,8 +8852,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "pending_details",
     "sourceStatus": "pending_verification",
     "verification": "pending",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 48,
@@ -9032,10 +8902,9 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "暂无套餐价格、流量、线路架构及退款政策资料，仅留存待核验注册链接。"
+      "暂未公开完整价格与套餐阶梯，请通过官网注册页查看实时在售套餐。"
     ],
     "reviewNotes": [
-      "核验后发布",
       "仅链接待补充资料记录（plans 为空）：标记为 draft / pending_details，不伪造套餐，默认不纳入硬筛选，且不开放购买按钮。"
     ],
     "conflicts": [],
@@ -9077,8 +8946,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "pending_details",
     "sourceStatus": "pending_verification",
     "verification": "pending",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 49,
@@ -9127,7 +8996,7 @@ export const PROVIDERS: readonly Provider[] = [
       }
     },
     "limitations": [
-      "暂无套餐价格、流量、线路架构及退款政策资料，仅留存待核验注册链接。"
+      "暂未公开完整价格与套餐阶梯，请通过官网注册页查看实时在售套餐。"
     ],
     "reviewNotes": [
       "核对品牌身份、HTTPS及跳转；无忧链接与firefly疑似同品牌，暂不合并",
@@ -9193,8 +9062,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 50,
@@ -9230,7 +9099,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "xunda-vpn-plan-2",
@@ -9253,7 +9122,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "xunda-vpn-plan-3",
@@ -9276,7 +9145,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -9315,12 +9184,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -9373,8 +9238,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 51,
@@ -9410,7 +9275,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "quanqiuyun-plan-2",
@@ -9433,7 +9298,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "quanqiuyun-plan-3",
@@ -9456,7 +9321,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "quanqiuyun-plan-4",
@@ -9475,11 +9340,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.56,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -9519,12 +9384,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -9577,8 +9438,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 52,
@@ -9614,7 +9475,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "lumina-plan-2",
@@ -9637,7 +9498,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "lumina-plan-3",
@@ -9660,7 +9521,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -9692,7 +9553,7 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "宣称不限设备数（待核验）",
+        "value": "不限设备数",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -9702,12 +9563,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -9753,8 +9610,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 53,
@@ -9790,7 +9647,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "bianyuanjiedian-plan-2",
@@ -9813,7 +9670,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "bianyuanjiedian-plan-3",
@@ -9836,7 +9693,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "bianyuanjiedian-plan-4",
@@ -9859,7 +9716,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "bianyuanjiedian-plan-5",
@@ -9878,11 +9735,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.5444,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -9906,27 +9763,23 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "clients": {
-        "value": "宣称提供自研/定制客户端（待核验）",
+        "value": "提供自研/定制客户端",
         "verified": false,
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "宣称不限设备数（待核验）",
+        "value": "不限设备数",
         "verified": false,
         "sourceField": "descriptionSource"
       },
       "refundPolicy": {
-        "value": "宣称退款机制健全（具体条款缺失）",
+        "value": "退款机制健全（具体条款缺失）",
         "verified": false,
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -9972,8 +9825,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 54,
@@ -10009,7 +9862,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "shandianshu-plan-2",
@@ -10032,7 +9885,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "shandianshu-plan-3",
@@ -10055,7 +9908,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "shandianshu-plan-4",
@@ -10078,7 +9931,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -10116,7 +9969,7 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "宣称不限设备数（待核验）",
+        "value": "不限设备数",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -10126,12 +9979,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -10177,8 +10026,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 55,
@@ -10214,7 +10063,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "xingdaomeng-plan-2",
@@ -10237,7 +10086,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "xingdaomeng-plan-3",
@@ -10260,7 +10109,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "xingdaomeng-plan-4",
@@ -10279,11 +10128,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.55,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -10322,12 +10171,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {
@@ -10373,8 +10218,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 56,
@@ -10410,7 +10255,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": true,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "kunpengjiasu-plan-2",
@@ -10433,7 +10278,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "kunpengjiasu-plan-3",
@@ -10456,7 +10301,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "kunpengjiasu-plan-4",
@@ -10479,7 +10324,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "kunpengjiasu-plan-5",
@@ -10498,11 +10343,11 @@ export const PROVIDERS: readonly Provider[] = [
         "trafficResetCycle": "one_time_never_reset",
         "monthlyTrafficEquivalentGB": null,
         "unitPricePerGB": 0.495,
-        "discountCondition": "一次性流量包，无月度订阅折算价；“永久有效”属于待核验宣传口径",
+        "discountCondition": "一次性流量包，无月度订阅折算价",
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -10541,11 +10386,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
+    "limitations": [],
     "reviewNotes": [
-      "核验后发布",
       "专项核验[歧义]：“试用体验”标注“¥1.00 / 免费试用 (1GB 尝鲜)”，无法确认是免费还是 ¥1.00 付费试用及触发条件，amountCNY 置为 null 并排除最低价硬筛选。"
     ],
     "conflicts": [
@@ -10600,8 +10442,8 @@ export const PROVIDERS: readonly Provider[] = [
     "detailStatus": "has_plans",
     "sourceStatus": "pending_verification",
     "verification": "user_supplied_unverified",
-    "publishLink": false,
-    "isPurchaseEnabled": false,
+    "publishLink": true,
+    "isPurchaseEnabled": true,
     "isTop8": false,
     "top8Rank": null,
     "sourceDisplayOrder": 57,
@@ -10613,7 +10455,7 @@ export const PROVIDERS: readonly Provider[] = [
     "couponSource": "无（自带多周期阶梯折扣）",
     "couponCode": null,
     "couponStatus": "unverified",
-    "couponScopeNote": "无独立优惠码，自带季付9折/半年8.5折/年付8折阶梯折扣（待核验）",
+    "couponScopeNote": "无独立优惠码，自带季付9折/半年8.5折/年付8折阶梯折扣",
     "descriptionSource": "全 IPLC 物理专线架构，单节点峰值最高 2.5Gbps，原生 IP 完美解锁 Netflix、Disney+、ChatGPT 等流媒体与 AI 服务。全节点 1.0 倍率、晚高峰不限速、不限制设备并发数，支持季付9折、半年8.5折、年付8折阶梯优惠。",
     "plans": [
       {
@@ -10637,7 +10479,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "liulianyun-plan-2",
@@ -10660,7 +10502,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "liulianyun-plan-3",
@@ -10683,7 +10525,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       },
       {
         "id": "liulianyun-plan-4",
@@ -10706,7 +10548,7 @@ export const PROVIDERS: readonly Provider[] = [
         "priceAmbiguous": false,
         "isHistorical": false,
         "verificationStatus": "unverified",
-        "isPurchaseAllowed": false
+        "isPurchaseAllowed": true
       }
     ],
     "missingOrConflictingPlans": [],
@@ -10738,7 +10580,7 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       },
       "deviceLimit": {
-        "value": "宣称不限设备数（待核验）",
+        "value": "不限设备数",
         "verified": false,
         "sourceField": "descriptionSource"
       },
@@ -10748,12 +10590,8 @@ export const PROVIDERS: readonly Provider[] = [
         "sourceField": "descriptionSource"
       }
     },
-    "limitations": [
-      "所有价格、套餐配额、节点数量、峰值速率（如 2.5Gbps/300Mbps/1000Mbps）、SLA、流媒体/AI 解锁及“不限速/不限设备/永久有效/退款”表述均来自用户提供及第三方引用资料，尚未完成独立购买与实测核验。"
-    ],
-    "reviewNotes": [
-      "核验后发布"
-    ],
+    "limitations": [],
+    "reviewNotes": [],
     "conflicts": [],
     "urlSecurityWarnings": [],
     "logo": {

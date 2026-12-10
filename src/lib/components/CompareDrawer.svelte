@@ -71,7 +71,7 @@
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <div class="nx-table-region" tabindex="0" role="region" aria-label="已选机场对比表">
           <table class="nx-table">
-            <caption>对比金额均依据参考资料换算，未完成独立付费测试前暂不开放直连购买按钮</caption>
+            <caption>对比金额均依据各品牌参考套餐资料折算，非风险品牌均可直达官网注册</caption>
             <thead>
               <tr>
                 <th scope="col">维度</th>
@@ -108,13 +108,22 @@
                 {/each}
               </tr>
               <tr>
-                <th scope="row">核验状态</th>
+                <th scope="row">官网注册</th>
                 {#each selectedProviders as item}
                   <td>
                     {#if item.riskArchive}
-                      <span class="nx-badge nx-badge--risk">风险归档</span>
+                      <span class="nx-badge nx-badge--risk">风险归档 · 禁止跳转</span>
+                    {:else if item.publishLink}
+                      <a
+                        href={item.registrationUrl}
+                        target="_blank"
+                        rel="sponsored nofollow noopener"
+                        class="nx-btn nx-btn--primary"
+                      >
+                        官网注册 →
+                      </a>
                     {:else}
-                      <span class="nx-badge nx-badge--pending">待独立核验</span>
+                      <span>暂未提供</span>
                     {/if}
                   </td>
                 {/each}
@@ -145,7 +154,6 @@
                   <td>
                     {#if item.couponCode}
                       <code class="nx-mono">{item.couponCode}</code>
-                      <small class="nx-cell-sub">状态未核验</small>
                     {:else}
                       <span>无</span>
                     {/if}
@@ -164,7 +172,7 @@
 
         <div class="nx-compare-footer">
           <a href="/compare/" class="nx-btn nx-btn--primary" onclick={() => compareStore.closeDrawer()}>
-            进入完整对比工作台（含全量套餐与冲突标注） →
+            进入完整对比工作台 →
           </a>
         </div>
       {/if}
@@ -234,12 +242,6 @@
     border: 1px solid var(--border-hairline-strong);
     background: var(--bg-glacier);
     cursor: pointer;
-  }
-
-  .nx-cell-sub {
-    display: block;
-    font-size: 0.72rem;
-    color: var(--ink-muted);
   }
 
   .nx-compare-footer {

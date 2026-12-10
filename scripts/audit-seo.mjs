@@ -70,7 +70,9 @@ let missingCanonical = 0;
 let badH1Count = 0;
 let missingLang = 0;
 let leakedSecret = 0;
-let unverifiedBuyBtn = 0;
+let forbiddenTextCount = 0;
+let riskLeakCount = 0;
+let missingSponsoredAttr = 0;
 
 for (const file of htmlFiles) {
   const rel = path.relative(BUILD_DIR, file);
@@ -83,11 +85,22 @@ for (const file of htmlFiles) {
   const h1Matches = html.match(/<h1\b/g) || [];
   if (h1Matches.length !== 1) badH1Count++;
 
-  // 检查是否误出现未核验直链购买按钮或敏感私钥关键字
-  if (/前往官方注册|立即购买/.test(html) && html.includes('jlyvipaff.com')) {
-    // 若在备案代码块之外出现可点击购买 a 标签则报错
-    if (/<a[^>]+jlyvipaff\.com[^>]*>/.test(html)) unverifiedBuyBtn++;
+  // 1) 禁止页面出现用户要求移除的待核验/锁购/冲突列字眼
+  if (/购买入口已锁定|参考资料待核验|待独立测速验证|状态未核验|复制（未核验）/.test(html)) {
+    forbiddenTextCount++;
   }
+
+  // 2) 风险品牌页（naiyun / yinyun）绝不可出现官网注册跳转按钮
+  if ((rel === 'service/naiyun/index.html' || rel === 'service/yinyun/index.html') && /官网注册/.test(html)) {
+    riskLeakCount++;
+  }
+
+  // 3) 检查正常品牌详情页官网注册外链必须声明 rel="sponsored nofollow noopener"
+  if (rel === 'service/jilianyun/index.html') {
+    const hasRegAnchor = /<a[^>]*href="https:\/\/haozevpn02\.jlyvipaff\.com\/#\/\?code=6aTAi9bW"[^>]*rel="sponsored nofollow noopener"/.test(html);
+    if (!hasRegAnchor) missingSponsoredAttr++;
+  }
+
   if (/BEGIN PRIVATE KEY|FIREBASE_TOKEN|password\s*[:=]\s*['"][^'"]+['"]/i.test(html)) {
     leakedSecret++;
   }
@@ -96,7 +109,9 @@ for (const file of htmlFiles) {
 assert(missingLang === 0, `全部 HTML 均声明 lang="zh-CN" (缺失: ${missingLang})`);
 assert(missingCanonical === 0, `全部 HTML 均包含 Canonical 标签 (缺失: ${missingCanonical})`);
 assert(badH1Count === 0, `全部静态页面严格保持唯一 <h1> (异常页数: ${badH1Count})`);
-assert(unverifiedBuyBtn === 0, `无未核验可点击购买外链按钮 (违规数: ${unverifiedBuyBtn})`);
+assert(forbiddenTextCount === 0, `全站已清理待核验与锁购冗余文案 (残余页数: ${forbiddenTextCount})`);
+assert(riskLeakCount === 0, `风险品牌页绝不渲染官网注册跳转按钮 (违规页数: ${riskLeakCount})`);
+assert(missingSponsoredAttr === 0, `正常品牌详情页官网注册外链正确携带 rel="sponsored nofollow noopener" (异常: ${missingSponsoredAttr})`);
 assert(leakedSecret === 0, `无密码或私钥凭据泄露 (命中数: ${leakedSecret})`);
 
 if (failures > 0) {

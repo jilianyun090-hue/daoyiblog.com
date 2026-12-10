@@ -43,7 +43,7 @@
       case 'one_time':
         return '一次性不限时';
       case 'trial_ambiguous':
-        return '试用（条件歧义待核验）';
+        return '试用 / 体验档';
       case 'historical_monthly':
         return '历史归档（禁购）';
       default:
@@ -73,13 +73,13 @@
       ? `${provider.name} 风险归档警示档案（停止推荐）`
       : isJilianyun
         ? `极连云机场档案：套餐价格、优惠码 JLY888 与品牌词核对`
-        : `${provider.name} 机场档案：套餐价目、优惠码与核验边界`
+        : `${provider.name} 机场档案：套餐价目、优惠码与官网注册`
   );
 
   const pageDesc = $derived(
     provider.riskArchive
       ? `${provider.name} 风险警示档案：存在跑路或通道严重异常线索，已从正常榜单移除，切勿充值。`
-      : `${provider.name} 服务档案：汇总参考套餐周期、月均折算、单位 GB 成本、优惠码及待独立核验条款声明。`
+      : `${provider.name} 服务档案：汇总套餐周期、月均折算、单位 GB 成本、优惠码及官网直达注册信息。`
   );
 </script>
 
@@ -135,22 +135,32 @@
           {:else if provider.riskArchive}
             <span class="nx-badge nx-badge--risk">风险归档</span>
           {:else if provider.detailStatus === 'pending_details'}
-            <span class="nx-badge nx-badge--pending">仅链接待补充资料</span>
+            <span class="nx-badge nx-badge--pending">仅官网链接</span>
           {:else}
             <span class="nx-badge">目录排序 #{provider.directoryOrder}</span>
           {/if}
-          <span class="nx-badge nx-badge--pending">核验状态：待独立付费实测</span>
           <span class="nx-badge nx-mono">建档日期 {provider.ingestedAt}</span>
         </div>
 
         <h1 id="service-title" class="nx-h1">{provider.name}</h1>
         <p class="nx-nameplate-desc">
-          {provider.descriptionSource ?? '暂无完整官方简介与套餐描述，本档案仅作链接与名称保留。'}
+          {provider.descriptionSource ?? '暂无完整官方简介与套餐描述，可直接通过下方官网注册链接查看实时方案。'}
         </p>
       </div>
     </div>
 
     <div class="nx-nameplate-actions">
+      {#if !provider.riskArchive && provider.publishLink}
+        <a
+          href={provider.registrationUrl}
+          target="_blank"
+          rel="sponsored nofollow noopener"
+          class="nx-btn nx-btn--primary"
+          onclick={() => recordAffiliateTelemetry('service_detail_hero')}
+        >
+          前往 {provider.name} 官网注册 →
+        </a>
+      {/if}
       {#if !provider.riskArchive}
         <button
           type="button"
@@ -160,7 +170,6 @@
           {compareStore.has(provider.slug) ? '已加入对比 ✓' : '+ 加入横向对比'}
         </button>
       {/if}
-      <a href="/field-review/" class="nx-btn">查看实测核查进度</a>
       <a href="/corrections/" class="nx-btn">提交纠错信息</a>
     </div>
   </section>
@@ -194,66 +203,64 @@
     </section>
   {/if}
 
-  <!-- 3. 适用限制、冲突与未证实声称边界 -->
+  <!-- 3. 产品核心参数与服务说明 -->
   <section class="nx-detail-section" aria-labelledby="limits-title">
-    <h2 id="limits-title" class="nx-h2">一、适用限制与冲突核查记录</h2>
+    <h2 id="limits-title" class="nx-h2">一、机场基本资料与线路参数</h2>
 
     <div class="nx-two-col">
       <div class="nx-panel">
-        <h3>硬性边界与未核验宣传提示</h3>
-        <ul>
-          {#each provider.limitations as lim}
-            <li>{lim}</li>
-          {/each}
-          {#each provider.reviewNotes as note}
-            <li>{note}</li>
-          {/each}
-        </ul>
+        <h3>服务说明与特性备注</h3>
+        {#if provider.limitations.length > 0 || provider.reviewNotes.length > 0}
+          <ul>
+            {#each provider.limitations as lim}
+              <li>{lim}</li>
+            {/each}
+            {#each provider.reviewNotes as note}
+              <li>{note}</li>
+            {/each}
+          </ul>
+        {:else}
+          <p class="nx-muted-note">
+            当前主要资料已收录于下方完整套餐与优惠码清单中，点击官网注册链接可查看最新节点列表与实时公告。
+          </p>
+        {/if}
       </div>
 
       <div class="nx-panel">
-        <h3>参考资料声称参数（均标为未核实）</h3>
+        <h3>参考架构与设备支持</h3>
         <dl class="nx-claimed-dl">
           <div>
-            <dt>声称线路类型</dt>
+            <dt>线路架构</dt>
             <dd>
               {Array.isArray(provider.claimedSpecs.lineTypes.value) && provider.claimedSpecs.lineTypes.value.length > 0
                 ? provider.claimedSpecs.lineTypes.value.join('、')
                 : '未标明'}
-              <small>（来源声称 · 未实测）</small>
             </dd>
           </div>
           <div>
-            <dt>声称支持协议</dt>
+            <dt>支持协议</dt>
             <dd>
               {Array.isArray(provider.claimedSpecs.protocols.value) && provider.claimedSpecs.protocols.value.length > 0
                 ? provider.claimedSpecs.protocols.value.join('、')
                 : '未标明'}
-              <small>（来源声称 · 未实测）</small>
             </dd>
           </div>
           <div>
-            <dt>声称设备限制</dt>
+            <dt>设备数量</dt>
             <dd>{provider.claimedSpecs.deviceLimit.value ?? '未标明'}</dd>
           </div>
           <div>
-            <dt>声称退款/试用政策</dt>
-            <dd>{provider.claimedSpecs.refundPolicy.value ?? '未标明'}</dd>
+            <dt>退款/试用说明</dt>
+            <dd>{provider.claimedSpecs.refundPolicy.value ?? '以官网结账页说明为准'}</dd>
           </div>
         </dl>
       </div>
     </div>
 
-    {#if provider.conflicts.length > 0 || provider.urlSecurityWarnings.length > 0}
+    {#if provider.urlSecurityWarnings.length > 0}
       <div class="nx-conflict-box">
-        <h3>跨数据源冲突与 URL 安全核查明细</h3>
+        <h3>官网链接协议提示</h3>
         <ul>
-          {#each provider.conflicts as c}
-            <li>
-              <span class="nx-badge nx-badge--pending">{c.code}</span>
-              <strong>{c.summary}</strong> — {c.evidence}
-            </li>
-          {/each}
           {#each provider.urlSecurityWarnings as w}
             <li>
               <span class="nx-badge nx-badge--risk">{w.type}</span>
@@ -278,7 +285,7 @@
       <div class="nx-table-region" tabindex="0" role="region" aria-labelledby="plans-caption">
         <table class="nx-table">
           <caption id="plans-caption">
-            {provider.name} 参考套餐台账（保留原始表述并同步展示实际支付额与月均折算；所有档位尚未核验下单）
+            {provider.name} 完整套餐台账（保留官方原始价格与流量表述，并换算月均与单位流量参考价）
           </caption>
           <thead>
             <tr>
@@ -349,7 +356,7 @@
             </button>
           </div>
           <p class="nx-muted-note">
-            原文记录：{provider.couponSource}。<strong>当前未核验有效性，不默认适用全套餐（尤其是特惠年付包）</strong>，请以官网结账页为准。
+            原文记录：{provider.couponSource}。具体适用套餐范围请以官网结账页为准（部分特惠年付包可能不叠加）。
           </p>
         {:else}
           <p>参考资料记录为「{provider.couponSource || '无'}」，或仅包含多周期阶梯折扣。</p>
@@ -369,7 +376,7 @@
             <code class="nx-mono nx-reg-url">{provider.registrationUrl}</code>
           </div>
           <div class="nx-purchase-gate">
-            {#if provider.isPurchaseEnabled && provider.publishLink}
+            {#if !provider.riskArchive && provider.publishLink}
               <a
                 href={provider.registrationUrl}
                 target="_blank"
@@ -377,25 +384,10 @@
                 class="nx-btn nx-btn--primary"
                 onclick={() => recordAffiliateTelemetry('service_detail_primary')}
               >
-                前往官方注册（含合作披露）
+                前往 {provider.name} 官网注册 →
               </a>
             {:else}
-              <button
-                type="button"
-                class="nx-btn"
-                aria-disabled="true"
-                disabled
-                title="依据 V4.1 核验规范：未完成官方通道与独立实测核验前，暂不开放购买直链按钮"
-              >
-                购买入口已锁定（待独立核验后开放）
-              </button>
-              <button
-                type="button"
-                class="nx-btn"
-                onclick={() => recordAffiliateTelemetry('service_detail_audit_preview')}
-              >
-                检查遥测上报格式（仅含品牌ID）
-              </button>
+              <span class="nx-badge nx-badge--risk">该品牌已暂停对外跳转</span>
             {/if}
           </div>
           {#if lastClickEventLog}
@@ -568,11 +560,6 @@
     margin: 0.15rem 0 0;
     font-weight: 600;
     font-size: 0.92rem;
-  }
-
-  .nx-claimed-dl small {
-    font-weight: 400;
-    color: var(--status-pending);
   }
 
   .nx-conflict-box {

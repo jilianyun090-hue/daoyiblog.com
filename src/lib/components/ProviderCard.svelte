@@ -48,13 +48,9 @@
           {:else if provider.riskArchive}
             <span class="nx-badge nx-badge--risk">风险归档 · 禁止购买</span>
           {:else if provider.detailStatus === 'pending_details'}
-            <span class="nx-badge nx-badge--pending">仅链接待补充</span>
+            <span class="nx-badge nx-badge--pending">仅官网链接</span>
           {:else}
             <span class="nx-badge">目录 #{provider.directoryOrder}</span>
-          {/if}
-
-          {#if !provider.riskArchive}
-            <span class="nx-badge nx-badge--pending">待独立核验</span>
           {/if}
         </div>
         <h3 class="nx-h3 nx-card-name">
@@ -77,18 +73,12 @@
 
   {#if !compact}
     <p class="nx-card-desc">
-      {provider.descriptionSource ?? '原始资料暂缺完整简介与套餐明细，保留为待补充草稿。'}
+      {provider.descriptionSource ?? '暂未收录详细简介与公开套餐阶梯，请通过官网注册页查看实时套餐。'}
     </p>
   {/if}
 
-  {#if provider.conflicts.length > 0 || provider.urlSecurityWarnings.length > 0}
+  {#if provider.urlSecurityWarnings.length > 0}
     <div class="nx-card-alerts">
-      {#each provider.conflicts.slice(0, 1) as c}
-        <p class="nx-alert-line">
-          <span class="nx-mono">[核查提示]</span>
-          {c.summary}
-        </p>
-      {/each}
       {#each provider.urlSecurityWarnings.slice(0, 1) as w}
         <p class="nx-alert-line">
           <span class="nx-mono">[链接安全]</span>
@@ -123,18 +113,30 @@
         type="button"
         class="nx-coupon-copy"
         onclick={copyCoupon}
-        title="点击复制原始优惠码（状态未核验）"
+        title="点击复制优惠码"
       >
         <span class="nx-mono">{provider.couponCode}</span>
-        <span>{copiedCoupon ? '已复制' : '复制（未核验）'}</span>
+        <span>{copiedCoupon ? '已复制' : '复制优惠码'}</span>
       </button>
     {:else}
       <span class="nx-no-coupon">无公开优惠码</span>
     {/if}
 
-    <a href={`/service/${provider.slug}/`} class="nx-detail-link">
-      查看核验档案 →
-    </a>
+    <div class="nx-card-links">
+      <a href={`/service/${provider.slug}/`} class="nx-detail-link">
+        完整套餐 →
+      </a>
+      {#if !provider.riskArchive && provider.publishLink}
+        <a
+          href={provider.registrationUrl}
+          target="_blank"
+          rel="sponsored nofollow noopener"
+          class="nx-register-link"
+        >
+          官网注册 →
+        </a>
+      {/if}
+    </div>
   </div>
 </article>
 
@@ -274,14 +276,38 @@
     color: var(--ink-muted);
   }
 
+  .nx-card-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+
   .nx-detail-link {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--accent-burgundy);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
     text-decoration: none;
   }
 
   .nx-detail-link:hover {
+    color: var(--accent-burgundy);
     text-decoration: underline;
+  }
+
+  .nx-register-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 34px;
+    padding: 0.25rem 0.7rem;
+    background: var(--accent-burgundy);
+    color: var(--ink-on-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .nx-register-link:hover {
+    background: var(--bg-chassis);
   }
 </style>

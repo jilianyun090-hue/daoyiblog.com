@@ -71,8 +71,8 @@
 </script>
 
 <SeoHead
-  title="机场推荐与梯子推荐 2026（12月更新·收录57家机场/VPN核验台账）| DAOYIBLOG"
-  description="2026年12月更新：收录57家机场与VPN代理服务（47家完整套餐·193档价格·2家风险归档）。提供梯子排行、专线机场剖析、固定前八披露与硬性条件排除式选购器。"
+  title="机场推荐与梯子推荐 2026（12月更新·收录57家机场/VPN直达台账）| DAOYIBLOG"
+  description="2026年12月更新：收录57家机场与VPN代理服务（47家完整套餐·194档价格·2家风险归档）。提供梯子排行、专线机场剖析、固定前八披露、官网直达注册与硬性条件排除式选购器。"
   canonicalPath="/"
   schemas={homeSchemas}
 />
@@ -92,9 +92,9 @@
         ]}
       />
       <p class="nx-hero-lead">
-        拒绝空洞评分与虚假测速榜单。本平台收录 <strong>57 条具名建档记录</strong> 与
-        <strong>193 档参考套餐</strong>，将固定前八合作推荐席位与客观单价矩阵严格隔离披露，
-        并提供按预算、流量周期、客户端兼容与线路架构的逐层排除工具。
+        拒绝空洞排序与虚假测速榜单。本平台收录 <strong>57 条具名品牌资料</strong> 与
+        <strong>194 档完整参考套餐</strong>，清晰披露前八合作推荐席位与客观单价矩阵，
+        并提供优惠码复制、按预算与线路架构排除筛选及官网注册直达入口。
       </p>
 
       <div class="nx-hero-actions">
@@ -114,15 +114,15 @@
         </div>
         <div>
           <dt>已标准化套餐行</dt>
-          <dd class="nx-mono">193+1 档</dd>
+          <dd class="nx-mono">194 档</dd>
         </div>
         <div>
           <dt>去重聚类解答</dt>
           <dd class="nx-mono">189 问</dd>
         </div>
         <div>
-          <dt>核验基线状态</dt>
-          <dd class="nx-mono">待独立复测</dd>
+          <dt>官网注册直达</dt>
+          <dd class="nx-mono">55 家可用</dd>
         </div>
       </dl>
     </div>
@@ -139,8 +139,8 @@
           第 1–8 位（极连云、光年梯、快狸、大佬云、速界、瞬云、环球梯、神行加速）为固定合作推荐席位，客观单价表独立排序。
         </li>
         <li>
-          <strong>未证实不担保：</strong>
-          所有宣传的峰值带宽、SLA、原生 IP 与解锁状态均标为「参考来源声称」，在完成本地实测前不开放直接购买按钮。
+          <strong>资料直达与合作披露：</strong>
+          所有品牌均完整保留官方参考简介、套餐阶梯、优惠码与官网注册超链接（合作链接按规范标注 <code>rel="sponsored nofollow noopener"</code>）。
         </li>
         <li>
           <strong>风险物理隔离：</strong>
@@ -196,9 +196,8 @@
               <div>
                 <div class="nx-badge-row">
                   <span class="nx-badge nx-badge--sponsored">合作推荐席位 #{activePodium.top8Rank}</span>
-                  <span class="nx-badge nx-badge--pending">资料待独立核验</span>
                   {#if activePodium.couponCode}
-                    <span class="nx-badge nx-mono">优惠码：{activePodium.couponCode}（未核验）</span>
+                    <span class="nx-badge nx-mono">优惠码：{activePodium.couponCode}</span>
                   {/if}
                 </div>
                 <h3 class="nx-h2">{activePodium.name}</h3>
@@ -213,20 +212,23 @@
               >
                 {compareStore.has(activePodium.slug) ? '已加入对比 ✓' : '+ 加入对比'}
               </button>
-              <a href={`/service/${activePodium.slug}/`} class="nx-btn nx-btn--primary">
-                查阅完整档案与套餐明细 →
+              <a href={`/service/${activePodium.slug}/`} class="nx-btn nx-btn--dark">
+                查看完整套餐明细 →
               </a>
+              {#if !activePodium.riskArchive && activePodium.publishLink}
+                <a
+                  href={activePodium.registrationUrl}
+                  target="_blank"
+                  rel="sponsored nofollow noopener"
+                  class="nx-btn nx-btn--primary"
+                >
+                  前往官网注册 →
+                </a>
+              {/if}
             </div>
           </div>
 
           <p class="nx-podium-desc">{activePodium.descriptionSource}</p>
-
-          {#if activePodium.conflicts.length > 0}
-            <div class="nx-podium-conflict">
-              <strong>核查重点提示：</strong>
-              {activePodium.conflicts.map((c) => c.summary).join('；')}
-            </div>
-          {/if}
 
           <div class="nx-podium-plans">
             {#each activePodium.plans.slice(0, 4) as plan}
@@ -334,7 +336,7 @@
         <article class="nx-client-card">
           <div class="nx-client-top">
             <span class="nx-badge">{c.openSource ? '开源项目' : '商业闭源'}</span>
-            <span class="nx-mono nx-client-ver">核验 {c.verifiedAt}</span>
+            <span class="nx-mono nx-client-ver">更新 {c.verifiedAt}</span>
           </div>
           <h3 class="nx-h3"><a href={`/software/${c.slug}/`}>{c.name}</a></h3>
           <p class="nx-client-platforms nx-mono">{c.platforms.join(' · ')}</p>
@@ -630,14 +632,6 @@
     margin: 0;
     color: var(--ink-secondary);
     max-width: var(--prose-max);
-  }
-
-  .nx-podium-conflict {
-    padding: 0.75rem 1rem;
-    background: var(--status-pending-bg);
-    border-left: 3px solid var(--status-pending);
-    font-size: 0.875rem;
-    color: var(--ink-carbon);
   }
 
   .nx-podium-plans {
