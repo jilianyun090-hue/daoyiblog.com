@@ -47,22 +47,17 @@ test.describe('NEXUS GUIDE V4.1 全链路验收测试', () => {
     await page.screenshot({ path: `docs/qa/screenshots/${shotName}`, fullPage: false });
   });
 
-  test('机械滑轨导航与 Esc 关闭 / 移动端抽屉交互', async ({ page }, testInfo) => {
+  test('直显全览导航栏（全部分组与入口直接可见，无点击展开面板）', async ({ page }) => {
     await page.goto('/');
-    if (testInfo.project.name === 'desktop-chromium') {
-      const firstGroupBtn = page.locator('.nx-nav-trigger').first();
-      await firstGroupBtn.click();
-      await expect(page.locator('#nav-panel-discover')).toBeVisible();
-      await page.keyboard.press('Escape');
-      await expect(page.locator('#nav-panel-discover')).toBeHidden();
-    } else {
-      const mobileBtn = page.locator('.nx-mobile-trigger');
-      await mobileBtn.click();
-      const drawer = page.locator('#mobile-nav-drawer');
-      await expect(drawer).toBeVisible();
-      await page.locator('.nx-drawer-close').click();
-      await expect(drawer).toBeHidden();
-    }
+    // 验证核心主导航与次级全部分类条无需点击展开直接可见
+    await expect(page.locator('.nx-primary-nav a:has-text("机场排行榜")')).toBeVisible();
+    await expect(page.locator('.nx-primary-nav a:has-text("深度专栏")')).toBeVisible();
+    await expect(page.locator('.nx-subnav-bar a:has-text("客户端推荐矩阵")')).toBeVisible();
+    await expect(page.locator('.nx-subnav-bar a:has-text("跨境线路架构")')).toBeVisible();
+    await expect(page.locator('.nx-subnav-bar a:has-text("AI 工具目录")')).toBeVisible();
+    // 确认已彻底取消下拉弹窗和汉堡折叠菜单
+    expect(await page.locator('.nx-mega-panel').count()).toBe(0);
+    expect(await page.locator('.nx-mobile-trigger').count()).toBe(0);
   });
 
   test('硬性条件排除式选购器与对比抽屉交互', async ({ page }) => {
