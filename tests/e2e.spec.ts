@@ -164,5 +164,16 @@ test.describe('NEXUS GUIDE V4.1 全链路验收测试', () => {
     expect(inlineLinksCount).toBeGreaterThanOrEqual(10);
     const relatedCardsCount = await page.locator('.nx-related-card').count();
     expect(relatedCardsCount).toBeGreaterThanOrEqual(8);
+
+    // 验证用户反馈的解答指南与线路/客户端页面均已具备深度长文与正文内链
+    await page.goto('/answers/client-setup/');
+    await expect(page.locator('.nx-meta-pills')).toContainText(/约 5,\d{3} 字/);
+    await expect(page.locator('.nx-toc-list li')).toHaveCount(8);
+    expect(await page.locator('.nx-article-body a.nx-inline-link').count()).toBeGreaterThanOrEqual(10);
+    expect(await page.locator('.nx-guide-blocks').textContent()).not.toContain('`192.168.0.0/16`');
+
+    await page.goto('/network/iplc-iepl/');
+    await expect(page.locator('.nx-meta-pills')).toContainText(/约 [56],\d{3} 字/);
+    await expect(page.locator('.nx-toc-list li')).toHaveCount(8);
   });
 });

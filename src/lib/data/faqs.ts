@@ -2078,7 +2078,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "anchorId": "are-rankings-reliable",
     "canonicalQuestionId": 113,
     "isClusterLead": true,
-    "directAnswer": "机场排行榜的参考价值完全取决于其「排序透明度」。若榜单混合了广告置顶却伪装成纯客观实测打分，则可信度极低；只有明确披露商业推荐席位、并公开筛选标准与待核验状态的榜单才具备参考价值。"
+    "directAnswer": "机场排行榜的参考价值完全取决于其「排序透明度」。若榜单混合了广告置顶却伪装成纯客观实测打分，则可信度极低；只有明确披露商业推荐席位、并公开筛选标准与真实价格口径的榜单才具备参考价值。"
   },
   {
     "id": 114,
@@ -2102,7 +2102,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "anchorId": "ranking-methodology-2026",
     "canonicalQuestionId": 115,
     "isClusterLead": true,
-    "directAnswer": "合规透明的 2026 机场榜单应将「固定商业合作推荐席位」与「客观条件排序视图」清晰隔离；客观视图按核验状态、计费单价、可用地区、协议支持及是否有独立可查测试证据进行逐层筛选，未核验品牌不得虚构评分。"
+    "directAnswer": "合规透明的 2026 机场榜单应将「固定商业合作推荐席位」与「客观条件排序视图」清晰隔离；客观视图按计费单价、可用地区、协议支持及是否有明确套餐参数进行逐层筛选，绝不虚构主观评分。"
   },
   {
     "id": 116,
@@ -2690,7 +2690,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "anchorId": "brand-page-checklist",
     "canonicalQuestionId": 164,
     "isClusterLead": true,
-    "directAnswer": "合格的品牌档案页应包含：官方核验状态与来源日期、完整套餐原文及折算明细、优惠码原样及适用排除限制、已知使用限制与风险线索（不隐藏负面信息），以及清晰区分同品牌易混淆衍生词。"
+    "directAnswer": "合格的品牌档案页应包含：更新来源日期、完整套餐原文及折算明细、优惠码原样及适用排除限制、官网直达注册入口及已知使用限制（不隐藏负面风险线索），以及清晰区分同品牌易混淆衍生词。"
   },
   {
     "id": 165,
@@ -2882,7 +2882,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "anchorId": "deals-checklist",
     "canonicalQuestionId": 180,
     "isClusterLead": true,
-    "directAnswer": "机场优惠码页面必须明确：优惠码原样大小写拼写、对应具体折扣力度、适用套餐与周期限制（如是否仅限年付或排除特价福利款）、真实核验状态，以及未核验前不得标注「100% 有效」。"
+    "directAnswer": "机场优惠码页面必须明确：优惠码原样大小写拼写、对应具体折扣力度、适用套餐与周期限制（如是否仅限年付或排除特价福利款），以及提示实际折后价以官网结账页为准。"
   },
   {
     "id": 181,
@@ -2990,7 +2990,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "anchorId": "homepage-checklist",
     "canonicalQuestionId": 184,
     "isClusterLead": false,
-    "directAnswer": "2026 机场推荐首页与核心专题应基于可核查的当年套餐信息、明确的商业披露、客观排除式筛选逻辑、真实核验状态标记与结构化对比表，杜绝凭空捏造排名与虚假测速数据。"
+    "directAnswer": "2026 机场推荐首页与核心专题应基于可核查的当年套餐信息、明确的商业披露、客观排除式筛选逻辑与结构化对比表，杜绝凭空捏造排名与虚假测速数据。"
   }
 ];
 

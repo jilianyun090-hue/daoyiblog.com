@@ -3,11 +3,26 @@
   import Breadcrumb from '$lib/components/Breadcrumb.svelte';
   import LineDiagram from '$lib/components/LineDiagram.svelte';
   import FaqClusterSection from '$lib/components/FaqClusterSection.svelte';
+  import LongformArticleBody from '$lib/components/LongformArticleBody.svelte';
+  import { NETWORK_TOPICS_DEEP } from '$lib/data/network-topics-deep';
+  import { countSectionsVisibleChars, renderArticleParagraph } from '$lib/utils/article-render';
   import { buildArticleSchema } from '$lib/seo/schema';
   import type { PageData } from './$types';
 
   let { data }: { data: PageData } = $props();
   const topic = $derived(data.topic);
+  const deep = $derived(NETWORK_TOPICS_DEEP[topic.slug] ?? { sections: [], relatedLinks: [] });
+  const visibleChars = $derived(
+    countSectionsVisibleChars(deep.sections, [
+      topic.title,
+      topic.summary,
+      topic.definition,
+      ...topic.technicalBoundaries,
+      ...topic.practicalCases,
+      topic.relatedProviderNote
+    ])
+  );
+  const readMinutes = $derived(Math.max(1, Math.round(visibleChars / 480)));
 </script>
 
 <SeoHead
@@ -26,7 +41,7 @@
       description: topic.summary,
       path: `/network/${topic.slug}/`,
       datePublished: topic.verifiedAt,
-      dateModified: topic.verifiedAt
+      dateModified: '2026-12-11'
     })
   ]}
 />
@@ -44,12 +59,17 @@
     <header class="nx-topic-head">
       <p class="nx-eyebrow">{topic.eyebrow}</p>
       <h1 class="nx-h1">{topic.title}</h1>
+      <div class="nx-meta-pills">
+        <span class="nx-badge nx-badge--verified">线路技术白皮书</span>
+        <span class="nx-badge nx-mono">约 {visibleChars.toLocaleString('zh-CN')} 字 · 预计阅读 {readMinutes} 分钟</span>
+        <span class="nx-badge nx-mono">更新于 2026-12-11</span>
+      </div>
       <p class="nx-prose nx-lead">{topic.summary}</p>
     </header>
 
     <section class="nx-topic-body nx-prose">
       <h2>自包含技术定义</h2>
-      <p>{topic.definition}</p>
+      <p>{@html renderArticleParagraph(topic.definition)}</p>
     </section>
 
     <section class="nx-facts-block">
@@ -86,7 +106,7 @@
         <h2 class="nx-h3">技术边界与常见误区</h2>
         <ul>
           {#each topic.technicalBoundaries as b}
-            <li>{b}</li>
+            <li>{@html renderArticleParagraph(b)}</li>
           {/each}
         </ul>
       </div>
@@ -95,12 +115,19 @@
         <h2 class="nx-h3">建档实例与选购建议</h2>
         <ul>
           {#each topic.practicalCases as p}
-            <li>{p}</li>
+            <li>{@html renderArticleParagraph(p)}</li>
           {/each}
         </ul>
-        <p class="nx-note">{topic.relatedProviderNote}</p>
+        <p class="nx-note">{@html renderArticleParagraph(topic.relatedProviderNote)}</p>
       </div>
     </section>
+
+    <LongformArticleBody
+      sections={deep.sections}
+      relatedLinks={deep.relatedLinks}
+      eyebrow="ENGINEERING WHITEPAPER // 深度传输工程原理与选型规范"
+      relatedTitle="延伸技术文章、客户端与推荐机场台账"
+    />
   </article>
 
   <FaqClusterSection
@@ -118,6 +145,13 @@
   .nx-topic-head {
     padding-bottom: 2rem;
     border-bottom: 1px solid var(--border-hairline-strong);
+  }
+
+  .nx-meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.75rem;
   }
 
   .nx-lead {

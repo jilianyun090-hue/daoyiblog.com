@@ -1,4 +1,4 @@
-import type { Phase1ArticleContent } from '$lib/data/articles-content';
+import type { ArticleSection, Phase1ArticleContent } from '$lib/data/article-types';
 
 /** 对纯文本做 HTML 实体转义，防止任何注入 */
 function escapeHtml(raw: string): string {
@@ -8,6 +8,13 @@ function escapeHtml(raw: string): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+export function stripArticleMarkup(s: string): string {
+  return s
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
+    .replace(/[`*]/g, '')
+    .replace(/\s+/g, '');
 }
 
 /**
@@ -38,27 +45,34 @@ export function renderArticleParagraph(raw: string): string {
   return out;
 }
 
-/** 去除 Markdown 标记与 URL 路径，计算文章对读者可见的准确总字数 */
-export function countArticleVisibleChars(article: Phase1ArticleContent): number {
-  const stripMarkup = (s: string) =>
-    s
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
-      .replace(/[`*]/g, '')
-      .replace(/\s+/g, '');
-
-  const answerLen = stripMarkup(article.directAnswer).length;
-  const factsLen = article.factsTable.reduce(
-    (sum, r) => sum + stripMarkup(r.dimension).length + stripMarkup(r.fact).length + stripMarkup(r.basis).length,
-    0
-  );
-  const sectionsLen = article.sections.reduce(
+/** 计算通用长文章节及附加文本对读者可见的准确总字数 */
+export function countSectionsVisibleChars(
+  sections: ArticleSection[],
+  extraTexts: string[] = []
+): number {
+  const secLen = sections.reduce(
     (sum, sec) =>
       sum +
-      stripMarkup(sec.heading).length +
-      sec.paragraphs.reduce((pSum, p) => pSum + stripMarkup(p).length, 0),
+      stripArticleMarkup(sec.heading).length +
+      sec.paragraphs.reduce((pSum, p) => pSum + stripArticleMarkup(p).length, 0),
     0
   );
-  const limitsLen = article.limitations.reduce((sum, l) => sum + stripMarkup(l).length, 0);
+  const extLen = extraTexts.reduce((sum, t) => sum + stripArticleMarkup(t).length, 0);
+  return secLen + extLen;
+}
 
-  return answerLen + factsLen + sectionsLen + limitsLen;
+/** 去除 Markdown 标记与 URL 路径，计算文章对读者可见的准确总字数 */
+export function countArticleVisibleChars(article: Phase1ArticleContent): number {
+  const answerLen = stripArticleMarkup(article.directAnswer).length;
+  const factsLen = article.factsTable.reduce(
+    (sum, r) =>
+      sum +
+      stripArticleMarkup(r.dimension).length +
+      stripArticleMarkup(r.fact).length +
+      stripArticleMarkup(r.basis).length,
+    0
+  );
+  const limitsLen = article.limitations.reduce((sum, l) => sum + stripArticleMarkup(l).length, 0);
+
+  return countSectionsVisibleChars(article.sections) + answerLen + factsLen + limitsLen;
 }

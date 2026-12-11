@@ -2,12 +2,27 @@
   import SeoHead from '$lib/components/SeoHead.svelte';
   import Breadcrumb from '$lib/components/Breadcrumb.svelte';
   import FaqClusterSection from '$lib/components/FaqClusterSection.svelte';
+  import LongformArticleBody from '$lib/components/LongformArticleBody.svelte';
+  import { CLIENTS_DEEP } from '$lib/data/clients-deep';
+  import { countSectionsVisibleChars } from '$lib/utils/article-render';
   import { buildArticleSchema } from '$lib/seo/schema';
   import type { PageData } from './$types';
 
   let { data }: { data: PageData } = $props();
   const c = $derived(data.client);
-  const seoTitle = $derived(`${c.name} 官方渠道、权限安全与适配机场订阅核对`);
+  const deep = $derived(CLIENTS_DEEP[c.slug] ?? { sections: [], relatedLinks: [] });
+  const visibleChars = $derived(
+    countSectionsVisibleChars(deep.sections, [
+      c.name,
+      c.summary,
+      c.pricingNote,
+      ...c.strengths,
+      ...c.securityAndPermissions,
+      ...c.compatibilityNotes,
+      ...c.commonIssues.flatMap((i) => [i.symptom, i.action])
+    ])
+  );
+  const seoTitle = $derived(`${c.name} 官方渠道、深度配置与适配机场订阅指南`);
 </script>
 
 <SeoHead
@@ -26,7 +41,7 @@
       description: c.summary,
       path: `/software/${c.slug}/`,
       datePublished: c.verifiedAt,
-      dateModified: c.verifiedAt
+      dateModified: '2026-12-11'
     })
   ]}
 />
@@ -46,7 +61,8 @@
         {c.openSource ? '开源软件' : '商业闭源'}
       </span>
       <span class="nx-badge nx-mono">内核：{c.coreEngine}</span>
-      <span class="nx-badge nx-mono">核验日期 {c.verifiedAt}</span>
+      <span class="nx-badge nx-mono">全篇约 {visibleChars.toLocaleString('zh-CN')} 字</span>
+      <span class="nx-badge nx-mono">更新日期 2026-12-11</span>
     </div>
     <h1 class="nx-h1">{c.name}</h1>
     <p class="nx-prose nx-lead">{c.summary}</p>
@@ -107,6 +123,13 @@
       {/each}
     </div>
   </section>
+
+  <LongformArticleBody
+    sections={deep.sections}
+    relatedLinks={deep.relatedLinks}
+    eyebrow="CLIENT MANUAL // 客户端深度配置实战、分流优化与避坑"
+    relatedTitle="相关客户端、排查长文与适配机场推荐"
+  />
 
   <div class="nx-cli-cta">
     <a href="/choose/client/" class="nx-btn nx-btn--primary">筛选支持通用客户端的机场候选 →</a>
