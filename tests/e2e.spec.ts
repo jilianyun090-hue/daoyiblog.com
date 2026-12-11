@@ -155,4 +155,14 @@ test.describe('NEXUS GUIDE V4.1 全链路验收测试', () => {
     });
     expect(parseFloat(animDur)).toBeLessThanOrEqual(0.01);
   });
+
+  test('深度长文5000字级展示、章节目录与正文内链验证', async ({ page }) => {
+    await page.goto('/articles/airport-exclusion-framework/');
+    await expect(page.locator('.nx-badge-row')).toContainText(/约 5,\d{3} 字/);
+    await expect(page.locator('.nx-toc-list li')).toHaveCount(7);
+    const inlineLinksCount = await page.locator('.nx-article-body a.nx-inline-link').count();
+    expect(inlineLinksCount).toBeGreaterThanOrEqual(10);
+    const relatedCardsCount = await page.locator('.nx-related-card').count();
+    expect(relatedCardsCount).toBeGreaterThanOrEqual(8);
+  });
 });

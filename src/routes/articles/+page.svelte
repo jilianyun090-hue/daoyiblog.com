@@ -2,6 +2,8 @@
   import SeoHead from '$lib/components/SeoHead.svelte';
   import Breadcrumb from '$lib/components/Breadcrumb.svelte';
   import { ARTICLES_PLAN, DEDUP_AUDIT_LIMITATION } from '$lib/data/articles-plan';
+  import { PHASE1_ARTICLES_CONTENT } from '$lib/data/articles-content';
+  import { countArticleVisibleChars } from '$lib/utils/article-render';
 
   const coreArticles = ARTICLES_PLAN.filter((a) => a.tier === 'phase1_core');
   const draftArticles = ARTICLES_PLAN.filter((a) => a.tier === 'draft_needs_evidence');
@@ -43,14 +45,16 @@
     <h2 id="core-art-title" class="nx-h2">一、首期已发布专栏（{coreArticles.length} 篇 · 可索引）</h2>
     <div class="nx-art-grid">
       {#each coreArticles as art}
+        {@const body = PHASE1_ARTICLES_CONTENT[art.slug]}
+        {@const charCount = body ? countArticleVisibleChars(body) : 0}
         <article class="nx-card nx-art-card">
           <div class="nx-art-meta">
             <span class="nx-badge">{art.category}</span>
-            <span class="nx-mono nx-sim">标题相似 {art.titleCharSimilarity.toFixed(3)}</span>
+            <span class="nx-mono nx-sim">约 {charCount.toLocaleString('zh-CN')} 字 · {body?.sections.length ?? 0} 章节</span>
           </div>
           <h3 class="nx-h3"><a href={art.targetRoute}>{art.title}</a></h3>
           <p>{art.differentiatedAngle}</p>
-          <a href={art.targetRoute} class="nx-link-arrow">阅读全文与事实表 →</a>
+          <a href={art.targetRoute} class="nx-link-arrow">阅读长文深度剖析 →</a>
         </article>
       {/each}
     </div>
